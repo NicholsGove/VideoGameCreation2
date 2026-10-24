@@ -1,0 +1,752 @@
+{
+ "windbreak": {
+  "name": "The Windbreak",
+  "ground": "rgrass",
+  "road": "road",
+  "roadfill": "roadfill",
+  "house": "rfloor",
+  "cave": "cave",
+  "arena": "arena",
+  "skin": "",
+  "tall": "tree",
+  "ore": "copper",
+  "tint": "dbe8f7",
+  "fog": 8,
+  "fog_color": "d6e4e8",
+  "litter": [
+   "sign_bent",
+   "rbarrel",
+   "tire",
+   "planks",
+   "bones",
+   "cart",
+   "deadbush"
+  ],
+  "yard": [
+   "rbarrel",
+   "planks",
+   "cart",
+   "bones",
+   "puddle",
+   "tree_dead",
+   "deadbush"
+  ],
+  "undergrowth": [
+   [
+    "tallgrass_0",
+    0.31
+   ],
+   [
+    "tallgrass_1",
+    0.31
+   ],
+   [
+    "deadbush",
+    0.14
+   ],
+   [
+    "puddle",
+    0.1
+   ],
+   [
+    "bones",
+    0.07
+   ],
+   [
+    "planks",
+    0.04
+   ],
+   [
+    "tire",
+    0.03
+   ]
+  ],
+  "flat": [
+   "puddle",
+   "bones",
+   "planks",
+   "tire"
+  ],
+  "melee": [
+   [
+    "husk_shambler",
+    1
+   ]
+  ],
+  "ranged": [
+   [
+    "husk_spitter",
+    1
+   ]
+  ],
+  "lurker": [
+   [
+    "burrow_hog",
+    1
+   ]
+  ],
+  "special": [
+   [
+    "crow_flock",
+    1,
+    2
+   ],
+   [
+    "bloater",
+    0.8,
+    3
+   ]
+  ],
+  "minibosses": [
+   "rook_king",
+   "grandmother_bloat"
+  ]
+ },
+ "orchard": {
+  "name": "The Grafted Orchards",
+  "ground": "b_orchard_g",
+  "road": "b_orchard_road",
+  "roadfill": "b_orchard_roadfill",
+  "house": "b_orchard_floor",
+  "cave": "b_orchard_cave",
+  "arena": "b_orchard_arena",
+  "skin": "b_orchard",
+  "tall": "fruit_tree",
+  "ore": "copper",
+  "tint": "e2eccf",
+  "fog": 5,
+  "fog_color": "dce8cf",
+  "litter": [
+   "b_orchard_windfall",
+   "b_orchard_basket",
+   "b_orchard_ladder",
+   "planks",
+   "cart",
+   "b_orchard_reeds_0"
+  ],
+  "yard": [
+   "b_orchard_basket",
+   "b_orchard_ladder",
+   "b_orchard_windfall",
+   "cart",
+   "b_orchard_skep",
+   "b_orchard_tree_dead",
+   "b_orchard_reeds_1"
+  ],
+  "undergrowth": [
+   [
+    "b_orchard_windfall",
+    0.22
+   ],
+   [
+    "b_orchard_reeds_0",
+    0.18
+   ],
+   [
+    "b_orchard_reeds_1",
+    0.16
+   ],
+   [
+    "tallgrass_0",
+    0.18
+   ],
+   [
+    "b_orchard_lily",
+    0.06
+   ],
+   [
+    "b_orchard_ladder",
+    0.05
+   ],
+   [
+    "b_orchard_basket",
+    0.05
+   ],
+   [
+    "b_orchard_skep",
+    0.1
+   ]
+  ],
+  "flat": [
+   "b_orchard_windfall",
+   "b_orchard_ladder",
+   "b_orchard_lily"
+  ],
+  "melee": [
+   [
+    "graft_husk",
+    1
+   ],
+   [
+    "grafted_wretch",
+    1,
+    6
+   ],
+   [
+    "husk_shambler",
+    0.5
+   ]
+  ],
+  "ranged": [
+   [
+    "husk_spitter",
+    1
+   ],
+   [
+    "hedge_mender",
+    0.6,
+    6
+   ]
+  ],
+  "lurker": [
+   [
+    "burrow_hog",
+    1
+   ],
+   [
+    "leechling",
+    0.6
+   ]
+  ],
+  "special": [
+   [
+    "bloater",
+    1
+   ],
+   [
+    "crow_flock",
+    0.8
+   ],
+   [
+    "hedge_mender",
+    0.6,
+    7
+   ]
+  ],
+  "hazard": "bog",
+  "minibosses": [
+   "the_pruner",
+   "hedgemother",
+   "grandmother_bloat"
+  ]
+ },
+ "yards": {
+  "name": "The Rust Yards",
+  "ground": "b_yards_g",
+  "road": "b_yards_road",
+  "roadfill": "b_yards_roadfill",
+  "house": "b_yards_floor",
+  "cave": "b_yards_cave",
+  "arena": "b_yards_arena",
+  "skin": "b_yards",
+  "tall": "post",
+  "ore": "rare_metal",
+  "tint": "e8dcd0",
+  "fog": 3,
+  "fog_color": "c8c0b8",
+  "litter": [
+   "b_yards_tyres",
+   "b_yards_chain",
+   "rbarrel",
+   "tire",
+   "planks",
+   "b_yards_drums",
+   "sign_bent"
+  ],
+  "yard": [
+   "b_yards_drums",
+   "b_yards_tyres",
+   "b_yards_chain",
+   "rbarrel",
+   "tire",
+   "b_yards_rails",
+   "b_yards_tree_dead"
+  ],
+  "undergrowth": [
+   [
+    "b_yards_chain",
+    0.16
+   ],
+   [
+    "tire",
+    0.14
+   ],
+   [
+    "b_yards_tyres",
+    0.1
+   ],
+   [
+    "planks",
+    0.14
+   ],
+   [
+    "bones",
+    0.06
+   ],
+   [
+    "b_yards_rails",
+    0.12
+   ],
+   [
+    "deadbush",
+    0.16
+   ],
+   [
+    "rbarrel",
+    0.12
+   ]
+  ],
+  "flat": [
+   "b_yards_chain",
+   "tire",
+   "planks",
+   "bones",
+   "b_yards_rails"
+  ],
+  "melee": [
+   [
+    "yard_raider",
+    1
+   ],
+   [
+    "scrap_brute",
+    0.45,
+    10
+   ],
+   [
+    "husk_shambler",
+    0.4
+   ]
+  ],
+  "ranged": [
+   [
+    "raider_gunner",
+    1
+   ],
+   [
+    "long_watcher",
+    0.5,
+    10
+   ]
+  ],
+  "lurker": [
+   [
+    "burrow_hog",
+    0.6
+   ],
+   [
+    "yard_raider",
+    0.6
+   ]
+  ],
+  "special": [
+   [
+    "rivet_turret",
+    1
+   ],
+   [
+    "bloater",
+    0.7
+   ],
+   [
+    "scrap_brute",
+    0.5
+   ]
+  ],
+  "hazard": "oil",
+  "minibosses": [
+   "foreman_kettle",
+   "deadeye_mag"
+  ]
+ },
+ "hollow": {
+  "name": "The Hollow",
+  "ground": "b_hollow_g",
+  "road": "b_hollow_road",
+  "roadfill": "b_hollow_roadfill",
+  "house": "b_hollow_floor",
+  "cave": "b_hollow_cave",
+  "arena": "b_hollow_arena",
+  "skin": "b_hollow",
+  "tall": "bigcap",
+  "ore": "rootglass",
+  "tint": "6c7898",
+  "fog": 4,
+  "fog_color": "a8c8c8",
+  "dark": 1,
+  "litter": [
+   "b_hollow_ribs",
+   "b_hollow_caps_0",
+   "b_hollow_caps_1",
+   "bones",
+   "skull",
+   "b_hollow_cart"
+  ],
+  "yard": [
+   "b_hollow_cart",
+   "b_hollow_caps_0",
+   "b_hollow_ribs",
+   "bones",
+   "b_hollow_caps_1",
+   "b_hollow_tree_dead",
+   "skull"
+  ],
+  "undergrowth": [
+   [
+    "b_hollow_caps_0",
+    0.24
+   ],
+   [
+    "b_hollow_caps_1",
+    0.2
+   ],
+   [
+    "bones",
+    0.14
+   ],
+   [
+    "b_hollow_ribs",
+    0.08
+   ],
+   [
+    "skull",
+    0.06
+   ],
+   [
+    "b_hollow_web",
+    0.06
+   ],
+   [
+    "b_hollow_pool",
+    0.06
+   ],
+   [
+    "deadbush",
+    0.16
+   ]
+  ],
+  "flat": [
+   "bones",
+   "b_hollow_ribs",
+   "b_hollow_web",
+   "b_hollow_pool"
+  ],
+  "melee": [
+   [
+    "spiderling",
+    1
+   ],
+   [
+    "cave_lurker",
+    0.7
+   ],
+   [
+    "husk_shambler",
+    0.6
+   ]
+  ],
+  "ranged": [
+   [
+    "sporeling",
+    0.6
+   ],
+   [
+    "husk_spitter",
+    0.6
+   ],
+   [
+    "flicker",
+    0.8,
+    14
+   ]
+  ],
+  "lurker": [
+   [
+    "cave_lurker",
+    1
+   ],
+   [
+    "burrow_hog",
+    0.4
+   ]
+  ],
+  "special": [
+   [
+    "brood_mother",
+    1
+   ],
+   [
+    "cave_bat",
+    1
+   ],
+   [
+    "flicker",
+    0.6
+   ]
+  ],
+  "hazard": "vent",
+  "minibosses": [
+   "broodkeeper_queen",
+   "nobody"
+  ]
+ },
+ "threshold": {
+  "name": "The Threshold",
+  "ground": "b_threshold_g",
+  "road": "b_threshold_road",
+  "roadfill": "b_threshold_roadfill",
+  "house": "b_threshold_floor",
+  "cave": "b_threshold_cave",
+  "arena": "b_threshold_arena",
+  "skin": "b_threshold",
+  "tall": "column",
+  "ore": "rare_metal",
+  "tint": "e4e0ea",
+  "fog": 4,
+  "fog_color": "e0dce8",
+  "litter": [
+   "b_threshold_rubble_0",
+   "b_threshold_rubble_1",
+   "b_threshold_pages",
+   "b_threshold_head",
+   "bones"
+  ],
+  "yard": [
+   "b_threshold_rubble_0",
+   "b_threshold_pages",
+   "b_threshold_rubble_1",
+   "b_threshold_lamp",
+   "b_threshold_head",
+   "b_threshold_tree_dead",
+   "bones"
+  ],
+  "undergrowth": [
+   [
+    "b_threshold_rubble_0",
+    0.22
+   ],
+   [
+    "b_threshold_rubble_1",
+    0.2
+   ],
+   [
+    "b_threshold_pages",
+    0.18
+   ],
+   [
+    "deadbush",
+    0.1
+   ],
+   [
+    "tallgrass_1",
+    0.18
+   ],
+   [
+    "b_threshold_head",
+    0.04
+   ],
+   [
+    "bones",
+    0.08
+   ]
+  ],
+  "flat": [
+   "b_threshold_rubble_0",
+   "b_threshold_rubble_1",
+   "bones"
+  ],
+  "melee": [
+   [
+    "stone_warden",
+    1
+   ],
+   [
+    "scrap_brute",
+    0.6
+   ],
+   [
+    "yard_raider",
+    0.5
+   ]
+  ],
+  "ranged": [
+   [
+    "gate_caster",
+    1
+   ],
+   [
+    "long_watcher",
+    0.7
+   ],
+   [
+    "raider_gunner",
+    0.4
+   ]
+  ],
+  "lurker": [
+   [
+    "flicker",
+    1
+   ],
+   [
+    "cave_lurker",
+    0.5
+   ]
+  ],
+  "special": [
+   [
+    "gate_caster",
+    1
+   ],
+   [
+    "hedge_mender",
+    0.6
+   ],
+   [
+    "rivet_turret",
+    0.6
+   ]
+  ],
+  "hazard": "rune",
+  "minibosses": [
+   "last_warden",
+   "gatecaller_prime",
+   "deadeye_mag"
+  ]
+ },
+ "rootbed": {
+  "name": "The Rootbed",
+  "ground": "b_rootbed_g",
+  "road": "b_rootbed_road",
+  "roadfill": "b_rootbed_roadfill",
+  "house": "b_rootbed_floor",
+  "cave": "b_rootbed_cave",
+  "arena": "b_rootbed_arena",
+  "skin": "b_rootbed",
+  "tall": "spire",
+  "ore": "rootglass",
+  "tint": "b8a8c8",
+  "fog": 6,
+  "fog_color": "b8e0d8",
+  "dark": 0.5,
+  "litter": [
+   "b_rootbed_loops_0",
+   "b_rootbed_loops_1",
+   "b_rootbed_taken",
+   "b_rootbed_eye",
+   "bones"
+  ],
+  "yard": [
+   "b_rootbed_loops_0",
+   "b_rootbed_taken",
+   "b_rootbed_loops_1",
+   "b_rootbed_motes",
+   "b_rootbed_eye",
+   "b_rootbed_tree_dead",
+   "bones"
+  ],
+  "undergrowth": [
+   [
+    "b_rootbed_loops_0",
+    0.22
+   ],
+   [
+    "b_rootbed_loops_1",
+    0.2
+   ],
+   [
+    "b_rootbed_motes",
+    0.18
+   ],
+   [
+    "b_rootbed_eye",
+    0.12
+   ],
+   [
+    "b_rootbed_taken",
+    0.06
+   ],
+   [
+    "bones",
+    0.08
+   ],
+   [
+    "deadbush",
+    0.14
+   ]
+  ],
+  "flat": [
+   "b_rootbed_loops_0",
+   "b_rootbed_loops_1",
+   "b_rootbed_eye",
+   "bones"
+  ],
+  "melee": [
+   [
+    "stone_warden",
+    0.7
+   ],
+   [
+    "grafted_wretch",
+    0.8
+   ],
+   [
+    "scrap_brute",
+    0.6
+   ],
+   [
+    "cave_lurker",
+    0.6
+   ]
+  ],
+  "ranged": [
+   [
+    "gate_caster",
+    1
+   ],
+   [
+    "long_watcher",
+    0.6
+   ],
+   [
+    "flicker",
+    0.7
+   ]
+  ],
+  "lurker": [
+   [
+    "cave_lurker",
+    1
+   ],
+   [
+    "flicker",
+    0.8
+   ]
+  ],
+  "special": [
+   [
+    "brood_mother",
+    0.7
+   ],
+   [
+    "gate_caster",
+    0.7
+   ],
+   [
+    "bloater",
+    0.6
+   ],
+   [
+    "hedge_mender",
+    0.6
+   ]
+  ],
+  "hazard": "snare",
+  "minibosses": [
+   "gatecaller_prime",
+   "last_warden",
+   "nobody",
+   "the_pruner"
+  ]
+ }
+}

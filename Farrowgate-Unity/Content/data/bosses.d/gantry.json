@@ -1,0 +1,36 @@
+{
+ "gantry": {
+  "name": "Gantry",
+  "title": "The Yard Still Loads",
+  "floor": 9,
+  "color": "f2c14e",
+  "hp": 2300,
+  "speed": 90,
+  "damage": 28,
+  "radius": 24,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "A lamp comes on high up on the rail. The yard has one more load to move.",
+  "defeat": "The boom swings down and stays down. Somewhere a shift whistle blows itself out.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "copper_ore",
+    "min": 5,
+    "max": 7
+   }
+  ],
+  "weapon": "mg_yardmaster",
+  "armor_set": "gantryman",
+  "cosmetic": "hard_hat",
+  "material": "gantry_lamp"
+ }
+}

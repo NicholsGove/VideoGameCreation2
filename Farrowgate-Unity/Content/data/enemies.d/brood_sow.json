@@ -1,0 +1,24 @@
+{
+ "sow_piglet": {
+  "name": "Wallow Piglet",
+  "family": "stray",
+  "behaviour": "rusher",
+  "draw": "sow_piglet",
+  "hp": 14,
+  "speed": 98,
+  "damage": 8,
+  "attack_range": 17,
+  "attack_cooldown": 0.7,
+  "aggro": 500,
+  "radius": 6,
+  "xp": 1,
+  "loot": [
+   {
+    "id": "tallies",
+    "chance": 0.2,
+    "min": 1,
+    "max": 2
+   }
+  ]
+ }
+}

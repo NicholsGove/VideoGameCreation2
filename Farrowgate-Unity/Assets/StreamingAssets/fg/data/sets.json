@@ -1,0 +1,481 @@
+{
+ "fieldhand": {
+  "name": "Fieldhand",
+  "style": "Farm work",
+  "lore": "What everyone in the valley wore before the gate opened. Patched, honest, and better than nothing.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "gather 50% more",
+    "stats": {
+     "gather": 0.5
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+10 health and 10% more tallies",
+    "stats": {
+     "max_hp": 10,
+     "money": 0.1
+    }
+   }
+  ]
+ },
+ "harrowhide": {
+  "name": "Harrowhide",
+  "style": "Brawler",
+  "lore": "Cut from Old Harrow where the hide had grown over the steel. It still smells of chaff and hot oil.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+20 health",
+    "stats": {
+     "max_hp": 20
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+15% melee damage and 20% more stagger",
+    "stats": {
+     "melee_damage": 0.15,
+     "stagger": 0.2
+    }
+   }
+  ],
+  "boss": "old_harrow"
+ },
+ "crowkeeper": {
+  "name": "Crowkeeper",
+  "style": "Hunter: long shots",
+  "lore": "The Tallyman kept count of everything that crossed his field. Wear his coat and you start counting too.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+8% critical chance",
+    "stats": {
+     "crit_chance": 0.08
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "long shots: +10% critical chance and 25% more damage",
+    "stats": {
+     "deadeye": 0.1,
+     "deadeye_damage": 0.25
+    }
+   }
+  ],
+  "boss": "tallyman"
+ },
+ "wallowhide": {
+  "name": "Wallowhide",
+  "style": "Berserker: melee",
+  "lore": "Marrow's hide, thick as a door and never quite dry. It makes the wearer want to charge things.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+15% melee damage",
+    "stats": {
+     "melee_damage": 0.15
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+4% life from melee hits and 20% harder heavy attacks",
+    "stats": {
+     "melee_lifesteal": 0.04,
+     "heavy_damage": 0.2
+    }
+   }
+  ],
+  "boss": "brood_sow"
+ },
+ "galvanic": {
+  "name": "Galvanic",
+  "style": "Engineer: shock",
+  "lore": "Copper thread from the Weathervane's mast, woven into a storm coat. The hair on your arms never lies flat in it.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+10% chance to shock",
+    "stats": {
+     "shock": 0.1
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "abilities return 15% sooner; afflictions deal 25% more",
+    "stats": {
+     "cooldown": 0.15,
+     "status_damage": 0.25
+    }
+   }
+  ],
+  "boss": "weathervane"
+ },
+ "orchardist": {
+  "name": "Orchardist",
+  "style": "Bleed: fast blades",
+  "lore": "Grafter Wyle's working clothes, bound in the same tape he used on the trees. Cuts made in them close by themselves.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "melee hits bleed for 25% more of the hit",
+    "stats": {
+     "bleed": 0.25
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+15% swing speed; afflictions deal 30% more",
+    "stats": {
+     "melee_speed": 0.15,
+     "status_damage": 0.3
+    }
+   }
+  ],
+  "boss": "grafter"
+ },
+ "leechskin": {
+  "name": "Leechskin",
+  "style": "Blood: life steal",
+  "lore": "Slick, black-green and always cool. It was the Millpond Leech's, and it has not forgotten how to feed.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+1 health a second",
+    "stats": {
+     "regen": 1.0
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+1.5% life from gun damage and 4% from melee",
+    "stats": {
+     "lifesteal": 0.015,
+     "melee_lifesteal": 0.04
+    }
+   }
+  ],
+  "boss": "leech"
+ },
+ "sexton": {
+  "name": "Sexton",
+  "style": "Guardian: defense",
+  "lore": "Bell bronze, hammered flat by Osk between the hours. A blow on it rings, faintly, and is less than it was.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "take 8% less damage",
+    "stats": {
+     "resist": 0.08
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+40 barrier",
+    "stats": {
+     "shield": 40
+    }
+   }
+  ],
+  "boss": "bellringer"
+ },
+ "wickerbound": {
+  "name": "Wickerbound",
+  "style": "Fire: burning",
+  "lore": "Woven by the Wickerwife for someone she never finished. Light, dry, and warm from an ember that is no longer there.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+12% chance to burn",
+    "stats": {
+     "burn": 0.12
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+8% more chance to burn; afflictions deal 40% more",
+    "stats": {
+     "burn": 0.08,
+     "status_damage": 0.4
+    }
+   }
+  ],
+  "boss": "wickerwife"
+ },
+ "gantryman": {
+  "name": "Gantryman",
+  "style": "Engineer: companions",
+  "lore": "Yard issue: hazard yellow gone to rust. The lamp on the helmet still comes on at shift change.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "companions hit 30% harder",
+    "stats": {
+     "summon_damage": 0.3
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "abilities return 10% sooner and companions hit another 30% harder",
+    "stats": {
+     "cooldown": 0.1,
+     "summon_damage": 0.3
+    }
+   }
+  ],
+  "boss": "gantry"
+ },
+ "muster_captain": {
+  "name": "Muster Captain",
+  "style": "Gunslinger",
+  "lore": "Captain Vane's coat, wine red with brass buttons, cut for someone who expected to be seen leading.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+12% gun damage",
+    "stats": {
+     "gun_damage": 0.12
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+25% reload speed and 10% fire rate",
+    "stats": {
+     "reload_speed": 0.25,
+     "fire_rate": 0.1
+    }
+   }
+  ],
+  "boss": "captain"
+ },
+ "smelter": {
+  "name": "Smelter",
+  "style": "Explosive",
+  "lore": "Foundry leathers baked hard by the Choir's heat. They do not burn. Most things near them do.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+10% chance for shots to burst",
+    "stats": {
+     "explosive": 0.1
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "blasts are 40% larger and all damage is up 10%",
+    "stats": {
+     "blast_radius": 0.4,
+     "damage": 0.1
+    }
+   }
+  ],
+  "boss": "furnace_choir"
+ },
+ "signalman": {
+  "name": "Signalman",
+  "style": "Vanguard: health",
+  "lore": "A railwayman's heavy coat with a lamp at the collar. It was built to stand on a platform while something very large went past.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+12% health",
+    "stats": {
+     "max_hp_pct": 0.12
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+12 armor and 25% more stagger",
+    "stats": {
+     "defense": 12,
+     "stagger": 0.25
+    }
+   }
+  ],
+  "boss": "switchback"
+ },
+ "silkstep": {
+  "name": "Silkstep",
+  "style": "Shadow: speed and dodging",
+  "lore": "Queen Tessel's own thread, woven so fine it makes no sound. You are a little harder to look at in it.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+8% movement speed",
+    "stats": {
+     "move_speed": 0.08
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+8% chance to avoid a hit, and one more roll in reserve",
+    "stats": {
+     "dodge": 0.08,
+     "roll_charges": 1
+    }
+   }
+  ],
+  "boss": "tessel"
+ },
+ "sporeskin": {
+  "name": "Sporeskin",
+  "style": "Experimental: poison",
+  "lore": "It is not cloth. It grew to fit whoever picked it up, and it breathes when you do.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+15% chance to poison",
+    "stats": {
+     "poison": 0.15
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "afflictions deal 50% more; +0.8 health a second",
+    "stats": {
+     "status_damage": 0.5,
+     "regen": 0.8
+    }
+   }
+  ],
+  "boss": "sporefather"
+ },
+ "stillwater": {
+  "name": "Stillwater",
+  "style": "Mirror: echoes",
+  "lore": "Black glass that shows the room a moment late. Whatever you do in it happens twice, now and then.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+8% chance to fire twice",
+    "stats": {
+     "echo": 0.08
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+10% critical chance and 30% critical damage",
+    "stats": {
+     "crit_chance": 0.1,
+     "crit_damage": 0.3
+    }
+   }
+  ],
+  "boss": "echo"
+ },
+ "barkplate": {
+  "name": "Barkplate",
+  "style": "Thorns: armor",
+  "lore": "Plates from the Rootwyrm's back, ringed like trees. Things that bite it regret it.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+20 damage returned to anything that strikes you up close",
+    "stats": {
+     "thorns": 20
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+15 armor and 15% health",
+    "stats": {
+     "defense": 15,
+     "max_hp_pct": 0.15
+    }
+   }
+  ],
+  "boss": "rootwyrm"
+ },
+ "gatewright": {
+  "name": "Gatewright",
+  "style": "Void: gate abilities",
+  "lore": "A mason's hood and mantle with the keystone set at the throat. Doors open a little more easily for you.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "gate abilities hit 30% harder",
+    "stats": {
+     "portal_damage": 0.3
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "every ability returns 20% sooner",
+    "stats": {
+     "cooldown": 0.2
+    }
+   }
+  ],
+  "boss": "gatewright"
+ },
+ "chronicler": {
+  "name": "Chronicler",
+  "style": "Fortune",
+  "lore": "The readers' robes: one sleeve day, one sleeve night. The pockets always have something in them.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+15% experience",
+    "stats": {
+     "xp": 0.15
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+25% luck with ranks",
+    "stats": {
+     "luck": 0.25
+    }
+   }
+  ],
+  "boss": "almanacs"
+ },
+ "fallowfield": {
+  "name": "Fallowfield",
+  "style": "Survivor",
+  "lore": "Chaff and husk, pressed into something like cloth. Wounds under it take their time opening.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "healing received is 30% stronger",
+    "stats": {
+     "heal_power": 0.3
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "+25% health",
+    "stats": {
+     "max_hp_pct": 0.25
+    }
+   }
+  ],
+  "boss": "unsown"
+ },
+ "rootbound": {
+  "name": "Rootbound",
+  "style": "The First Arch",
+  "lore": "Root and old stone from the First Arch itself, with a little of its light left in the seams. There is nothing deeper to wear.",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "desc": "+10% to all damage",
+    "stats": {
+     "damage": 0.1
+    }
+   },
+   {
+    "pieces": 4,
+    "desc": "take 10% less damage, +10% critical chance, +20% luck",
+    "stats": {
+     "resist": 0.1,
+     "crit_chance": 0.1,
+     "luck": 0.2
+    }
+   }
+  ],
+  "boss": "first_arch"
+ }
+}

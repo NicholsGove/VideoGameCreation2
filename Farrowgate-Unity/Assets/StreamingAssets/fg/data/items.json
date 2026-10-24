@@ -1,0 +1,1938 @@
+{
+ "wood": {
+  "name": "Wood",
+  "type": "material",
+  "value": 2,
+  "desc": "For building and crafting."
+ },
+ "stone": {
+  "name": "Stone",
+  "type": "material",
+  "value": 2,
+  "desc": "For foundations and the workbench."
+ },
+ "copper_ore": {
+  "name": "Copper ore",
+  "type": "material",
+  "value": 6,
+  "desc": "Found in veins. Used for ammunition and tools."
+ },
+ "herb": {
+  "name": "Wild herbs",
+  "type": "material",
+  "value": 4,
+  "desc": "Medicine and stitching."
+ },
+ "scrap": {
+  "name": "Scrap",
+  "type": "material",
+  "value": 5,
+  "desc": "Old Accord metal. Dee always wants more."
+ },
+ "hide": {
+  "name": "Stray hide",
+  "type": "material",
+  "value": 8,
+  "desc": "Tough hide from regrown animals."
+ },
+ "seed_potato": {
+  "name": "Potato seeds",
+  "type": "seed",
+  "crop": "potato",
+  "value": 4,
+  "desc": "Grows in 3 days."
+ },
+ "seed_sunwheat": {
+  "name": "Sunwheat seeds",
+  "type": "seed",
+  "crop": "sunwheat",
+  "value": 6,
+  "desc": "Grows in 4 days."
+ },
+ "seed_stitchleaf": {
+  "name": "Stitchleaf seeds",
+  "type": "seed",
+  "crop": "stitchleaf",
+  "value": 5,
+  "desc": "Grows in 4 days. Makes bandages."
+ },
+ "seed_tallowbean": {
+  "name": "Tallowbean seeds",
+  "type": "seed",
+  "crop": "tallowbean",
+  "value": 9,
+  "desc": "Grows in 5 days. Sells well."
+ },
+ "potato": {
+  "name": "Potato",
+  "type": "produce",
+  "value": 14,
+  "heal": 8,
+  "desc": "Staple food. Eat it raw in a pinch."
+ },
+ "sunwheat": {
+  "name": "Sunwheat",
+  "type": "produce",
+  "value": 20,
+  "desc": "Golden grain."
+ },
+ "stitchleaf": {
+  "name": "Stitchleaf",
+  "type": "produce",
+  "value": 12,
+  "desc": "Fibrous leaf used for bandages."
+ },
+ "tallowbean": {
+  "name": "Tallowbean",
+  "type": "produce",
+  "value": 30,
+  "desc": "Oily bean. Good money."
+ },
+ "bandage": {
+  "name": "Bandage",
+  "type": "consumable",
+  "heal": 30,
+  "value": 8,
+  "desc": "Restores 30 health."
+ },
+ "medkit": {
+  "name": "Medkit",
+  "type": "consumable",
+  "heal": 70,
+  "value": 24,
+  "desc": "Restores 70 health."
+ },
+ "ammo_shell": {
+  "name": "Shotgun shells",
+  "type": "ammo",
+  "value": 2,
+  "desc": "For shotguns."
+ },
+ "ammo_rifle": {
+  "name": "Rifle rounds",
+  "type": "ammo",
+  "value": 1,
+  "desc": "For rifles."
+ },
+ "heartwood_windbreak": {
+  "name": "Heartwood of the Windbreak",
+  "type": "key",
+  "value": 0,
+  "desc": "Warm to the touch. The second gate wants it."
+ },
+ "ledger_page_1": {
+  "name": "Ledger page: Farrow plot",
+  "type": "lore",
+  "value": 0,
+  "desc": "Granary Office field ledger. Plot: Farrow. Taken: forty tonnes of topsoil. Returned: none. Note: the seam widens when we draw from it. Recommend drawing more."
+ },
+ "fieldhand_hat": {
+  "name": "Fieldhand hat",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "fieldhand",
+  "stats": {
+   "defense": 2
+  },
+  "value": 50,
+  "floor_min": 1,
+  "desc": "Fieldhand set. What everyone in the valley wore before the gate opened. Patched, honest, and better than nothing.",
+  "visual": "fieldhand_hat",
+  "no_drop": false
+ },
+ "fieldhand_jacket": {
+  "name": "Fieldhand jacket",
+  "type": "armor",
+  "slot": "chest",
+  "set": "fieldhand",
+  "stats": {
+   "defense": 4
+  },
+  "value": 74,
+  "floor_min": 1,
+  "desc": "Fieldhand set. What everyone in the valley wore before the gate opened. Patched, honest, and better than nothing.",
+  "visual": "fieldhand_jacket",
+  "no_drop": false
+ },
+ "fieldhand_gloves": {
+  "name": "Fieldhand gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "fieldhand",
+  "stats": {
+   "defense": 1
+  },
+  "value": 38,
+  "floor_min": 1,
+  "desc": "Fieldhand set. What everyone in the valley wore before the gate opened. Patched, honest, and better than nothing.",
+  "visual": "fieldhand_gloves",
+  "no_drop": false
+ },
+ "fieldhand_legs": {
+  "name": "Fieldhand trousers",
+  "type": "armor",
+  "slot": "pants",
+  "set": "fieldhand",
+  "stats": {
+   "defense": 2
+  },
+  "value": 50,
+  "floor_min": 1,
+  "desc": "Fieldhand set. What everyone in the valley wore before the gate opened. Patched, honest, and better than nothing.",
+  "visual": "fieldhand_legs",
+  "no_drop": false
+ },
+ "fieldhand_boots": {
+  "name": "Fieldhand boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "fieldhand",
+  "stats": {
+   "defense": 2,
+   "move_speed": 0.06
+  },
+  "value": 50,
+  "floor_min": 1,
+  "desc": "Fieldhand set. What everyone in the valley wore before the gate opened. Patched, honest, and better than nothing.",
+  "visual": "fieldhand_boots",
+  "no_drop": false
+ },
+ "harrowhide_helm": {
+  "name": "Harrow's horned cap",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "harrowhide",
+  "stats": {
+   "defense": 2,
+   "stagger": 0.1
+  },
+  "value": 50,
+  "floor_min": 1,
+  "desc": "Harrowhide set. Cut from Old Harrow where the hide had grown over the steel. It still smells of chaff and hot oil.",
+  "visual": "harrowhide_helm"
+ },
+ "harrowhide_coat": {
+  "name": "Harrowhide coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "harrowhide",
+  "stats": {
+   "defense": 4,
+   "max_hp": 15
+  },
+  "value": 74,
+  "floor_min": 1,
+  "desc": "Harrowhide set. Cut from Old Harrow where the hide had grown over the steel. It still smells of chaff and hot oil.",
+  "visual": "harrowhide_coat",
+  "rarity": "legendary"
+ },
+ "harrowhide_gloves": {
+  "name": "Hide mitts",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "harrowhide",
+  "stats": {
+   "defense": 1,
+   "melee_damage": 0.05
+  },
+  "value": 38,
+  "floor_min": 1,
+  "desc": "Harrowhide set. Cut from Old Harrow where the hide had grown over the steel. It still smells of chaff and hot oil.",
+  "visual": "harrowhide_gloves"
+ },
+ "harrowhide_legs": {
+  "name": "Hide chaps",
+  "type": "armor",
+  "slot": "pants",
+  "set": "harrowhide",
+  "stats": {
+   "defense": 2
+  },
+  "value": 50,
+  "floor_min": 1,
+  "desc": "Harrowhide set. Cut from Old Harrow where the hide had grown over the steel. It still smells of chaff and hot oil.",
+  "visual": "harrowhide_legs"
+ },
+ "harrowhide_boots": {
+  "name": "Hide boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "harrowhide",
+  "stats": {
+   "defense": 2,
+   "move_speed": 0.03
+  },
+  "value": 50,
+  "floor_min": 1,
+  "desc": "Harrowhide set. Cut from Old Harrow where the hide had grown over the steel. It still smells of chaff and hot oil.",
+  "visual": "harrowhide_boots"
+ },
+ "crowkeeper_helm": {
+  "name": "Crowkeeper's brim",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "crowkeeper",
+  "stats": {
+   "defense": 2,
+   "crit_chance": 0.03
+  },
+  "value": 56,
+  "floor_min": 2,
+  "desc": "Crowkeeper set. The Tallyman kept count of everything that crossed his field. Wear his coat and you start counting too.",
+  "visual": "crowkeeper_helm"
+ },
+ "crowkeeper_chest": {
+  "name": "Ledger coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "crowkeeper",
+  "stats": {
+   "defense": 4,
+   "range": 0.08
+  },
+  "value": 80,
+  "floor_min": 2,
+  "desc": "Crowkeeper set. The Tallyman kept count of everything that crossed his field. Wear his coat and you start counting too.",
+  "visual": "crowkeeper_chest"
+ },
+ "crowkeeper_gloves": {
+  "name": "Counting gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "crowkeeper",
+  "stats": {
+   "defense": 1,
+   "accuracy": 0.1
+  },
+  "value": 44,
+  "floor_min": 2,
+  "desc": "Crowkeeper set. The Tallyman kept count of everything that crossed his field. Wear his coat and you start counting too.",
+  "visual": "crowkeeper_gloves"
+ },
+ "crowkeeper_legs": {
+  "name": "Stilt-walker's trousers",
+  "type": "armor",
+  "slot": "pants",
+  "set": "crowkeeper",
+  "stats": {
+   "defense": 2
+  },
+  "value": 56,
+  "floor_min": 2,
+  "desc": "Crowkeeper set. The Tallyman kept count of everything that crossed his field. Wear his coat and you start counting too.",
+  "visual": "crowkeeper_legs"
+ },
+ "crowkeeper_boots": {
+  "name": "Fence-post boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "crowkeeper",
+  "stats": {
+   "defense": 2,
+   "move_speed": 0.03
+  },
+  "value": 56,
+  "floor_min": 2,
+  "desc": "Crowkeeper set. The Tallyman kept count of everything that crossed his field. Wear his coat and you start counting too.",
+  "visual": "crowkeeper_boots"
+ },
+ "wallowhide_helm": {
+  "name": "Tusked hood",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "wallowhide",
+  "stats": {
+   "defense": 2,
+   "melee_damage": 0.05
+  },
+  "value": 62,
+  "floor_min": 3,
+  "desc": "Wallowhide set. Marrow's hide, thick as a door and never quite dry. It makes the wearer want to charge things.",
+  "visual": "wallowhide_helm"
+ },
+ "wallowhide_chest": {
+  "name": "Wallowhide jerkin",
+  "type": "armor",
+  "slot": "chest",
+  "set": "wallowhide",
+  "stats": {
+   "defense": 5,
+   "max_hp": 18
+  },
+  "value": 98,
+  "floor_min": 3,
+  "desc": "Wallowhide set. Marrow's hide, thick as a door and never quite dry. It makes the wearer want to charge things.",
+  "visual": "wallowhide_chest"
+ },
+ "wallowhide_gloves": {
+  "name": "Mud wraps",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "wallowhide",
+  "stats": {
+   "defense": 1,
+   "melee_speed": 0.05
+  },
+  "value": 50,
+  "floor_min": 3,
+  "desc": "Wallowhide set. Marrow's hide, thick as a door and never quite dry. It makes the wearer want to charge things.",
+  "visual": "wallowhide_gloves"
+ },
+ "wallowhide_legs": {
+  "name": "Sty breeches",
+  "type": "armor",
+  "slot": "pants",
+  "set": "wallowhide",
+  "stats": {
+   "defense": 3
+  },
+  "value": 74,
+  "floor_min": 3,
+  "desc": "Wallowhide set. Marrow's hide, thick as a door and never quite dry. It makes the wearer want to charge things.",
+  "visual": "wallowhide_legs"
+ },
+ "wallowhide_boots": {
+  "name": "Trotter boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "wallowhide",
+  "stats": {
+   "defense": 2,
+   "move_speed": 0.03
+  },
+  "value": 62,
+  "floor_min": 3,
+  "desc": "Wallowhide set. Marrow's hide, thick as a door and never quite dry. It makes the wearer want to charge things.",
+  "visual": "wallowhide_boots"
+ },
+ "galvanic_helm": {
+  "name": "Vane-crest helm",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "galvanic",
+  "stats": {
+   "defense": 3,
+   "shock": 0.03
+  },
+  "value": 80,
+  "floor_min": 4,
+  "desc": "Galvanic set. Copper thread from the Weathervane's mast, woven into a storm coat. The hair on your arms never lies flat in it.",
+  "visual": "galvanic_helm"
+ },
+ "galvanic_chest": {
+  "name": "Conductor's coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "galvanic",
+  "stats": {
+   "defense": 6,
+   "resist": 0.02
+  },
+  "value": 116,
+  "floor_min": 4,
+  "desc": "Galvanic set. Copper thread from the Weathervane's mast, woven into a storm coat. The hair on your arms never lies flat in it.",
+  "visual": "galvanic_chest"
+ },
+ "galvanic_gloves": {
+  "name": "Rubber gauntlets",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "galvanic",
+  "stats": {
+   "defense": 1,
+   "reload_speed": 0.06
+  },
+  "value": 56,
+  "floor_min": 4,
+  "desc": "Galvanic set. Copper thread from the Weathervane's mast, woven into a storm coat. The hair on your arms never lies flat in it.",
+  "visual": "galvanic_gloves"
+ },
+ "galvanic_legs": {
+  "name": "Grounded leggings",
+  "type": "armor",
+  "slot": "pants",
+  "set": "galvanic",
+  "stats": {
+   "defense": 3
+  },
+  "value": 80,
+  "floor_min": 4,
+  "desc": "Galvanic set. Copper thread from the Weathervane's mast, woven into a storm coat. The hair on your arms never lies flat in it.",
+  "visual": "galvanic_legs"
+ },
+ "galvanic_boots": {
+  "name": "Insulated boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "galvanic",
+  "stats": {
+   "defense": 3,
+   "move_speed": 0.03
+  },
+  "value": 80,
+  "floor_min": 4,
+  "desc": "Galvanic set. Copper thread from the Weathervane's mast, woven into a storm coat. The hair on your arms never lies flat in it.",
+  "visual": "galvanic_boots"
+ },
+ "orchardist_helm": {
+  "name": "Grafter's veil",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "orchardist",
+  "stats": {
+   "defense": 3,
+   "bleed": 0.08
+  },
+  "value": 86,
+  "floor_min": 5,
+  "desc": "Orchardist set. Grafter Wyle's working clothes, bound in the same tape he used on the trees. Cuts made in them close by themselves.",
+  "visual": "orchardist_helm"
+ },
+ "orchardist_chest": {
+  "name": "Tape-bound vest",
+  "type": "armor",
+  "slot": "chest",
+  "set": "orchardist",
+  "stats": {
+   "defense": 6,
+   "regen": 0.2
+  },
+  "value": 122,
+  "floor_min": 5,
+  "desc": "Orchardist set. Grafter Wyle's working clothes, bound in the same tape he used on the trees. Cuts made in them close by themselves.",
+  "visual": "orchardist_chest"
+ },
+ "orchardist_gloves": {
+  "name": "Pruning gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "orchardist",
+  "stats": {
+   "defense": 2,
+   "melee_speed": 0.06
+  },
+  "value": 74,
+  "floor_min": 5,
+  "desc": "Orchardist set. Grafter Wyle's working clothes, bound in the same tape he used on the trees. Cuts made in them close by themselves.",
+  "visual": "orchardist_gloves"
+ },
+ "orchardist_legs": {
+  "name": "Ladder breeches",
+  "type": "armor",
+  "slot": "pants",
+  "set": "orchardist",
+  "stats": {
+   "defense": 3
+  },
+  "value": 86,
+  "floor_min": 5,
+  "desc": "Orchardist set. Grafter Wyle's working clothes, bound in the same tape he used on the trees. Cuts made in them close by themselves.",
+  "visual": "orchardist_legs"
+ },
+ "orchardist_boots": {
+  "name": "Orchard boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "orchardist",
+  "stats": {
+   "defense": 3,
+   "move_speed": 0.03
+  },
+  "value": 86,
+  "floor_min": 5,
+  "desc": "Orchardist set. Grafter Wyle's working clothes, bound in the same tape he used on the trees. Cuts made in them close by themselves.",
+  "visual": "orchardist_boots"
+ },
+ "leechskin_helm": {
+  "name": "Pond hood",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "leechskin",
+  "stats": {
+   "defense": 3,
+   "regen": 0.2
+  },
+  "value": 92,
+  "floor_min": 6,
+  "desc": "Leechskin set. Slick, black-green and always cool. It was the Millpond Leech's, and it has not forgotten how to feed.",
+  "visual": "leechskin_helm"
+ },
+ "leechskin_chest": {
+  "name": "Leechskin coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "leechskin",
+  "stats": {
+   "defense": 6,
+   "max_hp": 20
+  },
+  "value": 128,
+  "floor_min": 6,
+  "desc": "Leechskin set. Slick, black-green and always cool. It was the Millpond Leech's, and it has not forgotten how to feed.",
+  "visual": "leechskin_chest"
+ },
+ "leechskin_gloves": {
+  "name": "Slick gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "leechskin",
+  "stats": {
+   "defense": 2,
+   "lifesteal": 0.003
+  },
+  "value": 80,
+  "floor_min": 6,
+  "desc": "Leechskin set. Slick, black-green and always cool. It was the Millpond Leech's, and it has not forgotten how to feed.",
+  "visual": "leechskin_gloves"
+ },
+ "leechskin_legs": {
+  "name": "Mire leggings",
+  "type": "armor",
+  "slot": "pants",
+  "set": "leechskin",
+  "stats": {
+   "defense": 4
+  },
+  "value": 104,
+  "floor_min": 6,
+  "desc": "Leechskin set. Slick, black-green and always cool. It was the Millpond Leech's, and it has not forgotten how to feed.",
+  "visual": "leechskin_legs"
+ },
+ "leechskin_boots": {
+  "name": "Wading boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "leechskin",
+  "stats": {
+   "defense": 3,
+   "move_speed": 0.03
+  },
+  "value": 92,
+  "floor_min": 6,
+  "desc": "Leechskin set. Slick, black-green and always cool. It was the Millpond Leech's, and it has not forgotten how to feed.",
+  "visual": "leechskin_boots"
+ },
+ "sexton_helm": {
+  "name": "Ringer's cowl",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "sexton",
+  "stats": {
+   "defense": 4,
+   "resist": 0.02
+  },
+  "value": 110,
+  "floor_min": 7,
+  "desc": "Sexton set. Bell bronze, hammered flat by Osk between the hours. A blow on it rings, faintly, and is less than it was.",
+  "visual": "sexton_helm"
+ },
+ "sexton_chest": {
+  "name": "Bell-bronze plate",
+  "type": "armor",
+  "slot": "chest",
+  "set": "sexton",
+  "stats": {
+   "defense": 7,
+   "shield": 8
+  },
+  "value": 146,
+  "floor_min": 7,
+  "desc": "Sexton set. Bell bronze, hammered flat by Osk between the hours. A blow on it rings, faintly, and is less than it was.",
+  "visual": "sexton_chest"
+ },
+ "sexton_gloves": {
+  "name": "Rope-wound gauntlets",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "sexton",
+  "stats": {
+   "defense": 2,
+   "stagger": 0.1
+  },
+  "value": 86,
+  "floor_min": 7,
+  "desc": "Sexton set. Bell bronze, hammered flat by Osk between the hours. A blow on it rings, faintly, and is less than it was.",
+  "visual": "sexton_gloves"
+ },
+ "sexton_legs": {
+  "name": "Verdigris greaves",
+  "type": "armor",
+  "slot": "pants",
+  "set": "sexton",
+  "stats": {
+   "defense": 4
+  },
+  "value": 110,
+  "floor_min": 7,
+  "desc": "Sexton set. Bell bronze, hammered flat by Osk between the hours. A blow on it rings, faintly, and is less than it was.",
+  "visual": "sexton_legs"
+ },
+ "sexton_boots": {
+  "name": "Sexton's boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "sexton",
+  "stats": {
+   "defense": 3,
+   "move_speed": 0.03
+  },
+  "value": 98,
+  "floor_min": 7,
+  "desc": "Sexton set. Bell bronze, hammered flat by Osk between the hours. A blow on it rings, faintly, and is less than it was.",
+  "visual": "sexton_boots"
+ },
+ "wickerbound_helm": {
+  "name": "Reed crown",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "wickerbound",
+  "stats": {
+   "defense": 4,
+   "burn": 0.04
+  },
+  "value": 116,
+  "floor_min": 8,
+  "desc": "Wickerbound set. Woven by the Wickerwife for someone she never finished. Light, dry, and warm from an ember that is no longer there.",
+  "visual": "wickerbound_helm"
+ },
+ "wickerbound_chest": {
+  "name": "Woven cuirass",
+  "type": "armor",
+  "slot": "chest",
+  "set": "wickerbound",
+  "stats": {
+   "defense": 8
+  },
+  "value": 164,
+  "floor_min": 8,
+  "desc": "Wickerbound set. Woven by the Wickerwife for someone she never finished. Light, dry, and warm from an ember that is no longer there.",
+  "visual": "wickerbound_chest"
+ },
+ "wickerbound_gloves": {
+  "name": "Wicker bracers",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "wickerbound",
+  "stats": {
+   "defense": 2,
+   "fire_rate": 0.04
+  },
+  "value": 92,
+  "floor_min": 8,
+  "desc": "Wickerbound set. Woven by the Wickerwife for someone she never finished. Light, dry, and warm from an ember that is no longer there.",
+  "visual": "wickerbound_gloves"
+ },
+ "wickerbound_legs": {
+  "name": "Rush skirt",
+  "type": "armor",
+  "slot": "pants",
+  "set": "wickerbound",
+  "stats": {
+   "defense": 4
+  },
+  "value": 116,
+  "floor_min": 8,
+  "desc": "Wickerbound set. Woven by the Wickerwife for someone she never finished. Light, dry, and warm from an ember that is no longer there.",
+  "visual": "wickerbound_legs"
+ },
+ "wickerbound_boots": {
+  "name": "Fen sandals",
+  "type": "armor",
+  "slot": "boots",
+  "set": "wickerbound",
+  "stats": {
+   "defense": 3,
+   "move_speed": 0.05
+  },
+  "value": 104,
+  "floor_min": 8,
+  "desc": "Wickerbound set. Woven by the Wickerwife for someone she never finished. Light, dry, and warm from an ember that is no longer there.",
+  "visual": "wickerbound_boots"
+ },
+ "gantryman_helm": {
+  "name": "Hard hat",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "gantryman",
+  "stats": {
+   "defense": 4,
+   "summon_damage": 0.1
+  },
+  "value": 122,
+  "floor_min": 9,
+  "desc": "Gantryman set. Yard issue: hazard yellow gone to rust. The lamp on the helmet still comes on at shift change.",
+  "visual": "gantryman_helm"
+ },
+ "gantryman_chest": {
+  "name": "Hazard vest",
+  "type": "armor",
+  "slot": "chest",
+  "set": "gantryman",
+  "stats": {
+   "defense": 8,
+   "max_hp": 15
+  },
+  "value": 170,
+  "floor_min": 9,
+  "desc": "Gantryman set. Yard issue: hazard yellow gone to rust. The lamp on the helmet still comes on at shift change.",
+  "visual": "gantryman_chest"
+ },
+ "gantryman_gloves": {
+  "name": "Rigger's gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "gantryman",
+  "stats": {
+   "defense": 2,
+   "gather": 0.15
+  },
+  "value": 98,
+  "floor_min": 9,
+  "desc": "Gantryman set. Yard issue: hazard yellow gone to rust. The lamp on the helmet still comes on at shift change.",
+  "visual": "gantryman_gloves"
+ },
+ "gantryman_legs": {
+  "name": "Yard overalls",
+  "type": "armor",
+  "slot": "pants",
+  "set": "gantryman",
+  "stats": {
+   "defense": 4
+  },
+  "value": 122,
+  "floor_min": 9,
+  "desc": "Gantryman set. Yard issue: hazard yellow gone to rust. The lamp on the helmet still comes on at shift change.",
+  "visual": "gantryman_legs"
+ },
+ "gantryman_boots": {
+  "name": "Steel-toe boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "gantryman",
+  "stats": {
+   "defense": 4,
+   "move_speed": 0.03
+  },
+  "value": 122,
+  "floor_min": 9,
+  "desc": "Gantryman set. Yard issue: hazard yellow gone to rust. The lamp on the helmet still comes on at shift change.",
+  "visual": "gantryman_boots"
+ },
+ "muster_captain_helm": {
+  "name": "Captain's hat",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "muster_captain",
+  "stats": {
+   "defense": 4,
+   "crit_chance": 0.03
+  },
+  "value": 128,
+  "floor_min": 10,
+  "desc": "Muster Captain set. Captain Vane's coat, wine red with brass buttons, cut for someone who expected to be seen leading.",
+  "visual": "muster_captain_helm"
+ },
+ "muster_captain_chest": {
+  "name": "Muster coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "muster_captain",
+  "stats": {
+   "defense": 8,
+   "gun_damage": 0.05
+  },
+  "value": 176,
+  "floor_min": 10,
+  "desc": "Muster Captain set. Captain Vane's coat, wine red with brass buttons, cut for someone who expected to be seen leading.",
+  "visual": "muster_captain_chest"
+ },
+ "muster_captain_gloves": {
+  "name": "Duelling gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "muster_captain",
+  "stats": {
+   "defense": 2,
+   "reload_speed": 0.1
+  },
+  "value": 104,
+  "floor_min": 10,
+  "desc": "Muster Captain set. Captain Vane's coat, wine red with brass buttons, cut for someone who expected to be seen leading.",
+  "visual": "muster_captain_gloves"
+ },
+ "muster_captain_legs": {
+  "name": "Parade trousers",
+  "type": "armor",
+  "slot": "pants",
+  "set": "muster_captain",
+  "stats": {
+   "defense": 5
+  },
+  "value": 140,
+  "floor_min": 10,
+  "desc": "Muster Captain set. Captain Vane's coat, wine red with brass buttons, cut for someone who expected to be seen leading.",
+  "visual": "muster_captain_legs"
+ },
+ "muster_captain_boots": {
+  "name": "Cavalry boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "muster_captain",
+  "stats": {
+   "defense": 4,
+   "move_speed": 0.03
+  },
+  "value": 128,
+  "floor_min": 10,
+  "desc": "Muster Captain set. Captain Vane's coat, wine red with brass buttons, cut for someone who expected to be seen leading.",
+  "visual": "muster_captain_boots"
+ },
+ "smelter_helm": {
+  "name": "Choir mask",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "smelter",
+  "stats": {
+   "defense": 4,
+   "explosive": 0.03
+  },
+  "value": 134,
+  "floor_min": 11,
+  "desc": "Smelter set. Foundry leathers baked hard by the Choir's heat. They do not burn. Most things near them do.",
+  "visual": "smelter_helm"
+ },
+ "smelter_chest": {
+  "name": "Smelter's apron",
+  "type": "armor",
+  "slot": "chest",
+  "set": "smelter",
+  "stats": {
+   "defense": 9,
+   "resist": 0.03
+  },
+  "value": 194,
+  "floor_min": 11,
+  "desc": "Smelter set. Foundry leathers baked hard by the Choir's heat. They do not burn. Most things near them do.",
+  "visual": "smelter_chest"
+ },
+ "smelter_gloves": {
+  "name": "Foundry mitts",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "smelter",
+  "stats": {
+   "defense": 2,
+   "blast_radius": 0.1
+  },
+  "value": 110,
+  "floor_min": 11,
+  "desc": "Smelter set. Foundry leathers baked hard by the Choir's heat. They do not burn. Most things near them do.",
+  "visual": "smelter_gloves"
+ },
+ "smelter_legs": {
+  "name": "Slag trousers",
+  "type": "armor",
+  "slot": "pants",
+  "set": "smelter",
+  "stats": {
+   "defense": 5
+  },
+  "value": 146,
+  "floor_min": 11,
+  "desc": "Smelter set. Foundry leathers baked hard by the Choir's heat. They do not burn. Most things near them do.",
+  "visual": "smelter_legs"
+ },
+ "smelter_boots": {
+  "name": "Clinker boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "smelter",
+  "stats": {
+   "defense": 4,
+   "move_speed": 0.03
+  },
+  "value": 134,
+  "floor_min": 11,
+  "desc": "Smelter set. Foundry leathers baked hard by the Choir's heat. They do not burn. Most things near them do.",
+  "visual": "smelter_boots"
+ },
+ "signalman_helm": {
+  "name": "Conductor's cap",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "signalman",
+  "stats": {
+   "defense": 5,
+   "max_hp": 10
+  },
+  "value": 152,
+  "floor_min": 12,
+  "desc": "Signalman set. A railwayman's heavy coat with a lamp at the collar. It was built to stand on a platform while something very large went past.",
+  "visual": "signalman_helm"
+ },
+ "signalman_chest": {
+  "name": "Signal coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "signalman",
+  "stats": {
+   "defense": 10,
+   "max_hp": 25
+  },
+  "value": 212,
+  "floor_min": 12,
+  "desc": "Signalman set. A railwayman's heavy coat with a lamp at the collar. It was built to stand on a platform while something very large went past.",
+  "visual": "signalman_chest"
+ },
+ "signalman_gloves": {
+  "name": "Lamp gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "signalman",
+  "stats": {
+   "defense": 3,
+   "stagger": 0.12
+  },
+  "value": 128,
+  "floor_min": 12,
+  "desc": "Signalman set. A railwayman's heavy coat with a lamp at the collar. It was built to stand on a platform while something very large went past.",
+  "visual": "signalman_gloves"
+ },
+ "signalman_legs": {
+  "name": "Brakeman's trousers",
+  "type": "armor",
+  "slot": "pants",
+  "set": "signalman",
+  "stats": {
+   "defense": 5
+  },
+  "value": 152,
+  "floor_min": 12,
+  "desc": "Signalman set. A railwayman's heavy coat with a lamp at the collar. It was built to stand on a platform while something very large went past.",
+  "visual": "signalman_legs"
+ },
+ "signalman_boots": {
+  "name": "Platform boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "signalman",
+  "stats": {
+   "defense": 4,
+   "move_speed": 0.03
+  },
+  "value": 140,
+  "floor_min": 12,
+  "desc": "Signalman set. A railwayman's heavy coat with a lamp at the collar. It was built to stand on a platform while something very large went past.",
+  "visual": "signalman_boots"
+ },
+ "silkstep_helm": {
+  "name": "Porcelain mask",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "silkstep",
+  "stats": {
+   "defense": 5,
+   "dodge": 0.02
+  },
+  "value": 158,
+  "floor_min": 13,
+  "desc": "Silkstep set. Queen Tessel's own thread, woven so fine it makes no sound. You are a little harder to look at in it.",
+  "visual": "silkstep_helm"
+ },
+ "silkstep_chest": {
+  "name": "Silk wrap",
+  "type": "armor",
+  "slot": "chest",
+  "set": "silkstep",
+  "stats": {
+   "defense": 10
+  },
+  "value": 218,
+  "floor_min": 13,
+  "desc": "Silkstep set. Queen Tessel's own thread, woven so fine it makes no sound. You are a little harder to look at in it.",
+  "visual": "silkstep_chest"
+ },
+ "silkstep_gloves": {
+  "name": "Needle gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "silkstep",
+  "stats": {
+   "defense": 3,
+   "crit_damage": 0.1
+  },
+  "value": 134,
+  "floor_min": 13,
+  "desc": "Silkstep set. Queen Tessel's own thread, woven so fine it makes no sound. You are a little harder to look at in it.",
+  "visual": "silkstep_gloves"
+ },
+ "silkstep_legs": {
+  "name": "Thread leggings",
+  "type": "armor",
+  "slot": "pants",
+  "set": "silkstep",
+  "stats": {
+   "defense": 6
+  },
+  "value": 170,
+  "floor_min": 13,
+  "desc": "Silkstep set. Queen Tessel's own thread, woven so fine it makes no sound. You are a little harder to look at in it.",
+  "visual": "silkstep_legs"
+ },
+ "silkstep_boots": {
+  "name": "Soft shoes",
+  "type": "armor",
+  "slot": "boots",
+  "set": "silkstep",
+  "stats": {
+   "defense": 4,
+   "move_speed": 0.07
+  },
+  "value": 146,
+  "floor_min": 13,
+  "desc": "Silkstep set. Queen Tessel's own thread, woven so fine it makes no sound. You are a little harder to look at in it.",
+  "visual": "silkstep_boots"
+ },
+ "sporeskin_helm": {
+  "name": "Spore cap",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "sporeskin",
+  "stats": {
+   "defense": 5,
+   "poison": 0.05
+  },
+  "value": 164,
+  "floor_min": 14,
+  "desc": "Sporeskin set. It is not cloth. It grew to fit whoever picked it up, and it breathes when you do.",
+  "visual": "sporeskin_helm"
+ },
+ "sporeskin_chest": {
+  "name": "Mycelium coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "sporeskin",
+  "stats": {
+   "defense": 10,
+   "regen": 0.3
+  },
+  "value": 224,
+  "floor_min": 14,
+  "desc": "Sporeskin set. It is not cloth. It grew to fit whoever picked it up, and it breathes when you do.",
+  "visual": "sporeskin_chest"
+ },
+ "sporeskin_gloves": {
+  "name": "Gill gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "sporeskin",
+  "stats": {
+   "defense": 3,
+   "status_damage": 0.1
+  },
+  "value": 140,
+  "floor_min": 14,
+  "desc": "Sporeskin set. It is not cloth. It grew to fit whoever picked it up, and it breathes when you do.",
+  "visual": "sporeskin_gloves"
+ },
+ "sporeskin_legs": {
+  "name": "Rot leggings",
+  "type": "armor",
+  "slot": "pants",
+  "set": "sporeskin",
+  "stats": {
+   "defense": 6
+  },
+  "value": 176,
+  "floor_min": 14,
+  "desc": "Sporeskin set. It is not cloth. It grew to fit whoever picked it up, and it breathes when you do.",
+  "visual": "sporeskin_legs"
+ },
+ "sporeskin_boots": {
+  "name": "Root boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "sporeskin",
+  "stats": {
+   "defense": 5,
+   "move_speed": 0.03
+  },
+  "value": 164,
+  "floor_min": 14,
+  "desc": "Sporeskin set. It is not cloth. It grew to fit whoever picked it up, and it breathes when you do.",
+  "visual": "sporeskin_boots"
+ },
+ "stillwater_helm": {
+  "name": "Mirror mask",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "stillwater",
+  "stats": {
+   "defense": 6,
+   "crit_chance": 0.03
+  },
+  "value": 182,
+  "floor_min": 15,
+  "desc": "Stillwater set. Black glass that shows the room a moment late. Whatever you do in it happens twice, now and then.",
+  "visual": "stillwater_helm"
+ },
+ "stillwater_chest": {
+  "name": "Glass coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "stillwater",
+  "stats": {
+   "defense": 11,
+   "dodge": 0.02
+  },
+  "value": 242,
+  "floor_min": 15,
+  "desc": "Stillwater set. Black glass that shows the room a moment late. Whatever you do in it happens twice, now and then.",
+  "visual": "stillwater_chest"
+ },
+ "stillwater_gloves": {
+  "name": "Still gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "stillwater",
+  "stats": {
+   "defense": 3,
+   "echo": 0.03
+  },
+  "value": 146,
+  "floor_min": 15,
+  "desc": "Stillwater set. Black glass that shows the room a moment late. Whatever you do in it happens twice, now and then.",
+  "visual": "stillwater_gloves"
+ },
+ "stillwater_legs": {
+  "name": "Ripple leggings",
+  "type": "armor",
+  "slot": "pants",
+  "set": "stillwater",
+  "stats": {
+   "defense": 6
+  },
+  "value": 182,
+  "floor_min": 15,
+  "desc": "Stillwater set. Black glass that shows the room a moment late. Whatever you do in it happens twice, now and then.",
+  "visual": "stillwater_legs"
+ },
+ "stillwater_boots": {
+  "name": "Reflection boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "stillwater",
+  "stats": {
+   "defense": 5,
+   "move_speed": 0.03
+  },
+  "value": 170,
+  "floor_min": 15,
+  "desc": "Stillwater set. Black glass that shows the room a moment late. Whatever you do in it happens twice, now and then.",
+  "visual": "stillwater_boots"
+ },
+ "barkplate_helm": {
+  "name": "Wyrm crest",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "barkplate",
+  "stats": {
+   "defense": 6,
+   "thorns": 6
+  },
+  "value": 188,
+  "floor_min": 16,
+  "desc": "Barkplate set. Plates from the Rootwyrm's back, ringed like trees. Things that bite it regret it.",
+  "visual": "barkplate_helm"
+ },
+ "barkplate_chest": {
+  "name": "Barkplate",
+  "type": "armor",
+  "slot": "chest",
+  "set": "barkplate",
+  "stats": {
+   "defense": 12,
+   "max_hp": 25
+  },
+  "value": 260,
+  "floor_min": 16,
+  "desc": "Barkplate set. Plates from the Rootwyrm's back, ringed like trees. Things that bite it regret it.",
+  "visual": "barkplate_chest"
+ },
+ "barkplate_gloves": {
+  "name": "Bark gauntlets",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "barkplate",
+  "stats": {
+   "defense": 3,
+   "thorns": 6
+  },
+  "value": 152,
+  "floor_min": 16,
+  "desc": "Barkplate set. Plates from the Rootwyrm's back, ringed like trees. Things that bite it regret it.",
+  "visual": "barkplate_gloves"
+ },
+ "barkplate_legs": {
+  "name": "Root greaves",
+  "type": "armor",
+  "slot": "pants",
+  "set": "barkplate",
+  "stats": {
+   "defense": 6
+  },
+  "value": 188,
+  "floor_min": 16,
+  "desc": "Barkplate set. Plates from the Rootwyrm's back, ringed like trees. Things that bite it regret it.",
+  "visual": "barkplate_legs"
+ },
+ "barkplate_boots": {
+  "name": "Trunk boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "barkplate",
+  "stats": {
+   "defense": 5,
+   "move_speed": 0.03
+  },
+  "value": 176,
+  "floor_min": 16,
+  "desc": "Barkplate set. Plates from the Rootwyrm's back, ringed like trees. Things that bite it regret it.",
+  "visual": "barkplate_boots"
+ },
+ "gatewright_helm": {
+  "name": "Mason's hood",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "gatewright",
+  "stats": {
+   "defense": 6,
+   "cooldown": 0.04
+  },
+  "value": 194,
+  "floor_min": 17,
+  "desc": "Gatewright set. A mason's hood and mantle with the keystone set at the throat. Doors open a little more easily for you.",
+  "visual": "gatewright_helm"
+ },
+ "gatewright_chest": {
+  "name": "Keystone mantle",
+  "type": "armor",
+  "slot": "chest",
+  "set": "gatewright",
+  "stats": {
+   "defense": 12,
+   "shield": 10
+  },
+  "value": 266,
+  "floor_min": 17,
+  "desc": "Gatewright set. A mason's hood and mantle with the keystone set at the throat. Doors open a little more easily for you.",
+  "visual": "gatewright_chest"
+ },
+ "gatewright_gloves": {
+  "name": "Compass gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "gatewright",
+  "stats": {
+   "defense": 3,
+   "portal_damage": 0.1
+  },
+  "value": 158,
+  "floor_min": 17,
+  "desc": "Gatewright set. A mason's hood and mantle with the keystone set at the throat. Doors open a little more easily for you.",
+  "visual": "gatewright_gloves"
+ },
+ "gatewright_legs": {
+  "name": "Slate robes",
+  "type": "armor",
+  "slot": "pants",
+  "set": "gatewright",
+  "stats": {
+   "defense": 7
+  },
+  "value": 206,
+  "floor_min": 17,
+  "desc": "Gatewright set. A mason's hood and mantle with the keystone set at the throat. Doors open a little more easily for you.",
+  "visual": "gatewright_legs"
+ },
+ "gatewright_boots": {
+  "name": "Stair boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "gatewright",
+  "stats": {
+   "defense": 5,
+   "move_speed": 0.03
+  },
+  "value": 182,
+  "floor_min": 17,
+  "desc": "Gatewright set. A mason's hood and mantle with the keystone set at the throat. Doors open a little more easily for you.",
+  "visual": "gatewright_boots"
+ },
+ "chronicler_helm": {
+  "name": "Sundial circlet",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "chronicler",
+  "stats": {
+   "defense": 6,
+   "xp": 0.05
+  },
+  "value": 200,
+  "floor_min": 18,
+  "desc": "Chronicler set. The readers' robes: one sleeve day, one sleeve night. The pockets always have something in them.",
+  "visual": "chronicler_helm"
+ },
+ "chronicler_chest": {
+  "name": "Chronicler's robe",
+  "type": "armor",
+  "slot": "chest",
+  "set": "chronicler",
+  "stats": {
+   "defense": 12,
+   "money": 0.1
+  },
+  "value": 272,
+  "floor_min": 18,
+  "desc": "Chronicler set. The readers' robes: one sleeve day, one sleeve night. The pockets always have something in them.",
+  "visual": "chronicler_chest"
+ },
+ "chronicler_gloves": {
+  "name": "Page gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "chronicler",
+  "stats": {
+   "defense": 4,
+   "luck": 0.05
+  },
+  "value": 176,
+  "floor_min": 18,
+  "desc": "Chronicler set. The readers' robes: one sleeve day, one sleeve night. The pockets always have something in them.",
+  "visual": "chronicler_gloves"
+ },
+ "chronicler_legs": {
+  "name": "Dusk leggings",
+  "type": "armor",
+  "slot": "pants",
+  "set": "chronicler",
+  "stats": {
+   "defense": 7
+  },
+  "value": 212,
+  "floor_min": 18,
+  "desc": "Chronicler set. The readers' robes: one sleeve day, one sleeve night. The pockets always have something in them.",
+  "visual": "chronicler_legs"
+ },
+ "chronicler_boots": {
+  "name": "Dawn slippers",
+  "type": "armor",
+  "slot": "boots",
+  "set": "chronicler",
+  "stats": {
+   "defense": 5,
+   "move_speed": 0.03
+  },
+  "value": 188,
+  "floor_min": 18,
+  "desc": "Chronicler set. The readers' robes: one sleeve day, one sleeve night. The pockets always have something in them.",
+  "visual": "chronicler_boots"
+ },
+ "fallowfield_helm": {
+  "name": "Husk veil",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "fallowfield",
+  "stats": {
+   "defense": 6,
+   "heal_power": 0.08
+  },
+  "value": 206,
+  "floor_min": 19,
+  "desc": "Fallowfield set. Chaff and husk, pressed into something like cloth. Wounds under it take their time opening.",
+  "visual": "fallowfield_helm"
+ },
+ "fallowfield_chest": {
+  "name": "Chaff coat",
+  "type": "armor",
+  "slot": "chest",
+  "set": "fallowfield",
+  "stats": {
+   "defense": 13,
+   "max_hp": 30
+  },
+  "value": 290,
+  "floor_min": 19,
+  "desc": "Fallowfield set. Chaff and husk, pressed into something like cloth. Wounds under it take their time opening.",
+  "visual": "fallowfield_chest"
+ },
+ "fallowfield_gloves": {
+  "name": "Seed gloves",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "fallowfield",
+  "stats": {
+   "defense": 4,
+   "regen": 0.3
+  },
+  "value": 182,
+  "floor_min": 19,
+  "desc": "Fallowfield set. Chaff and husk, pressed into something like cloth. Wounds under it take their time opening.",
+  "visual": "fallowfield_gloves"
+ },
+ "fallowfield_legs": {
+  "name": "Furrow trousers",
+  "type": "armor",
+  "slot": "pants",
+  "set": "fallowfield",
+  "stats": {
+   "defense": 7
+  },
+  "value": 218,
+  "floor_min": 19,
+  "desc": "Fallowfield set. Chaff and husk, pressed into something like cloth. Wounds under it take their time opening.",
+  "visual": "fallowfield_legs"
+ },
+ "fallowfield_boots": {
+  "name": "Fallow boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "fallowfield",
+  "stats": {
+   "defense": 6,
+   "move_speed": 0.03
+  },
+  "value": 206,
+  "floor_min": 19,
+  "desc": "Fallowfield set. Chaff and husk, pressed into something like cloth. Wounds under it take their time opening.",
+  "visual": "fallowfield_boots"
+ },
+ "rootbound_helm": {
+  "name": "Archborn crown",
+  "type": "armor",
+  "slot": "helmet",
+  "set": "rootbound",
+  "stats": {
+   "defense": 7,
+   "crit_chance": 0.04
+  },
+  "value": 224,
+  "floor_min": 20,
+  "desc": "Rootbound set. Root and old stone from the First Arch itself, with a little of its light left in the seams. There is nothing deeper to wear.",
+  "visual": "rootbound_helm"
+ },
+ "rootbound_chest": {
+  "name": "Rootbound plate",
+  "type": "armor",
+  "slot": "chest",
+  "set": "rootbound",
+  "stats": {
+   "defense": 14,
+   "max_hp": 30,
+   "resist": 0.03
+  },
+  "value": 308,
+  "floor_min": 20,
+  "desc": "Rootbound set. Root and old stone from the First Arch itself, with a little of its light left in the seams. There is nothing deeper to wear.",
+  "visual": "rootbound_chest"
+ },
+ "rootbound_gloves": {
+  "name": "Rootglass gauntlets",
+  "type": "armor",
+  "slot": "gloves",
+  "set": "rootbound",
+  "stats": {
+   "defense": 4,
+   "damage": 0.04
+  },
+  "value": 188,
+  "floor_min": 20,
+  "desc": "Rootbound set. Root and old stone from the First Arch itself, with a little of its light left in the seams. There is nothing deeper to wear.",
+  "visual": "rootbound_gloves"
+ },
+ "rootbound_legs": {
+  "name": "Heartwood greaves",
+  "type": "armor",
+  "slot": "pants",
+  "set": "rootbound",
+  "stats": {
+   "defense": 8
+  },
+  "value": 236,
+  "floor_min": 20,
+  "desc": "Rootbound set. Root and old stone from the First Arch itself, with a little of its light left in the seams. There is nothing deeper to wear.",
+  "visual": "rootbound_legs"
+ },
+ "rootbound_boots": {
+  "name": "First-root boots",
+  "type": "armor",
+  "slot": "boots",
+  "set": "rootbound",
+  "stats": {
+   "defense": 6,
+   "move_speed": 0.03
+  },
+  "value": 212,
+  "floor_min": 20,
+  "desc": "Rootbound set. Root and old stone from the First Arch itself, with a little of its light left in the seams. There is nothing deeper to wear.",
+  "visual": "rootbound_boots"
+ },
+ "charm_horseshoe": {
+  "name": "Bent horseshoe",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "luck": 0.15
+  },
+  "value": 50,
+  "floor_min": 1,
+  "desc": "Nailed over a door that is not there any more.",
+  "visual": ""
+ },
+ "charm_ledger_clip": {
+  "name": "Ledger clip",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "money": 0.15
+  },
+  "value": 50,
+  "floor_min": 1,
+  "desc": "A brass clip from the Granary Office. Money stays put under it.",
+  "visual": ""
+ },
+ "charm_whetstone": {
+  "name": "Pocket whetstone",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "melee_damage": 0.1,
+   "bleed": 0.1
+  },
+  "value": 60,
+  "floor_min": 2,
+  "desc": "Worn into a curve by one thumb.",
+  "visual": ""
+ },
+ "charm_tally_bead": {
+  "name": "Tally-bead charm",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "crit_chance": 0.06
+  },
+  "value": 60,
+  "floor_min": 2,
+  "desc": "One of the Tallyman's beads on a cord. It clicks when something is about to go right.",
+  "visual": ""
+ },
+ "charm_mainspring": {
+  "name": "Spare mainspring",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "reload_speed": 0.12
+  },
+  "value": 70,
+  "floor_min": 3,
+  "desc": "Somebody's spare, wound and never used.",
+  "visual": ""
+ },
+ "charm_hares_foot": {
+  "name": "Hare's foot",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "move_speed": 0.05,
+   "dodge": 0.04
+  },
+  "value": 80,
+  "floor_min": 4,
+  "desc": "Quick, even now.",
+  "visual": ""
+ },
+ "charm_stitchleaf": {
+  "name": "Pressed stitchleaf",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "regen": 0.5,
+   "heal_power": 0.15
+  },
+  "value": 90,
+  "floor_min": 5,
+  "desc": "Kept between two pages until it was needed.",
+  "visual": ""
+ },
+ "charm_rootglass": {
+  "name": "Rootglass bead",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "shield": 15
+  },
+  "value": 100,
+  "floor_min": 6,
+  "desc": "A drop of the Rootbed, hard and clear.",
+  "visual": ""
+ },
+ "charm_bell_shard": {
+  "name": "Bell shard",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "resist": 0.06
+  },
+  "value": 110,
+  "floor_min": 7,
+  "desc": "A sliver of Osk's bell. It hums before you are hit.",
+  "visual": ""
+ },
+ "charm_storm_cup": {
+  "name": "Storm-cup pendant",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "shock": 0.08
+  },
+  "value": 120,
+  "floor_min": 8,
+  "desc": "Turns on its cord when there is no wind.",
+  "visual": ""
+ },
+ "charm_gate_key": {
+  "name": "Old gate key",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "cooldown": 0.1,
+   "portal_damage": 0.15
+  },
+  "value": 160,
+  "floor_min": 12,
+  "desc": "It fits nothing, and everything opens a little for it.",
+  "visual": ""
+ },
+ "charm_first_root": {
+  "name": "First-root knot",
+  "type": "armor",
+  "slot": "accessory",
+  "set": "",
+  "stats": {
+   "damage": 0.08,
+   "max_hp_pct": 0.1
+  },
+  "value": 220,
+  "floor_min": 18,
+  "desc": "A knot of the First Arch's root. It is warm, and it is on your side.",
+  "visual": ""
+ },
+ "fiber": {
+  "name": "Reed Fibre",
+  "type": "material",
+  "desc": "Tough plant fibre. Cord, cloth and bowstrings start here.",
+  "value": 4,
+  "rarity": "common"
+ },
+ "tally_bead": {
+  "name": "Tally Bead",
+  "type": "material",
+  "desc": "One bead from the Tallyman's count. It clicks when you are being watched.",
+  "value": 120,
+  "rarity": "rare"
+ },
+ "marrow_tusk": {
+  "name": "Marrow Tusk",
+  "type": "material",
+  "desc": "A tusk as long as a forearm, hollow, and still warm.",
+  "value": 140,
+  "rarity": "rare"
+ },
+ "storm_cup": {
+  "name": "Storm Cup",
+  "type": "material",
+  "desc": "A wind cup from the Weathervane. It turns when there is no wind.",
+  "value": 160,
+  "rarity": "rare"
+ },
+ "graft_tape": {
+  "name": "Living Graft",
+  "type": "material",
+  "desc": "Wyle's binding. It keeps trying to join the two things it touches.",
+  "value": 180,
+  "rarity": "rare"
+ },
+ "leech_tooth": {
+  "name": "Rootglass Tooth",
+  "type": "material",
+  "desc": "A ring-tooth from the Millpond Leech, clear as bottle glass.",
+  "value": 200,
+  "rarity": "rare"
+ },
+ "bell_bronze": {
+  "name": "Cracked Bell Bronze",
+  "type": "material",
+  "desc": "A shard of Osk's bell. Struck, it gives half a note.",
+  "value": 220,
+  "rarity": "rare"
+ },
+ "ember_heart": {
+  "name": "Wicker Ember",
+  "type": "material",
+  "desc": "The coal from the Wickerwife's ribs. It has not gone out.",
+  "value": 240,
+  "rarity": "rare"
+ },
+ "gantry_lamp": {
+  "name": "Gantry Lamp",
+  "type": "material",
+  "desc": "The crane's single lamp. It comes on at shift change.",
+  "value": 260,
+  "rarity": "epic"
+ },
+ "vane_medal": {
+  "name": "Muster Medal",
+  "type": "material",
+  "desc": "Captain Vane's own. The ribbon is the Windbreak's colours.",
+  "value": 280,
+  "rarity": "epic"
+ },
+ "choir_slag": {
+  "name": "Choir Slag",
+  "type": "material",
+  "desc": "Cooled slag that hums three notes if you hold it to your ear.",
+  "value": 300,
+  "rarity": "epic"
+ },
+ "switch_whistle": {
+  "name": "Late Whistle",
+  "type": "material",
+  "desc": "Switchback's whistle. It sounds from a little way down the line.",
+  "value": 320,
+  "rarity": "epic"
+ },
+ "tessel_silk": {
+  "name": "Queen's Thread",
+  "type": "material",
+  "desc": "A spool of Tessel's warp thread. It remembers every knot.",
+  "value": 340,
+  "rarity": "epic"
+ },
+ "father_spore": {
+  "name": "Father Spore",
+  "type": "material",
+  "desc": "One spore the size of a plum. Do not plant it.",
+  "value": 360,
+  "rarity": "epic"
+ },
+ "still_shard": {
+  "name": "Still Shard",
+  "type": "material",
+  "desc": "A piece of the Still Water. Your reflection in it is a moment late.",
+  "value": 380,
+  "rarity": "epic"
+ },
+ "wyrm_scale": {
+  "name": "Wyrm Bark",
+  "type": "material",
+  "desc": "A plate from the Rootwyrm's back, ringed like a tree.",
+  "value": 400,
+  "rarity": "epic"
+ },
+ "keystone": {
+  "name": "Gatewright's Keystone",
+  "type": "material",
+  "desc": "The stone that held every arch on the stair. It is heavier than it looks.",
+  "value": 440,
+  "rarity": "legendary"
+ },
+ "almanac_leaf": {
+  "name": "Almanac Leaf",
+  "type": "material",
+  "desc": "One page with two dates on it. Both are today.",
+  "value": 480,
+  "rarity": "legendary"
+ },
+ "unsown_seed": {
+  "name": "Unsown Seed",
+  "type": "material",
+  "desc": "A seed with nothing in it. It weighs exactly what a seed should.",
+  "value": 520,
+  "rarity": "legendary"
+ },
+ "first_root": {
+  "name": "First Root",
+  "type": "material",
+  "desc": "A cutting from the First Arch. Everything down here grew from this.",
+  "value": 900,
+  "rarity": "mythic"
+ },
+ "rare_metal": {
+  "name": "Rare Metal",
+  "type": "material",
+  "value": 28,
+  "rarity": "rare",
+  "desc": "Bright, hard metal from the yards and the mason's country. The forge at home makes weapons better with it."
+ },
+ "rootglass": {
+  "name": "Rootglass",
+  "type": "material",
+  "value": 36,
+  "rarity": "rare",
+  "desc": "Teal crystal the Rootbed grows where it copies things. It holds the gate's light: the best buildings at home are made with it."
+ },
+ "glowcap": {
+  "name": "Glowcap",
+  "type": "material",
+  "value": 9,
+  "rarity": "uncommon",
+  "desc": "A mushroom that shines in the dark of the Hollow. Brewed, it heals; dried, it lights a lamp."
+ },
+ "resin": {
+  "name": "Graft Resin",
+  "type": "material",
+  "value": 12,
+  "rarity": "uncommon",
+  "desc": "Sticky sap from a grafted tree. Binds a wound, seals a joint, catches fire very easily."
+ },
+ "chitin": {
+  "name": "Chitin Plate",
+  "type": "material",
+  "value": 16,
+  "rarity": "uncommon",
+  "desc": "Shell off something that crawled in the Hollow. Light, hard, good armor."
+ },
+ "sinew": {
+  "name": "Sinew Cord",
+  "type": "material",
+  "value": 11,
+  "rarity": "uncommon",
+  "desc": "Tough cord from a regrown body. Bowstrings and armor lacing."
+ },
+ "tonic_vigor": {
+  "name": "Glowcap Tonic",
+  "type": "consumable",
+  "heal": 70,
+  "value": 40,
+  "rarity": "uncommon",
+  "desc": "Restores 70 health. Bitter, and it makes your fingertips glow for an hour."
+ },
+ "resin_salve": {
+  "name": "Resin Salve",
+  "type": "consumable",
+  "heal": 45,
+  "value": 22,
+  "desc": "Restores 45 health. Seals a cut before it bleeds."
+ }
+}

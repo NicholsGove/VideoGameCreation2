@@ -1,0 +1,144 @@
+{
+ "floors": [
+  {
+   "n": 1,
+   "name": "The Windbreak",
+   "biome": "windbreak",
+   "boss": "old_harrow",
+   "blurb": "Fields the Rootbed regrew, and not quite right."
+  },
+  {
+   "n": 2,
+   "name": "Crow Acres",
+   "biome": "windbreak",
+   "boss": "tallyman",
+   "blurb": "Scarecrows stand in rows here. Some of them count you."
+  },
+  {
+   "n": 3,
+   "name": "The Sty Hollows",
+   "biome": "windbreak",
+   "boss": "brood_sow",
+   "blurb": "The ground is soft, and something large sleeps under it."
+  },
+  {
+   "n": 4,
+   "name": "Vane Hill",
+   "biome": "windbreak",
+   "boss": "weathervane",
+   "blurb": "The wind has a direction here, and an opinion."
+  },
+  {
+   "n": 5,
+   "name": "The Grafted Rows",
+   "biome": "orchard",
+   "boss": "grafter",
+   "blurb": "Every tree has been cut and joined to another."
+  },
+  {
+   "n": 6,
+   "name": "Millpond",
+   "biome": "orchard",
+   "boss": "leech",
+   "blurb": "Still water, and too many ripples."
+  },
+  {
+   "n": 7,
+   "name": "The Sunken Chapel",
+   "biome": "orchard",
+   "boss": "bellringer",
+   "blurb": "A bell tolls underwater. You feel it in your teeth."
+  },
+  {
+   "n": 8,
+   "name": "Wicker Fen",
+   "biome": "orchard",
+   "boss": "wickerwife",
+   "blurb": "Reeds woven into shapes that almost stand up."
+  },
+  {
+   "n": 9,
+   "name": "The Rust Yards",
+   "biome": "yards",
+   "boss": "gantry",
+   "blurb": "What the people left behind has been stacked, sorted and kept."
+  },
+  {
+   "n": 10,
+   "name": "Vane's Muster",
+   "biome": "yards",
+   "boss": "captain",
+   "blurb": "Somebody is still giving orders out here."
+  },
+  {
+   "n": 11,
+   "name": "The Smelt",
+   "biome": "yards",
+   "boss": "furnace_choir",
+   "blurb": "Three fires that sing to each other."
+  },
+  {
+   "n": 12,
+   "name": "Switchback Cut",
+   "biome": "yards",
+   "boss": "switchback",
+   "blurb": "Rails that go nowhere, and something that still runs on them."
+  },
+  {
+   "n": 13,
+   "name": "The Loom Caves",
+   "biome": "hollow",
+   "boss": "tessel",
+   "blurb": "Threads cross the dark. Do not touch the ones that hum."
+  },
+  {
+   "n": 14,
+   "name": "Sporefall",
+   "biome": "hollow",
+   "boss": "sporefather",
+   "blurb": "The air is thick and slow and it settles on you."
+  },
+  {
+   "n": 15,
+   "name": "The Still Water",
+   "biome": "hollow",
+   "boss": "echo",
+   "blurb": "A pool that shows you someone who moves a moment late."
+  },
+  {
+   "n": 16,
+   "name": "Wyrm Runs",
+   "biome": "hollow",
+   "boss": "rootwyrm",
+   "blurb": "Tunnels too round and too smooth to be dug."
+  },
+  {
+   "n": 17,
+   "name": "The Mason's Stair",
+   "biome": "threshold",
+   "boss": "gatewright",
+   "blurb": "Stone arches, half built, leading into each other."
+  },
+  {
+   "n": 18,
+   "name": "The Almanac Hall",
+   "biome": "threshold",
+   "boss": "almanacs",
+   "blurb": "Day and night are kept here, on separate shelves."
+  },
+  {
+   "n": 19,
+   "name": "The Unsown Field",
+   "biome": "threshold",
+   "boss": "unsown",
+   "blurb": "Everything the Rootbed copied and did not use."
+  },
+  {
+   "n": 20,
+   "name": "The Rootbed",
+   "biome": "rootbed",
+   "boss": "first_arch",
+   "blurb": "The place every Cutting is grown from."
+  }
+ ]
+}

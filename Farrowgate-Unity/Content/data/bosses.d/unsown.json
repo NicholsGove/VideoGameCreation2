@@ -1,0 +1,36 @@
+{
+ "unsown": {
+  "name": "The Unsown",
+  "title": "What Was Never Planted",
+  "floor": 19,
+  "color": "c9c2ae",
+  "hp": 2600,
+  "speed": 60,
+  "damage": 26,
+  "radius": 28,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.66,
+   0.33
+  ],
+  "intro": "The field is bare. Then the bare ground stands up, and it has too many faces.",
+  "defeat": "It settles into the furrows and is seed again. Nothing will come of it.",
+  "loot": [
+   {
+    "id": "fiber",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "herb",
+    "min": 8,
+    "max": 10
+   }
+  ],
+  "weapon": "exp_fallow",
+  "armor_set": "fallowfield",
+  "cosmetic": "husk_veil",
+  "material": "unsown_seed"
+ }
+}

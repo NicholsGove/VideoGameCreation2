@@ -1,0 +1,36 @@
+{
+ "tessel": {
+  "name": "Queen Tessel",
+  "title": "Every Thread Remembers",
+  "floor": 13,
+  "color": "e85a8a",
+  "hp": 2100,
+  "speed": 95,
+  "damage": 24,
+  "radius": 22,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.28
+  ],
+  "intro": "The cave is strung like a loom. High up, something sets down its shuttle.",
+  "defeat": "The warp goes slack. Every thread in the Loom Caves falls at once.",
+  "loot": [
+   {
+    "id": "fiber",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "hide",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "sniper_red_widow",
+  "armor_set": "silkstep",
+  "cosmetic": "porcelain_mask",
+  "material": "tessel_silk"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "wickerwife": {
+  "name": "The Wickerwife",
+  "title": "She Weaves What She Loves",
+  "floor": 8,
+  "color": "f2a13a",
+  "hp": 2800,
+  "speed": 75,
+  "damage": 22,
+  "radius": 18,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.3
+  ],
+  "intro": "The reeds part by themselves. Someone tall has been weaving, and has left room for you.",
+  "defeat": "The ember in her ribs goes out. The fen keeps what she wove.",
+  "loot": [
+   {
+    "id": "fiber",
+    "min": 8,
+    "max": 12
+   },
+   {
+    "id": "wood",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "crossbow_kindling",
+  "armor_set": "wickerbound",
+  "cosmetic": "reed_crown",
+  "material": "ember_heart"
+ }
+}

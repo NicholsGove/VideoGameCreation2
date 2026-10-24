@@ -1,0 +1,24 @@
+{
+ "graft_husk": {
+  "name": "Grafted Husk",
+  "family": "husk",
+  "behaviour": "rusher",
+  "draw": "grafter_scion",
+  "hp": 30,
+  "speed": 58,
+  "damage": 8,
+  "attack_range": 16,
+  "attack_cooldown": 1.1,
+  "aggro": 600,
+  "radius": 7,
+  "xp": 4,
+  "loot": [
+   {
+    "id": "wood",
+    "chance": 0.35,
+    "min": 1,
+    "max": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+	"husk_shambler": {
+		"name": "Husk Shambler",
+		"family": "husk",
+		"behaviour": "rusher",
+		"draw": "husk",
+		"hp": 42,
+		"speed": 46,
+		"damage": 10,
+		"attack_range": 15,
+		"attack_cooldown": 1.0,
+		"aggro": 180,
+		"radius": 7,
+		"xp": 8,
+		"loot": [
+			{
+				"id": "scrap",
+				"chance": 0.35,
+				"min": 1,
+				"max": 2
+			},
+			{
+				"id": "tallies",
+				"chance": 0.8,
+				"min": 2,
+				"max": 6
+			}
+		]
+	},
+	"husk_spitter": {
+		"name": "Husk Spitter",
+		"family": "husk",
+		"behaviour": "shooter",
+		"draw": "spitter",
+		"hp": 30,
+		"speed": 39,
+		"damage": 9,
+		"range": 170,
+		"preferred": 120,
+		"attack_cooldown": 1.9,
+		"projectile_speed": 150,
+		"aggro": 200,
+		"radius": 7,
+		"xp": 10,
+		"loot": [
+			{
+				"id": "herb",
+				"chance": 0.4,
+				"min": 1,
+				"max": 2
+			},
+			{
+				"id": "tallies",
+				"chance": 0.8,
+				"min": 3,
+				"max": 7
+			}
+		]
+	},
+	"burrow_hog": {
+		"name": "Burrow Hog",
+		"family": "stray",
+		"behaviour": "ambusher",
+		"draw": "hog",
+		"hp": 58,
+		"speed": 37,
+		"damage": 16,
+		"charge_speed": 170,
+		"aggro": 75,
+		"radius": 8,
+		"xp": 12,
+		"loot": [
+			{
+				"id": "hide",
+				"chance": 1.0,
+				"min": 1,
+				"max": 2
+			},
+			{
+				"id": "tallies",
+				"chance": 0.5,
+				"min": 2,
+				"max": 5
+			}
+		]
+	}
+}

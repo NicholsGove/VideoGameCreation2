@@ -1,0 +1,36 @@
+{
+ "almanacs": {
+  "name": "The Twin Almanacs",
+  "title": "Dusk and Dawn Never Agree",
+  "floor": 18,
+  "color": "f6d77a",
+  "hp": 1500,
+  "speed": 80,
+  "damage": 24,
+  "radius": 12,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.3
+  ],
+  "intro": "Two readers look up from two books. One says it is morning. The other says it is not.",
+  "defeat": "The two books close together. For once they end on the same page.",
+  "loot": [
+   {
+    "id": "fiber",
+    "min": 8,
+    "max": 10
+   },
+   {
+    "id": "copper_ore",
+    "min": 8,
+    "max": 10
+   }
+  ],
+  "weapon": "revolver_last_dawn",
+  "armor_set": "chronicler",
+  "cosmetic": "sundial_circlet",
+  "material": "almanac_leaf"
+ }
+}

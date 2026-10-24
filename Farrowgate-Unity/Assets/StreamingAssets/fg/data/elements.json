@@ -1,0 +1,308 @@
+{
+ "note": "Damage multipliers by element: above 1 is a weakness, below 1 a resistance, 0 immunity (ordinary enemies only). Order of lookup: the enemy's own entry, then 'flying' for flyers, then its family. A boss has one table per phase (the last one carries on). Bosses are never below boss_min, so no keeper is ever immune to an element.",
+ "elements": [
+  "fire",
+  "water",
+  "wind",
+  "earth",
+  "lightning",
+  "force",
+  "space",
+  "arcane"
+ ],
+ "boss_min": 0.25,
+ "max": 2.0,
+ "families": {
+  "husk": {
+   "fire": 1.5,
+   "earth": 0.75,
+   "water": 0.9
+  },
+  "stray": {
+   "force": 1.25,
+   "space": 1.1
+  },
+  "raider": {
+   "lightning": 1.2,
+   "arcane": 1.1
+  },
+  "machine": {
+   "lightning": 1.5,
+   "water": 1.25,
+   "fire": 0.5,
+   "wind": 0.75
+  },
+  "copy": {
+   "space": 1.5,
+   "arcane": 0.5,
+   "force": 1.25
+  },
+  "construct": {
+   "water": 1.5,
+   "force": 1.25,
+   "earth": 0.5,
+   "fire": 0.75,
+   "wind": 0.5
+  }
+ },
+ "flying": {
+  "lightning": 1.5,
+  "wind": 1.25,
+  "earth": 0.5
+ },
+ "enemies": {
+  "bloater": {
+   "fire": 2.0,
+   "water": 0.5
+  },
+  "grandmother_bloat": {
+   "fire": 1.75,
+   "water": 0.5
+  },
+  "sporeling": {
+   "fire": 1.75,
+   "wind": 1.25,
+   "earth": 0.5
+  },
+  "rivet_turret": {
+   "lightning": 1.75,
+   "fire": 0,
+   "water": 1.25
+  },
+  "stone_warden": {
+   "water": 1.5,
+   "earth": 0,
+   "force": 1.5
+  },
+  "last_warden": {
+   "water": 1.5,
+   "earth": 0.25,
+   "force": 1.5
+  },
+  "leechling": {
+   "lightning": 1.75,
+   "water": 0.5,
+   "fire": 1.25
+  },
+  "flicker": {
+   "space": 1.75,
+   "arcane": 0
+  },
+  "gate_caster": {
+   "space": 1.5,
+   "arcane": 0.25
+  }
+ },
+ "bosses": {
+  "old_harrow": [
+   {
+    "fire": 1.25
+   },
+   {
+    "fire": 1.25,
+    "earth": 0.75
+   }
+  ],
+  "tallyman": [
+   {
+    "lightning": 1.25
+   },
+   {
+    "lightning": 1.5,
+    "arcane": 0.75
+   }
+  ],
+  "brood_sow": [
+   {
+    "fire": 1.25,
+    "force": 1.25
+   },
+   {
+    "fire": 1.5,
+    "water": 0.75
+   }
+  ],
+  "weathervane": [
+   {
+    "earth": 1.25,
+    "wind": 0.5
+   },
+   {
+    "earth": 1.5,
+    "wind": 0.25,
+    "lightning": 0.5
+   }
+  ],
+  "grafter": [
+   {
+    "fire": 1.5,
+    "earth": 0.75
+   },
+   {
+    "fire": 1.25,
+    "wind": 1.25,
+    "earth": 0.5
+   }
+  ],
+  "leech": [
+   {
+    "lightning": 1.5,
+    "water": 0.5
+   },
+   {
+    "lightning": 1.5,
+    "fire": 1.25,
+    "water": 0.25
+   }
+  ],
+  "bellringer": [
+   {
+    "force": 1.25,
+    "space": 1.25
+   },
+   {
+    "water": 1.25,
+    "force": 0.75
+   }
+  ],
+  "wickerwife": [
+   {
+    "water": 1.5,
+    "fire": 0.25
+   },
+   {
+    "water": 1.75,
+    "fire": 0.25,
+    "wind": 0.75
+   }
+  ],
+  "gantry": [
+   {
+    "lightning": 1.5,
+    "fire": 0.75
+   },
+   {
+    "water": 1.5,
+    "lightning": 1.25,
+    "fire": 0.5
+   }
+  ],
+  "captain": [
+   {
+    "arcane": 1.25
+   },
+   {
+    "lightning": 1.25,
+    "force": 0.75
+   }
+  ],
+  "furnace_choir": [
+   {
+    "water": 1.5,
+    "fire": 0.25
+   },
+   {
+    "water": 1.25,
+    "wind": 1.25,
+    "fire": 0.25
+   }
+  ],
+  "switchback": [
+   {
+    "lightning": 1.5,
+    "earth": 0.75
+   },
+   {
+    "earth": 1.25,
+    "lightning": 0.75
+   }
+  ],
+  "tessel": [
+   {
+    "force": 1.5,
+    "arcane": 0.75
+   },
+   {
+    "space": 1.5,
+    "force": 0.75
+   }
+  ],
+  "sporefather": [
+   {
+    "fire": 1.5,
+    "earth": 0.5
+   },
+   {
+    "fire": 1.25,
+    "wind": 1.5,
+    "water": 0.5
+   }
+  ],
+  "echo": [
+   {
+    "space": 1.5,
+    "arcane": 0.5
+   },
+   {
+    "arcane": 1.25,
+    "space": 0.75
+   }
+  ],
+  "rootwyrm": [
+   {
+    "fire": 1.25,
+    "earth": 0.5
+   },
+   {
+    "water": 1.25,
+    "fire": 1.5,
+    "earth": 0.25
+   }
+  ],
+  "gatewright": [
+   {
+    "lightning": 1.25,
+    "space": 0.75
+   },
+   {
+    "force": 1.5,
+    "lightning": 0.75
+   }
+  ],
+  "almanacs": [
+   {
+    "fire": 1.25,
+    "water": 0.75
+   },
+   {
+    "wind": 1.25,
+    "fire": 0.75
+   }
+  ],
+  "unsown": [
+   {
+    "fire": 1.5,
+    "earth": 0.5
+   },
+   {
+    "lightning": 1.25,
+    "fire": 1.25,
+    "earth": 0.5
+   }
+  ],
+  "first_arch": [
+   {
+    "space": 1.25
+   },
+   {
+    "lightning": 1.25,
+    "space": 0.75
+   },
+   {
+    "force": 1.25,
+    "arcane": 1.25,
+    "space": 0.5
+   }
+  ]
+ }
+}

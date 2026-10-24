@@ -1,0 +1,683 @@
+{
+ "almanacs": {
+  "name": "The Twin Almanacs",
+  "title": "Dusk and Dawn Never Agree",
+  "floor": 18,
+  "color": "f6d77a",
+  "hp": 1500,
+  "speed": 80,
+  "damage": 24,
+  "radius": 12,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.3
+  ],
+  "intro": "Two readers look up from two books. One says it is morning. The other says it is not.",
+  "defeat": "The two books close together. For once they end on the same page.",
+  "loot": [
+   {
+    "id": "fiber",
+    "min": 8,
+    "max": 10
+   },
+   {
+    "id": "copper_ore",
+    "min": 8,
+    "max": 10
+   }
+  ],
+  "weapon": "revolver_last_dawn",
+  "armor_set": "chronicler",
+  "cosmetic": "sundial_circlet",
+  "material": "almanac_leaf"
+ },
+ "bellringer": {
+  "name": "Bell-Ringer Osk",
+  "title": "He Still Keeps the Hours",
+  "floor": 7,
+  "color": "c9a55a",
+  "hp": 2800,
+  "speed": 60,
+  "damage": 28,
+  "radius": 20,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.25
+  ],
+  "intro": "One bell. Then a shape in the drowned nave lifts its head and reaches for the rope.",
+  "defeat": "The last toll hangs in the air a long while, and then the chapel is only a ruin.",
+  "loot": [
+   {
+    "id": "copper_ore",
+    "min": 6,
+    "max": 9
+   },
+   {
+    "id": "stone",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "melee_vespers",
+  "armor_set": "sexton",
+  "cosmetic": "ringers_cowl",
+  "material": "bell_bronze"
+ },
+ "brood_sow": {
+  "name": "Brood Sow Marrow",
+  "title": "Mother of the Wallow",
+  "floor": 3,
+  "color": "e58fa0",
+  "hp": 1900,
+  "speed": 150,
+  "damage": 24,
+  "radius": 30,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.65,
+   0.3
+  ],
+  "intro": "The mud breathes in. Something very large rolls over underneath it.",
+  "defeat": "Marrow settles into the wallow for the last time. The litter scatters.",
+  "loot": [
+   {
+    "id": "hide",
+    "min": 8,
+    "max": 10
+   },
+   {
+    "id": "scrap",
+    "min": 3,
+    "max": 5
+   }
+  ],
+  "weapon": "shotgun_sowbelly",
+  "armor_set": "wallowhide",
+  "cosmetic": "tusk_mask",
+  "material": "marrow_tusk"
+ },
+ "captain": {
+  "name": "Captain Sorrel Vane",
+  "title": "Last Muster of the Windbreak",
+  "floor": 10,
+  "color": "d9534a",
+  "hp": 1700,
+  "speed": 96,
+  "damage": 22,
+  "radius": 9,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "\"You came through the Arch too. Then you know why I cannot let you past.\"",
+  "defeat": "\"Tell them the muster held.\" The captain's hat is all that is left on the ground.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 6,
+    "max": 8
+   },
+   {
+    "id": "ammo_rifle",
+    "min": 20,
+    "max": 30
+   }
+  ],
+  "weapon": "revolver_vanes_word",
+  "armor_set": "muster_captain",
+  "cosmetic": "captains_hat",
+  "material": "vane_medal"
+ },
+ "echo": {
+  "name": "Echo",
+  "title": "It Learned You",
+  "floor": 15,
+  "color": "6fe0d0",
+  "hp": 1800,
+  "speed": 90,
+  "damage": 22,
+  "radius": 9,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "The water is perfectly still. Your reflection stands up before you do.",
+  "defeat": "It comes apart like a dropped glass, and for a moment every piece is you.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 6,
+    "max": 8
+   },
+   {
+    "id": "copper_ore",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "pistol_afterimage",
+  "armor_set": "stillwater",
+  "cosmetic": "mirror_mask",
+  "material": "still_shard"
+ },
+ "first_arch": {
+  "name": "The First Arch",
+  "title": "Where Every Copy Began",
+  "floor": 20,
+  "color": "4fc7b4",
+  "hp": 3200,
+  "speed": 0,
+  "damage": 30,
+  "radius": 34,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.75,
+   0.5,
+   0.25
+  ],
+  "intro": "This is the one the others were grown from. It has been open the whole time, waiting.",
+  "defeat": "The light in the span goes out. Above you, twenty floors of the Cuttings hold their breath.",
+  "loot": [
+   {
+    "id": "heartwood_windbreak",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "id": "copper_ore",
+    "min": 12,
+    "max": 16
+   }
+  ],
+  "weapon": "energy_first_light",
+  "armor_set": "rootbound",
+  "cosmetic": "archborn",
+  "material": "first_root"
+ },
+ "furnace_choir": {
+  "name": "The Furnace Choir",
+  "title": "Three Mouths, One Fire",
+  "floor": 11,
+  "color": "ff7a2a",
+  "hp": 2400,
+  "speed": 0,
+  "damage": 26,
+  "radius": 30,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.66,
+   0.33
+  ],
+  "intro": "Three grilles glow in the dark of the smelt, and begin, one after another, to sing.",
+  "defeat": "The last note gutters. The furnace is only brick now, and cooling.",
+  "loot": [
+   {
+    "id": "copper_ore",
+    "min": 8,
+    "max": 12
+   },
+   {
+    "id": "scrap",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "exp_chorister",
+  "armor_set": "smelter",
+  "cosmetic": "choir_mask",
+  "material": "choir_slag"
+ },
+ "gantry": {
+  "name": "Gantry",
+  "title": "The Yard Still Loads",
+  "floor": 9,
+  "color": "f2c14e",
+  "hp": 2300,
+  "speed": 90,
+  "damage": 28,
+  "radius": 24,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "A lamp comes on high up on the rail. The yard has one more load to move.",
+  "defeat": "The boom swings down and stays down. Somewhere a shift whistle blows itself out.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "copper_ore",
+    "min": 5,
+    "max": 7
+   }
+  ],
+  "weapon": "mg_yardmaster",
+  "armor_set": "gantryman",
+  "cosmetic": "hard_hat",
+  "material": "gantry_lamp"
+ },
+ "gatewright": {
+  "name": "The Gatewright",
+  "title": "Every Door Is His",
+  "floor": 17,
+  "color": "b89cf0",
+  "hp": 2300,
+  "speed": 70,
+  "damage": 26,
+  "radius": 18,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "A mason is setting stones on the stair. Each arch he finishes opens onto somewhere else.",
+  "defeat": "The keystone drops out. Every arch on the stair is just an arch.",
+  "loot": [
+   {
+    "id": "stone",
+    "min": 12,
+    "max": 16
+   },
+   {
+    "id": "copper_ore",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "energy_keystone",
+  "armor_set": "gatewright",
+  "cosmetic": "masons_hood",
+  "material": "keystone"
+ },
+ "grafter": {
+  "name": "Grafter Wyle",
+  "title": "Who Made Two Trees One",
+  "floor": 5,
+  "color": "b7d36a",
+  "hp": 1750,
+  "speed": 85,
+  "damage": 22,
+  "radius": 14,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.28
+  ],
+  "intro": "Something on a ladder is working in the big trees. It stops cutting when it hears you.",
+  "defeat": "Wyle folds up like his ladder. The grafts he bound begin, slowly, to let go.",
+  "loot": [
+   {
+    "id": "wood",
+    "min": 8,
+    "max": 12
+   },
+   {
+    "id": "fiber",
+    "min": 5,
+    "max": 7
+   }
+  ],
+  "weapon": "melee_second_opinion",
+  "armor_set": "orchardist",
+  "cosmetic": "grafters_veil",
+  "material": "graft_tape"
+ },
+ "leech": {
+  "name": "The Millpond Leech",
+  "title": "What the Wheel Brought Up",
+  "floor": 6,
+  "color": "7fb8a8",
+  "hp": 2100,
+  "speed": 120,
+  "damage": 24,
+  "radius": 22,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "The millpond is flat as slate. Then a ring spreads across it from underneath.",
+  "defeat": "It goes slack, and the pond water runs out of it. The ponds settle, flat as slate again.",
+  "loot": [
+   {
+    "id": "hide",
+    "min": 6,
+    "max": 8
+   },
+   {
+    "id": "scrap",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "smg_bloodletter",
+  "armor_set": "leechskin",
+  "cosmetic": "pond_hood",
+  "material": "leech_tooth"
+ },
+ "old_harrow": {
+  "name": "Old Harrow",
+  "title": "The Combine That Kept Its Herd",
+  "floor": 1,
+  "color": "f08a2a",
+  "hp": 1500,
+  "speed": 215,
+  "damage": 26,
+  "radius": 30,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.25
+  ],
+  "intro": "The gate slams shut. Old Harrow wakes.",
+  "defeat": "The drum stops turning. Somewhere on this floor a way onward has opened.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 6,
+    "max": 6
+   },
+   {
+    "id": "hide",
+    "min": 6,
+    "max": 6
+   }
+  ],
+  "weapon": "melee_harrows_tooth",
+  "armor_set": "harrowhide",
+  "cosmetic": "scarecrow",
+  "material": "heartwood_windbreak"
+ },
+ "rootwyrm": {
+  "name": "The Rootwyrm",
+  "title": "The Floor Is Its Back",
+  "floor": 16,
+  "color": "c58b4a",
+  "hp": 2600,
+  "speed": 105,
+  "damage": 26,
+  "radius": 16,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "The tunnel floor shifts under your boots. It is not a floor.",
+  "defeat": "It lies still, the length of the run. Roots are already growing over it.",
+  "loot": [
+   {
+    "id": "wood",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "hide",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "melee_heartroot_lash",
+  "armor_set": "barkplate",
+  "cosmetic": "wyrm_crest",
+  "material": "wyrm_scale"
+ },
+ "sporefather": {
+  "name": "The Sporefather",
+  "title": "Breathe Deep",
+  "floor": 14,
+  "color": "9fe06a",
+  "hp": 2500,
+  "speed": 34,
+  "damage": 24,
+  "radius": 26,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "The air is thick and sweet. The largest cap in the cavern tilts, slowly, toward you.",
+  "defeat": "The cap folds. What rises from it now is only dust.",
+  "loot": [
+   {
+    "id": "herb",
+    "min": 8,
+    "max": 12
+   },
+   {
+    "id": "fiber",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "exp_mycelia",
+  "armor_set": "sporeskin",
+  "cosmetic": "spore_cap",
+  "material": "father_spore"
+ },
+ "switchback": {
+  "name": "Switchback",
+  "title": "Running Late Forever",
+  "floor": 12,
+  "color": "e9e2c8",
+  "hp": 2200,
+  "speed": 420,
+  "damage": 34,
+  "radius": 22,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.3
+  ],
+  "intro": "A crossing bell starts up. There are no rails in the cut. There is still a train.",
+  "defeat": "The whistle trails off down a line that is not there any more.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "copper_ore",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "shotgun_cowcatcher",
+  "armor_set": "signalman",
+  "cosmetic": "conductors_cap",
+  "material": "switch_whistle"
+ },
+ "tallyman": {
+  "name": "The Tallyman",
+  "title": "Keeper of the Count",
+  "floor": 2,
+  "color": "e8b04a",
+  "hp": 2000,
+  "speed": 70,
+  "damage": 20,
+  "radius": 16,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.25
+  ],
+  "intro": "Every scarecrow in the field turns to look. One of them is counting.",
+  "defeat": "The count stops at you. The crows lift and do not come back.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 5,
+    "max": 7
+   },
+   {
+    "id": "fiber",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "melee_long_count",
+  "armor_set": "crowkeeper",
+  "cosmetic": "tally_hat",
+  "material": "tally_bead"
+ },
+ "tessel": {
+  "name": "Queen Tessel",
+  "title": "Every Thread Remembers",
+  "floor": 13,
+  "color": "e85a8a",
+  "hp": 2100,
+  "speed": 95,
+  "damage": 24,
+  "radius": 22,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.28
+  ],
+  "intro": "The cave is strung like a loom. High up, something sets down its shuttle.",
+  "defeat": "The warp goes slack. Every thread in the Loom Caves falls at once.",
+  "loot": [
+   {
+    "id": "fiber",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "hide",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "sniper_red_widow",
+  "armor_set": "silkstep",
+  "cosmetic": "porcelain_mask",
+  "material": "tessel_silk"
+ },
+ "unsown": {
+  "name": "The Unsown",
+  "title": "What Was Never Planted",
+  "floor": 19,
+  "color": "c9c2ae",
+  "hp": 2600,
+  "speed": 60,
+  "damage": 26,
+  "radius": 28,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.66,
+   0.33
+  ],
+  "intro": "The field is bare. Then the bare ground stands up, and it has too many faces.",
+  "defeat": "It settles into the furrows and is seed again. Nothing will come of it.",
+  "loot": [
+   {
+    "id": "fiber",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "herb",
+    "min": 8,
+    "max": 10
+   }
+  ],
+  "weapon": "exp_fallow",
+  "armor_set": "fallowfield",
+  "cosmetic": "husk_veil",
+  "material": "unsown_seed"
+ },
+ "weathervane": {
+  "name": "The Weathervane",
+  "title": "It Points at You",
+  "floor": 4,
+  "color": "9fd6e8",
+  "hp": 1700,
+  "speed": 0,
+  "damage": 22,
+  "radius": 20,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.66,
+   0.33
+  ],
+  "intro": "The wind drops. On the hill, the vane swings round and stops, pointing at you.",
+  "defeat": "The vane spins free. For the first time on Vane Hill, the air is still.",
+  "loot": [
+   {
+    "id": "copper_ore",
+    "min": 6,
+    "max": 8
+   },
+   {
+    "id": "scrap",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "energy_stormglass",
+  "armor_set": "galvanic",
+  "cosmetic": "vane_crest",
+  "material": "storm_cup"
+ },
+ "wickerwife": {
+  "name": "The Wickerwife",
+  "title": "She Weaves What She Loves",
+  "floor": 8,
+  "color": "f2a13a",
+  "hp": 2800,
+  "speed": 75,
+  "damage": 22,
+  "radius": 18,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.3
+  ],
+  "intro": "The reeds part by themselves. Someone tall has been weaving, and has left room for you.",
+  "defeat": "The ember in her ribs goes out. The fen keeps what she wove.",
+  "loot": [
+   {
+    "id": "fiber",
+    "min": 8,
+    "max": 12
+   },
+   {
+    "id": "wood",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "crossbow_kindling",
+  "armor_set": "wickerbound",
+  "cosmetic": "reed_crown",
+  "material": "ember_heart"
+ }
+}

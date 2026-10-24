@@ -1,0 +1,166 @@
+{
+ "dee": {
+  "name": "Dee Marrow",
+  "role": "Gunsmith",
+  "appearance": {
+   "gender": 1,
+   "build": 1,
+   "skin": 5,
+   "face": 3,
+   "iris": 5,
+   "hair": 8,
+   "hair_color": 4,
+   "top": 8,
+   "top_color": 8,
+   "pants": 3,
+   "pants_color": 9,
+   "shoes": 7,
+   "shoes_color": 6,
+   "hat": 3,
+   "mask": -1,
+   "back": -1,
+   "gloves": 1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 8,
+    "to": 18,
+    "spot": "stall",
+    "activity": "shop"
+   },
+   {
+    "from": 18,
+    "to": 22,
+    "spot": "campfire",
+    "activity": "rest"
+   },
+   {
+    "from": 22,
+    "to": 32,
+    "spot": "hut",
+    "activity": "sleep"
+   },
+   {
+    "from": 0,
+    "to": 8,
+    "spot": "hut",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   2,
+   5,
+   9
+  ],
+  "talk": {
+   "0": [
+    "New face. You came out of the Old Arch and you're still breathing, so that's something.",
+    "I fix guns. You break them. We'll get along.",
+    "The Windbreak's north of the Arch. Husks are slow. The hogs are not."
+   ],
+   "1": [
+    "Press reload a second time when the bar hits the bright mark. Clean reload. Hits harder for a moment.",
+    "Hogs hide in the tall grass. If the grass has a snout, shoot it.",
+    "I rode with the Tollmen once. Don't ask. Fine, ask later."
+   ],
+   "2": [
+    "Something big is ploughing the north field out there. Old Harrow. Break the hay walls with it, not with you.",
+    "Shoot the silos when it's close. Grain bogs the wheels. Then hit the engine at the back.",
+    "You keep coming back. Most don't. Here, I'll show you the extended magazines."
+   ],
+   "3": [
+    "Old Pell says there's a cellar under this farm that isn't on any map. Says a lot of things, that man.",
+    "You're the only one I'd lend my good file to. Don't make it weird.",
+    "If that second gate roots, we're going to need more than a hatchet."
+   ]
+  },
+  "rest": [
+   "Shop's shut. Sit down, the fire's free.",
+   "Evenings are for cleaning barrels and not thinking."
+  ],
+  "boss_dead": "You put Old Harrow down? Ha! I heard it from here. That second gate's already sprouting.",
+  "quest": {
+   "offer": "My loading press is eating itself. Bring me 8 scrap and I'll make it worth your while.",
+   "need": {
+    "scrap": 8
+   },
+   "remind": "Still need that scrap. Eight pieces. Wrecked tractors are full of it.",
+   "done": "That'll do it. Here, tallies for your trouble. And I owe you one.",
+   "reward_tallies": 80,
+   "reward_trust": 3
+  },
+  "chain": [
+   {
+    "id": "dummy",
+    "trust": 1,
+    "offer": "You swing that thing like a gate on one hinge. Bring me ten wood and four hides and I'll show you how to stuff a dummy to practise on.",
+    "need": {
+     "wood": 10,
+     "hide": 4
+    },
+    "remind": "Ten wood and four hides. For the dummy.",
+    "done": "There. Hit it all you like. It won't hit back, and it won't teach you anything you didn't bring.",
+    "reward_tallies": 60,
+    "reward_trust": 1,
+    "flag": "bp_training_dummy"
+   },
+   {
+    "id": "desk",
+    "trust": 1,
+    "offer": "Everything down there writes itself into the dirt if you know how to read it. Four sinews and two glowcaps and I'll set you up a reading desk.",
+    "need": {
+     "sinew": 4,
+     "glowcap": 2
+    },
+    "remind": "Sinew, four. Glowcaps, two. You'll find both past the orchard.",
+    "done": "Your desk. Keep notes. The ones who don't, don't come back.",
+    "reward_tallies": 120,
+    "reward_trust": 2,
+    "flag": "bp_research_desk"
+   },
+   {
+    "id": "enchanter",
+    "trust": 2,
+    "offer": "There's a trick with rootglass my mother knew. Burn the Wickerwife and bring me two rootglass and I'll teach you to lay it into steel.",
+    "need": {
+     "rootglass": 2
+    },
+    "need_flag": "boss_wickerwife_dead",
+    "remind": "Two rootglass, and the Wickerwife burned. Floor eight.",
+    "done": "Mind the table. Once it's in the steel, it's in.",
+    "reward_tallies": 200,
+    "reward_trust": 2,
+    "flag": "bp_enchanter"
+   },
+   {
+    "id": "sanctuary",
+    "trust": 2,
+    "offer": "Those beasts of yours sleep in the mud. Beat the Leech and bring eight hides and I'll show you how to build them somewhere better.",
+    "need": {
+     "hide": 8
+    },
+    "need_flag": "boss_leech_dead",
+    "remind": "Eight hides. And the Leech, floor six.",
+    "done": "They'll come quicker to a place that smells of home.",
+    "reward_tallies": 200,
+    "reward_trust": 2,
+    "flag": "bp_sanctuary"
+   },
+   {
+    "id": "trophies",
+    "trust": 3,
+    "offer": "You've done more than anyone I've sent down there. When the Captain's dead, come back. Something ought to remember it.",
+    "need": {},
+    "need_flag": "boss_captain_dead",
+    "remind": "The Captain. Floor ten. Then we'll talk.",
+    "done": "A case for it all. Fill it.",
+    "reward_tallies": 400,
+    "reward_trust": 1,
+    "flag": "bp_trophy_case"
+   }
+  ]
+ }
+}

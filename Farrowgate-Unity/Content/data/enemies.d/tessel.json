@@ -1,0 +1,24 @@
+{
+ "spiderling": {
+  "name": "Loom Spiderling",
+  "family": "stray",
+  "behaviour": "rusher",
+  "draw": "tessel_spiderling",
+  "hp": 10,
+  "speed": 92,
+  "damage": 5,
+  "attack_range": 15,
+  "attack_cooldown": 1.1,
+  "aggro": 700,
+  "radius": 6,
+  "xp": 1,
+  "loot": [
+   {
+    "id": "fiber",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   }
+  ]
+ }
+}

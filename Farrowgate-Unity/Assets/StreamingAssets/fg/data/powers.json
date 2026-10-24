@@ -1,0 +1,1187 @@
+{
+ "awakening": {
+  "level": 5,
+  "mode": "weights",
+  "weights": {
+   "knight": 49.4995,
+   "mage": 49.4995,
+   "summoner": 1.0,
+   "dual": 0.001,
+   "all": 0.0005
+  },
+  "rare": [
+   [
+    "all",
+    1e-05
+   ],
+   [
+    "dual",
+    0.01
+   ]
+  ],
+  "standard": {
+   "knight": 1,
+   "mage": 1,
+   "summoner": 1
+  },
+  "force": "",
+  "modes_note": "mode 'weights': one pick among 'weights' (the shipped odds). mode 'ordered': 'rare' outcomes are tried rarest first with their own chance (All 0.001%, then Dual 1%), then a standard class is picked by 'standard'. 'force' makes every roll give one outcome, for testing only.",
+  "note": "Weights, not percentages: each chance is its weight over the total. See Docs/POWERS_PLAN.md for why this table totals 100.0005."
+ },
+ "classes": {
+  "knight": {
+   "name": "Knight",
+   "title": "Elemental Swordmaster",
+   "color": "d9b45a",
+   "icon": "class_knight",
+   "desc": "Sword techniques, a hard body and elemental slashes that cut through crowds.",
+   "passive": "Knight: +15% health, +10% melee damage, +4 defense.",
+   "mastery_stats": {
+    "stagger": 0.03,
+    "defense": 0.5
+   },
+   "stats": {
+    "max_hp_pct": 0.15,
+    "melee_damage": 0.1,
+    "defense": 4
+   },
+   "power": "knight_slash",
+   "ultimate": "space_slash",
+   "elements": true
+  },
+  "mage": {
+   "name": "Mage",
+   "title": "Elemental Spellcaster",
+   "color": "6fa8f0",
+   "icon": "class_mage",
+   "desc": "Ranged elemental spells and, in time, the Mana Blast.",
+   "passive": "Mage: +20% ability damage, abilities return 10% sooner, +5% critical chance.",
+   "mastery_stats": {
+    "shield": 3,
+    "cooldown": 0.005
+   },
+   "stats": {
+    "cooldown": 0.1,
+    "crit_chance": 0.05
+   },
+   "power": "mage_bolt",
+   "ultimate": "mana_blast",
+   "elements": true
+  },
+  "summoner": {
+   "name": "Summoner",
+   "title": "Beastmaster",
+   "color": "8fc66b",
+   "icon": "class_summoner",
+   "desc": "Companions that fight on their own, grow with every kill, and one day a dragon.",
+   "passive": "Summoner: summons hit 25% harder and have 25% more health; +5% move speed.",
+   "mastery_stats": {
+    "summon_damage": 0.02,
+    "regen": 0.05
+   },
+   "stats": {
+    "summon_damage": 0.25,
+    "move_speed": 0.05
+   },
+   "power": "summon_call",
+   "ultimate": "dragon_call",
+   "elements": false
+  }
+ },
+ "elements": {
+  "fire": {
+   "name": "Fire",
+   "color": "f08a2a",
+   "light": "f7d16d",
+   "base": true,
+   "desc": "Sets what it hits burning."
+  },
+  "water": {
+   "name": "Water",
+   "color": "4f86b8",
+   "light": "9fd6e8",
+   "base": true,
+   "desc": "A heavy wash that slows what it soaks."
+  },
+  "wind": {
+   "name": "Wind",
+   "color": "b8e0d0",
+   "light": "f0fff8",
+   "base": true,
+   "desc": "Fast, and it throws things back."
+  },
+  "earth": {
+   "name": "Earth",
+   "color": "a07a4a",
+   "light": "d9b45a",
+   "base": true,
+   "desc": "Slow and heavy: staggers and breaks guards."
+  },
+  "lightning": {
+   "name": "Lightning",
+   "color": "f2e45a",
+   "light": "ffffff",
+   "base": false,
+   "desc": "Very fast and very hard, and it jumps to the next one.",
+   "unlock": {
+    "mastery": 3,
+    "shrine": "shrine_storm"
+   }
+  },
+  "force": {
+   "name": "Force",
+   "color": "b072e0",
+   "light": "e6c8ff",
+   "base": false,
+   "desc": "A shockwave (Knight) or a whirlwind (Mage) that moves everything near.",
+   "unlock": {
+    "mastery": 5,
+    "shrine": "shrine_force"
+   }
+  }
+ },
+ "abilities": {
+  "knight_slash": {
+   "name": "Elemental Slash",
+   "class": "knight",
+   "slot": "power",
+   "cooldown": 200,
+   "damage": 70,
+   "range": 120,
+   "width": 34,
+   "desc": "Swing and release a crescent of your element that travels ahead and cuts everything it passes."
+  },
+  "space_slash": {
+   "name": "Spatial Slash",
+   "class": "knight",
+   "slot": "ultimate",
+   "cooldown": 600,
+   "damage": 160,
+   "range": 220,
+   "width": 26,
+   "freeze": 12,
+   "elite_freeze": 4,
+   "boss_stagger": 1.5,
+   "unlock": {
+    "mastery": 8,
+    "quest": "rift_trial",
+    "flag": "boss_echo_dead"
+   },
+   "desc": "Cut space itself. Everything in the line is frozen in place for 12 seconds; elites for less; a keeper is staggered."
+  },
+  "mage_bolt": {
+   "name": "Elemental Bolt",
+   "class": "mage",
+   "slot": "power",
+   "cooldown": 200,
+   "damage": 60,
+   "range": 260,
+   "speed": 300,
+   "desc": "Cast a bolt of your element: each one flies and lands its own way."
+  },
+  "mana_blast": {
+   "name": "Mana Blast",
+   "class": "mage",
+   "slot": "ultimate",
+   "cooldown": 480,
+   "damage": 220,
+   "range": 160,
+   "width": 40,
+   "windup": 0.8,
+   "boss_cap": 0.08,
+   "elite_frac": 0.4,
+   "unlock": {
+    "mastery": 8,
+    "quest": "mana_trial",
+    "flag": "boss_almanacs_dead"
+   },
+   "desc": "Gather, then release a blast of raw blue mana. Ordinary enemies in its reach are simply gone; elites and keepers take a heavy blow. It does not pass through walls."
+  },
+  "summon_call": {
+   "name": "Call Companion",
+   "class": "summoner",
+   "slot": "power",
+   "cooldown": 240,
+   "desc": "Call your chosen companion to fight beside you for two minutes."
+  },
+  "judgement": {
+   "name": "Judgement",
+   "class": "knight",
+   "path": "paladin",
+   "slot": "power",
+   "cooldown": 180,
+   "damage": 75,
+   "range": 130,
+   "width": 40,
+   "desc": "A radiant cut that stuns ordinary enemies for a moment and mends you for every foe it strikes (up to a fifth of your health)."
+  },
+  "sanctuary": {
+   "name": "Sanctuary",
+   "class": "knight",
+   "path": "paladin",
+   "slot": "ultimate",
+   "cooldown": 480,
+   "duration": 6,
+   "unlock": {
+    "mastery": 8
+   },
+   "desc": "A dome of light for 6 seconds: enemy shots that reach it are gone, and you heal 4% a second inside it."
+  },
+  "time_bolt": {
+   "name": "Time Bolt",
+   "class": "mage",
+   "path": "chronomancer",
+   "slot": "power",
+   "cooldown": 160,
+   "damage": 55,
+   "range": 260,
+   "speed": 280,
+   "desc": "A bolt of slowed time: what it hits is slowed for 4 seconds, and every hit winds your other powers forward by 5 seconds (up to 15 a cast)."
+  },
+  "stasis_field": {
+   "name": "Stasis Field",
+   "class": "mage",
+   "path": "chronomancer",
+   "slot": "ultimate",
+   "cooldown": 540,
+   "duration": 6,
+   "range": 90,
+   "freeze": 6,
+   "unlock": {
+    "mastery": 8
+   },
+   "desc": "Time stops in a circle for 6 seconds: ordinary enemies inside are held (elites for less, a keeper is staggered) and shots inside are stopped dead."
+  },
+  "reap": {
+   "name": "Reap",
+   "class": "summoner",
+   "path": "reaper",
+   "slot": "power",
+   "cooldown": 150,
+   "damage": 65,
+   "range": 70,
+   "desc": "Your scythe sweeps all around you. Each foe it strikes mends you a little, and anything slain within 3 seconds of being reaped rises as your wraith (three at most)."
+  },
+  "soul_legion": {
+   "name": "Soul Legion",
+   "class": "summoner",
+   "path": "reaper",
+   "slot": "ultimate",
+   "cooldown": 600,
+   "duration": 25,
+   "unlock": {
+    "mastery": 8
+   },
+   "desc": "Three wraiths rise at once and fight for you for 25 seconds."
+  },
+  "dragon_call": {
+   "name": "Dragon's Call",
+   "class": "summoner",
+   "slot": "ultimate",
+   "cooldown": 720,
+   "unlock": {
+    "quest": "ember_egg"
+   },
+   "desc": "Call the dragon: fire from above for one minute."
+  },
+  "spellblade": {
+   "name": "Spellblade",
+   "class": "hybrid",
+   "pair": [
+    "knight",
+    "mage"
+   ],
+   "slot": "hybrid",
+   "cooldown": 150,
+   "damage": 60,
+   "range": 110,
+   "width": 30,
+   "unlock": {
+    "mastery_both": 3
+   },
+   "desc": "A slash in your Knight element that throws three bolts of your Mage element from its edge."
+  },
+  "beast_charge": {
+   "name": "Beast Charge",
+   "class": "hybrid",
+   "pair": [
+    "knight",
+    "summoner"
+   ],
+   "slot": "hybrid",
+   "cooldown": 150,
+   "damage": 55,
+   "range": 110,
+   "unlock": {
+    "mastery_both": 3
+   },
+   "desc": "Charge with your companion: you both tear through the line, your companion is healed and enraged for 8 seconds."
+  },
+  "arcane_familiars": {
+   "name": "Arcane Familiars",
+   "class": "hybrid",
+   "pair": [
+    "mage",
+    "summoner"
+   ],
+   "slot": "hybrid",
+   "cooldown": 180,
+   "damage": 14,
+   "duration": 20,
+   "unlock": {
+    "mastery_both": 3
+   },
+   "desc": "Three wisps of your Mage element circle you for 20 seconds, casting at whatever comes near."
+  }
+ },
+ "mastery": {
+  "max": 10,
+  "xp_base": 120,
+  "xp_power": 1.55,
+  "upgrades": {
+   "knight_slash": [
+    {
+     "m": 2,
+     "text": "The crescent is a quarter wider."
+    },
+    {
+     "m": 4,
+     "text": "The crescent travels twice as far."
+    },
+    {
+     "m": 6,
+     "text": "The slash returns 15% sooner."
+    },
+    {
+     "m": 7,
+     "text": "Its element bites harder."
+    },
+    {
+     "m": 9,
+     "text": "Three crescents, fanned."
+    },
+    {
+     "m": 10,
+     "text": "Mastered: returns 25% sooner in all, a gold edge."
+    }
+   ],
+   "mage_bolt": [
+    {
+     "m": 2,
+     "text": "Bolts are a quarter larger."
+    },
+    {
+     "m": 4,
+     "text": "The bolt splits into three."
+    },
+    {
+     "m": 6,
+     "text": "The bolt returns 15% sooner."
+    },
+    {
+     "m": 7,
+     "text": "Its element bites harder."
+    },
+    {
+     "m": 9,
+     "text": "Bolts seek their targets."
+    },
+    {
+     "m": 10,
+     "text": "Mastered: returns 25% sooner in all, a gold core."
+    }
+   ],
+   "summon_call": [
+    {
+     "m": 3,
+     "text": "Companions last 30 seconds longer."
+    },
+    {
+     "m": 6,
+     "text": "Companions return 15% sooner."
+    },
+    {
+     "m": 9,
+     "text": "Companions call a second, lesser beast of their kind."
+    },
+    {
+     "m": 10,
+     "text": "Mastered: returns 25% sooner in all."
+    }
+   ]
+  }
+ },
+ "summons": {
+  "duration": 120,
+  "cooldown_from_end": true,
+  "keep_on_switch": true,
+  "leash": 280,
+  "dragon_duration": 60,
+  "species": {
+   "wolf": {
+    "role": "Fast hunter: chases, strong single bites.",
+    "stages": [
+     {
+      "name": "Wolf",
+      "sheet": "sum_wolf_0",
+      "hp": 90,
+      "damage": 14,
+      "speed": 120,
+      "range": 18,
+      "rate": 0.8
+     },
+     {
+      "name": "Dire Wolf",
+      "sheet": "sum_wolf_1",
+      "hp": 150,
+      "damage": 24,
+      "speed": 135,
+      "range": 20,
+      "rate": 0.7,
+      "kills": 40
+     },
+     {
+      "name": "Alpha Wolf",
+      "sheet": "sum_wolf_2",
+      "hp": 240,
+      "damage": 40,
+      "speed": 150,
+      "range": 22,
+      "rate": 0.6,
+      "kills": 120,
+      "material": "marrow_tusk",
+      "trait": "howl"
+     }
+    ]
+   },
+   "bear": {
+    "role": "Tank: heavy blows, draws enemies to it.",
+    "stages": [
+     {
+      "name": "Bear",
+      "sheet": "sum_bear_0",
+      "hp": 260,
+      "damage": 22,
+      "speed": 70,
+      "range": 22,
+      "rate": 1.4,
+      "taunt": 110
+     },
+     {
+      "name": "War Bear",
+      "sheet": "sum_bear_1",
+      "hp": 420,
+      "damage": 34,
+      "speed": 76,
+      "range": 24,
+      "rate": 1.3,
+      "taunt": 140,
+      "kills": 40
+     },
+     {
+      "name": "Ancient Bear",
+      "sheet": "sum_bear_2",
+      "hp": 680,
+      "damage": 52,
+      "speed": 82,
+      "range": 26,
+      "rate": 1.2,
+      "taunt": 170,
+      "kills": 120,
+      "material": "heartwood_windbreak",
+      "trait": "quake"
+     }
+    ]
+   },
+   "squirrel": {
+    "role": "Quick and evasive: many small bites, hard to hit.",
+    "stages": [
+     {
+      "name": "Squirrel",
+      "sheet": "sum_squirrel_0",
+      "hp": 50,
+      "damage": 6,
+      "speed": 150,
+      "range": 14,
+      "rate": 0.3,
+      "dodge": 0.4
+     },
+     {
+      "name": "Swift Squirrel",
+      "sheet": "sum_squirrel_1",
+      "hp": 80,
+      "damage": 10,
+      "speed": 170,
+      "range": 14,
+      "rate": 0.25,
+      "dodge": 0.5,
+      "kills": 40
+     },
+     {
+      "name": "Arcane Squirrel",
+      "sheet": "sum_squirrel_2",
+      "hp": 120,
+      "damage": 15,
+      "speed": 185,
+      "range": 16,
+      "rate": 0.22,
+      "dodge": 0.55,
+      "kills": 120,
+      "material": "storm_cup",
+      "trait": "mark"
+     }
+    ]
+   },
+   "crow": {
+    "role": "Flying: dives from above and reveals hidden enemies.",
+    "stages": [
+     {
+      "name": "Crow",
+      "sheet": "sum_crow_0",
+      "hp": 60,
+      "damage": 11,
+      "speed": 130,
+      "range": 140,
+      "rate": 1.1,
+      "flying": true,
+      "reveal": 120
+     },
+     {
+      "name": "Raven",
+      "sheet": "sum_crow_1",
+      "hp": 95,
+      "damage": 18,
+      "speed": 145,
+      "range": 160,
+      "rate": 1.0,
+      "flying": true,
+      "reveal": 160,
+      "kills": 40
+     },
+     {
+      "name": "Storm Raven",
+      "sheet": "sum_crow_2",
+      "hp": 150,
+      "damage": 28,
+      "speed": 160,
+      "range": 180,
+      "rate": 0.9,
+      "flying": true,
+      "reveal": 200,
+      "kills": 120,
+      "material": "tally_bead",
+      "trait": "storm"
+     }
+    ]
+   },
+   "wraith": {
+    "role": "A spirit the Reaper raises from the slain. It flies, and does not last.",
+    "spirit": true,
+    "stages": [
+     {
+      "name": "Wraith",
+      "sheet": "sum_wraith",
+      "hp": 70,
+      "damage": 12,
+      "speed": 125,
+      "range": 18,
+      "rate": 0.8,
+      "flying": true
+     }
+    ]
+   },
+   "dragon": {
+    "role": "Fire from above. Earned, never given.",
+    "dragon": true,
+    "stages": [
+     {
+      "name": "Dragon",
+      "sheet": "sum_dragon",
+      "hp": 1400,
+      "damage": 60,
+      "speed": 110,
+      "range": 90,
+      "rate": 2.2,
+      "flying": true
+     }
+    ]
+   }
+  }
+ },
+ "quests": {
+  "rift_trial": {
+   "name": "The Rift Trial",
+   "where": "a Rift Shrine on floors 17 to 19",
+   "desc": "Hold a Rift Shrine against two waves of what the rift lets through."
+  },
+  "mana_trial": {
+   "name": "The Wellspring Trial",
+   "where": "a Mana Wellspring on floors 13 to 20",
+   "desc": "Hold a Mana Wellspring against two waves while it fills."
+  },
+  "oath_of_light": {
+   "name": "The Oath of Light",
+   "category": "hidden",
+   "event": true,
+   "where": "any keeper's field, as a Knight of mastery 6",
+   "desc": "Beat a keeper as a Knight without healing once on that floor. The Paladin's path opens.",
+   "needs": {
+    "mastery": {
+     "knight": 6
+    }
+   }
+  },
+  "stolen_moment": {
+   "name": "A Stolen Moment",
+   "category": "hidden",
+   "event": true,
+   "where": "a Time Trial bell, as a Mage of mastery 6",
+   "desc": "Clear a Time Trial as a Mage with more than half its time to spare. The Chronomancer's path opens.",
+   "needs": {
+    "mastery": {
+     "mage": 6
+    }
+   }
+  },
+  "last_harvest": {
+   "name": "The Last Harvest",
+   "category": "hidden",
+   "where": "your companions, and the Unsown on floor 19",
+   "desc": "Reach Summoner mastery 6, let your companions fell 250 foes, and beat the Unsown. The Reaper's path opens.",
+   "needs": {
+    "mastery": {
+     "summoner": 6
+    },
+    "companion_kills": 250,
+    "flag": "boss_unsown_dead"
+   }
+  },
+  "echo_of_paths": {
+   "name": "Echo of Other Paths",
+   "category": "class",
+   "where": "the top of the Cuttings",
+   "desc": "Clear all twenty floors. Then one trait of a class you do not have can be learned (Evolve tab).",
+   "needs": {
+    "floor": 20
+   }
+  },
+  "ember_egg": {
+   "name": "The Ember Egg",
+   "where": "your companions and two keepers",
+   "desc": "Raise any companion to its last form, beat the Rootwyrm, and bring a Wyrm Scale and an Ember Heart to the egg the Wickerwife left. The dragon hatches for you.",
+   "needs": {
+    "stage3": 1,
+    "flag": "boss_rootwyrm_dead",
+    "items": {
+     "wyrm_scale": 1,
+     "ember_heart": 1
+    }
+   }
+  }
+ },
+ "shrines": {
+  "shrine_storm": {
+   "name": "Storm Shrine",
+   "floors": [
+    9,
+    12
+   ],
+   "chance": 0.45,
+   "grants": "lightning",
+   "desc": "Attune to Lightning (needs class mastery 3)."
+  },
+  "shrine_force": {
+   "name": "Force Shrine",
+   "floors": [
+    13,
+    16
+   ],
+   "chance": 0.45,
+   "grants": "force",
+   "desc": "Attune to Force (needs class mastery 5)."
+  },
+  "shrine_rift": {
+   "name": "Rift Shrine",
+   "floors": [
+    17,
+    19
+   ],
+   "chance": 0.5,
+   "trial": "rift_trial",
+   "classes": [
+    "knight"
+   ],
+   "desc": "The Rift Trial: hold out against two waves."
+  },
+  "shrine_wellspring": {
+   "name": "Mana Wellspring",
+   "floors": [
+    13,
+    20
+   ],
+   "chance": 0.4,
+   "trial": "mana_trial",
+   "classes": [
+    "mage"
+   ],
+   "desc": "The Wellspring Trial: hold out against two waves."
+  }
+ },
+ "branches": {
+  "knight_slash": {
+   "mastery": 5,
+   "respec_cost": 400,
+   "options": {
+    "inferno_arc": {
+     "name": "Inferno Arc",
+     "desc": "A slash half again as wide whose path keeps burning for three seconds. Shorter reach.",
+     "width": 1.6,
+     "range": 0.75,
+     "trail": "fire"
+    },
+    "flame_piercer": {
+     "name": "Flame Piercer",
+     "desc": "A narrow lance of a slash: twice the reach and a third more damage, but a much smaller target.",
+     "width": 0.55,
+     "range": 2.0,
+     "damage": 1.33
+    },
+    "phoenix_edge": {
+     "name": "Phoenix Edge",
+     "desc": "Each kill by the slash mends 4% of your health and takes 10 seconds off its cooldown (at most 30 seconds a cut).",
+     "kill_heal": 0.04,
+     "kill_refund": 10,
+     "refund_cap": 30
+    }
+   }
+  },
+  "mage_bolt": {
+   "mastery": 5,
+   "respec_cost": 400,
+   "options": {
+    "splitting_bolt": {
+     "name": "Splitting Bolt",
+     "desc": "Each bolt bursts into three smaller ones where it lands, at 40% strength.",
+     "split": 3,
+     "split_damage": 0.4
+    },
+    "arcane_lance": {
+     "name": "Arcane Lance",
+     "desc": "Bolts fly half again as fast and pierce everything in a line, but lose their splash.",
+     "speed": 1.5,
+     "pierce": 99
+    },
+    "seeker_swarm": {
+     "name": "Seeker Swarm",
+     "desc": "Two more bolts every cast, and all of them seek their targets, at 70% strength each.",
+     "extra": 2,
+     "homing": true,
+     "damage": 0.7
+    }
+   }
+  },
+  "summon_call": {
+   "mastery": 5,
+   "respec_cost": 400,
+   "options": {
+    "pack_leader": {
+     "name": "Pack Leader",
+     "desc": "A lesser beast comes with every companion from now on (not just at mastery 9), and both run a fifth faster.",
+     "lesser": true,
+     "speed": 1.2
+    },
+    "bulwark": {
+     "name": "Bulwark",
+     "desc": "Your companion has 60% more health and draws enemies twice as strongly, but hits a fifth softer.",
+     "hp": 1.6,
+     "taunt": 2.0,
+     "damage": 0.8
+    },
+    "frenzy": {
+     "name": "Frenzy",
+     "desc": "Your companion attacks 40% faster and hits a tenth harder, but stays a quarter less long.",
+     "rate": 1.4,
+     "damage": 1.1,
+     "life": 0.75
+    }
+   }
+  }
+ },
+ "fusions": {
+  "firestorm": {
+   "name": "Firestorm",
+   "elements": [
+    "fire",
+    "wind"
+   ],
+   "mastery": 6,
+   "cooldown": 150,
+   "damage": 30,
+   "desc": "A burning whirlwind drifts ahead of you for 5 seconds, drawing enemies in and setting them alight."
+  },
+  "chain_surge": {
+   "name": "Chain Surge",
+   "elements": [
+    "water",
+    "lightning"
+   ],
+   "mastery": 6,
+   "cooldown": 150,
+   "damage": 70,
+   "desc": "A wave soaks everything ahead, then lightning leaps between every soaked enemy."
+  },
+  "seismic_impact": {
+   "name": "Seismic Impact",
+   "elements": [
+    "earth",
+    "force"
+   ],
+   "mastery": 7,
+   "cooldown": 180,
+   "damage": 90,
+   "desc": "You strike the ground: a ring of force throws ordinary enemies back and stuns them for 2 seconds (elites less, keepers a stagger)."
+  },
+  "frozen_cyclone": {
+   "name": "Frozen Cyclone",
+   "elements": [
+    "water",
+    "wind"
+   ],
+   "mastery": 6,
+   "cooldown": 160,
+   "damage": 25,
+   "desc": "An icy cyclone that slows everything inside it, and freezes ordinary enemies for 3 seconds when it bursts."
+  },
+  "rift_strike": {
+   "name": "Rift Strike",
+   "elements": [
+    "space",
+    "lightning"
+   ],
+   "mastery": 9,
+   "cooldown": 240,
+   "damage": 150,
+   "desc": "You step through space to the enemy nearest your aim and strike: lightning arcs out from where you land."
+  }
+ },
+ "forms": {
+  "knight": {
+   "id": "elemental_overdrive",
+   "name": "Elemental Overdrive",
+   "mastery": 4,
+   "duration": 15,
+   "cooldown": 300,
+   "meter": 100,
+   "stats": {
+    "move_speed": 0.15,
+    "defense": 6
+   },
+   "desc": "For 15 seconds every sword swing also cuts an elemental wave, and you move faster and take less harm."
+  },
+  "mage": {
+   "id": "arcane_ascension",
+   "name": "Arcane Ascension",
+   "mastery": 4,
+   "duration": 15,
+   "cooldown": 300,
+   "meter": 100,
+   "stats": {
+    "crit_chance": 0.1
+   },
+   "desc": "For 15 seconds you hover above the ground (nothing slows you), loose an elemental bolt every second on your aim, and your bolt's cooldown runs three times as fast."
+  },
+  "summoner": {
+   "id": "beast_king",
+   "name": "Beast King",
+   "mastery": 4,
+   "duration": 15,
+   "cooldown": 300,
+   "meter": 100,
+   "stats": {
+    "summon_damage": 0.4,
+    "max_hp_pct": 0.1
+   },
+   "desc": "For 15 seconds your companion is healed, enraged and answers your every blow, and a spirit beast fights beside it."
+  }
+ },
+ "form_meter": {
+  "hit": 1,
+  "kill": 3,
+  "elite": 10,
+  "mini": 30,
+  "boss_phase": 25
+ },
+ "hidden_classes": {
+  "paladin": {
+   "base": "knight",
+   "name": "Paladin",
+   "title": "Oathbound Protector",
+   "color": "f4e3a1",
+   "icon": "class_paladin",
+   "element": "arcane",
+   "unlock": "oath_of_light",
+   "power": "judgement",
+   "ultimate": "sanctuary",
+   "passive": "Paladin: +20% health, +6 defense, +15% healing.",
+   "stats": {
+    "max_hp_pct": 0.2,
+    "defense": 6,
+    "heal_power": 0.15
+   },
+   "desc": "A Knight who swore to stand between the Cuttings and everyone else: radiant cuts that mend, and a dome no shot gets through."
+  },
+  "chronomancer": {
+   "base": "mage",
+   "name": "Chronomancer",
+   "title": "Keeper of the Stolen Moment",
+   "color": "b8a6ff",
+   "icon": "class_chronomancer",
+   "element": "space",
+   "unlock": "stolen_moment",
+   "power": "time_bolt",
+   "ultimate": "stasis_field",
+   "passive": "Chronomancer: powers return 15% sooner, +5% critical chance.",
+   "stats": {
+    "cooldown": 0.15,
+    "crit_chance": 0.05
+   },
+   "desc": "A Mage who learned to take time back: bolts that slow and wind your other powers on, and a circle where time stops."
+  },
+  "reaper": {
+   "base": "summoner",
+   "name": "Reaper",
+   "title": "Shepherd of the Slain",
+   "color": "9fb4a8",
+   "icon": "class_reaper",
+   "element": "",
+   "unlock": "last_harvest",
+   "power": "reap",
+   "ultimate": "soul_legion",
+   "passive": "Reaper: +15% melee damage, +2% life from melee hits, +20% companion damage.",
+   "stats": {
+    "melee_damage": 0.15,
+    "melee_lifesteal": 0.02,
+    "summon_damage": 0.2
+   },
+   "desc": "A Summoner who calls no beasts: the scythe, and the dead it raises to fight for you."
+  }
+ },
+ "corruptions": {
+  "bloodprice": {
+   "name": "Bloodprice",
+   "mastery": 6,
+   "stats": {
+    "damage": 0.25,
+    "max_hp_pct": -0.2
+   },
+   "desc": "A quarter more damage from everything, and a fifth less health."
+  },
+  "mana_burn": {
+   "name": "Mana Burn",
+   "mastery": 6,
+   "power_damage": 1.3,
+   "drain": 0.005,
+   "desc": "Class powers hit 30% harder, but beyond the gate your health drains by half a percent a second (never below a quarter)."
+  },
+  "feral_bond": {
+   "name": "Feral Bond",
+   "mastery": 6,
+   "stats": {
+    "summon_damage": 0.4
+   },
+   "summon_life": 0.7,
+   "desc": "Companions hit 40% harder, but stay 30% less long."
+  },
+  "glass_edge": {
+   "name": "Glass Edge",
+   "mastery": 6,
+   "stats": {
+    "crit_chance": 0.12,
+    "heal_power": -0.4
+   },
+   "desc": "12% more critical hits, but every heal is 40% weaker."
+  },
+  "rift_hunger": {
+   "name": "Rift Hunger",
+   "mastery": 8,
+   "space_freeze": 4,
+   "space_cooldown": 1.5,
+   "desc": "The Spatial Slash holds what it cuts 4 seconds longer, but takes half again as long to return."
+  }
+ },
+ "cleanse_cost": {
+  "tallies": 600,
+  "rootglass": 1
+ },
+ "inheritance": {
+  "iron_will": {
+   "from": "knight",
+   "name": "Knight's Iron Will",
+   "stats": {
+    "defense": 3,
+    "max_hp_pct": 0.05
+   },
+   "desc": "+3 defense and 5% more health, learned from the Knights."
+  },
+  "arcane_flow": {
+   "from": "mage",
+   "name": "Mage's Arcane Flow",
+   "stats": {
+    "cooldown": 0.06
+   },
+   "desc": "Every power returns 6% sooner, learned from the Mages."
+  },
+  "wild_kinship": {
+   "from": "summoner",
+   "name": "Summoner's Wild Kinship",
+   "stats": {
+    "move_speed": 0.05,
+    "regen": 0.3
+   },
+   "desc": "5% faster on foot and a little health back each second, learned from the Summoners."
+  }
+ },
+ "inherit_quest": "echo_of_paths",
+ "inherit_respec": 800,
+ "relics": {
+  "oathkeeper_pauldron": {
+   "name": "Oathkeeper's Pauldron",
+   "class": "knight",
+   "mastery": 1,
+   "effect": "slash_mend",
+   "icon": "relic_oathkeeper_pauldron",
+   "stats": {
+    "defense": 3,
+    "max_hp_pct": 0.05
+   },
+   "desc": "Every foe your Elemental Slash strikes mends 2% of your health.",
+   "lore": "Its first wearer swore to stand at the Arch until it closed. The pauldron is still waiting."
+  },
+  "seventh_gate_brand": {
+   "name": "Brand of the Seventh Gate",
+   "class": "knight",
+   "mastery": 4,
+   "effect": "slash_echo",
+   "icon": "relic_seventh_gate_brand",
+   "stats": {
+    "melee_damage": 0.08,
+    "crit_chance": 0.03
+   },
+   "desc": "Your Elemental Slash cuts a second time half a second later, at 60% strength.",
+   "lore": "A sword-guard pressed into the seventh gate so long ago the gate grew round it."
+  },
+  "wellspring_circlet": {
+   "name": "Wellspring Circlet",
+   "class": "mage",
+   "mastery": 1,
+   "effect": "bolt_refund",
+   "icon": "relic_wellspring_circlet",
+   "stats": {
+    "cooldown": 0.05,
+    "regen": 0.4
+   },
+   "desc": "Every foe your bolts kill takes 6 seconds off the bolt's cooldown.",
+   "lore": "Silver wire round a drop of the first spring. It hums when it is thirsty."
+  },
+  "stormglass_orb": {
+   "name": "Stormglass Orb",
+   "class": "mage",
+   "mastery": 4,
+   "effect": "bolt_chain",
+   "icon": "relic_stormglass_orb",
+   "stats": {
+    "crit_chance": 0.04,
+    "shock": 0.05
+   },
+   "desc": "Your bolts leap from whatever they hit to one more foe nearby, at half strength.",
+   "lore": "Glass blown during a storm on the Cuttings. The storm never quite left it."
+  },
+  "wildheart_mantle": {
+   "name": "Wildheart Mantle",
+   "class": "summoner",
+   "mastery": 1,
+   "effect": "summon_long",
+   "icon": "relic_wildheart_mantle",
+   "stats": {
+    "max_hp_pct": 0.08,
+    "move_speed": 0.03
+   },
+   "desc": "Your companion stays half again as long, and each of its kills mends 2% of your health.",
+   "lore": "Woven from what the den's animals shed, and given only to someone they trust."
+  },
+  "beastcaller_horn": {
+   "name": "Beastcaller's Horn",
+   "class": "summoner",
+   "mastery": 4,
+   "effect": "summon_rally",
+   "icon": "relic_beastcaller_horn",
+   "stats": {
+    "summon_damage": 0.15
+   },
+   "desc": "Use your power while your companion is out to rally it: healed, enraged and faster for 8 seconds (once per call).",
+   "lore": "One long note and everything wild within a mile lifts its head."
+  }
+ },
+ "dungeons": {
+  "oathvault": {
+   "name": "The Oathvault",
+   "class": "knight",
+   "floors": [
+    5,
+    19
+   ],
+   "chance": 0.35,
+   "color": "e8c46a",
+   "relics": [
+    "oathkeeper_pauldron",
+    "seventh_gate_brand"
+   ],
+   "waves": "melee",
+   "guardian": "melee",
+   "seal": "A sealed door marked with a sword. Only a Knight can break this oath.",
+   "enter": "The Oathvault opens. The dead who swore here want to see if you mean it."
+  },
+  "drowned_archive": {
+   "name": "The Drowned Archive",
+   "class": "mage",
+   "floors": [
+    5,
+    19
+   ],
+   "chance": 0.35,
+   "color": "6fa8f0",
+   "relics": [
+    "wellspring_circlet",
+    "stormglass_orb"
+   ],
+   "waves": "ranged",
+   "guardian": "ranged",
+   "seal": "A door of wet glass, written over in light. Only a Mage can read it open.",
+   "enter": "The Drowned Archive opens. Its keepers do not like visitors who cannot read."
+  },
+  "wildheart_den": {
+   "name": "The Wildheart Den",
+   "class": "summoner",
+   "floors": [
+    5,
+    19
+   ],
+   "chance": 0.35,
+   "color": "8cc06a",
+   "relics": [
+    "wildheart_mantle",
+    "beastcaller_horn"
+   ],
+   "waves": "mixed",
+   "guardian": "melee",
+   "seal": "A door of woven thorn, with claw marks on the inside. Only a Summoner is let in.",
+   "enter": "The Wildheart Den opens. Something in the dark is deciding whether you are prey."
+  }
+ },
+ "dungeon_pity": 3,
+ "control": {
+  "elite_freeze_scale": 0.33,
+  "boss_stagger": 1.2,
+  "boss_knock_scale": 0.0
+ }
+}

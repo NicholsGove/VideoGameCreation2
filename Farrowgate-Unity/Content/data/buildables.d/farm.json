@@ -1,0 +1,66 @@
+{
+ "order": [
+  "training_dummy",
+  "research_desk",
+  "enchanter",
+  "sanctuary",
+  "trophy_case"
+ ],
+ "training_dummy": {
+  "name": "Training dummy",
+  "cost": {
+   "wood": 6,
+   "hide": 2
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_training_dummy",
+  "desc": "Strike it to measure your damage. It never dies and gives nothing: no experience, no loot, no mastery."
+ },
+ "research_desk": {
+  "name": "Research desk",
+  "cost": {
+   "wood": 8,
+   "scrap": 4
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_research_desk",
+  "desc": "The Bestiary: what you have fought, and research into what they fear."
+ },
+ "enchanter": {
+  "name": "Enchanting table",
+  "cost": {
+   "stone": 8,
+   "rootglass": 1,
+   "rare_metal": 2
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_enchanter",
+  "desc": "Lay one enchantment on a weapon or a piece of armor."
+ },
+ "sanctuary": {
+  "name": "Summoning sanctuary",
+  "cost": {
+   "wood": 12,
+   "hide": 6
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_sanctuary",
+  "desc": "Your companions: their forms, their kills, the way to the dragon."
+ },
+ "trophy_case": {
+  "name": "Trophy case",
+  "cost": {
+   "wood": 6,
+   "scrap": 6,
+   "copper_ore": 2
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_trophy_case",
+  "desc": "Everything you have done, kept where you can see it."
+ }
+}

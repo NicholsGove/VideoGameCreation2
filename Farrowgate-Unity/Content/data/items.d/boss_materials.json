@@ -1,0 +1,142 @@
+{
+ "fiber": {
+  "name": "Reed Fibre",
+  "type": "material",
+  "desc": "Tough plant fibre. Cord, cloth and bowstrings start here.",
+  "value": 4,
+  "rarity": "common"
+ },
+ "tally_bead": {
+  "name": "Tally Bead",
+  "type": "material",
+  "desc": "One bead from the Tallyman's count. It clicks when you are being watched.",
+  "value": 120,
+  "rarity": "rare"
+ },
+ "marrow_tusk": {
+  "name": "Marrow Tusk",
+  "type": "material",
+  "desc": "A tusk as long as a forearm, hollow, and still warm.",
+  "value": 140,
+  "rarity": "rare"
+ },
+ "storm_cup": {
+  "name": "Storm Cup",
+  "type": "material",
+  "desc": "A wind cup from the Weathervane. It turns when there is no wind.",
+  "value": 160,
+  "rarity": "rare"
+ },
+ "graft_tape": {
+  "name": "Living Graft",
+  "type": "material",
+  "desc": "Wyle's binding. It keeps trying to join the two things it touches.",
+  "value": 180,
+  "rarity": "rare"
+ },
+ "leech_tooth": {
+  "name": "Rootglass Tooth",
+  "type": "material",
+  "desc": "A ring-tooth from the Millpond Leech, clear as bottle glass.",
+  "value": 200,
+  "rarity": "rare"
+ },
+ "bell_bronze": {
+  "name": "Cracked Bell Bronze",
+  "type": "material",
+  "desc": "A shard of Osk's bell. Struck, it gives half a note.",
+  "value": 220,
+  "rarity": "rare"
+ },
+ "ember_heart": {
+  "name": "Wicker Ember",
+  "type": "material",
+  "desc": "The coal from the Wickerwife's ribs. It has not gone out.",
+  "value": 240,
+  "rarity": "rare"
+ },
+ "gantry_lamp": {
+  "name": "Gantry Lamp",
+  "type": "material",
+  "desc": "The crane's single lamp. It comes on at shift change.",
+  "value": 260,
+  "rarity": "epic"
+ },
+ "vane_medal": {
+  "name": "Muster Medal",
+  "type": "material",
+  "desc": "Captain Vane's own. The ribbon is the Windbreak's colours.",
+  "value": 280,
+  "rarity": "epic"
+ },
+ "choir_slag": {
+  "name": "Choir Slag",
+  "type": "material",
+  "desc": "Cooled slag that hums three notes if you hold it to your ear.",
+  "value": 300,
+  "rarity": "epic"
+ },
+ "switch_whistle": {
+  "name": "Late Whistle",
+  "type": "material",
+  "desc": "Switchback's whistle. It sounds from a little way down the line.",
+  "value": 320,
+  "rarity": "epic"
+ },
+ "tessel_silk": {
+  "name": "Queen's Thread",
+  "type": "material",
+  "desc": "A spool of Tessel's warp thread. It remembers every knot.",
+  "value": 340,
+  "rarity": "epic"
+ },
+ "father_spore": {
+  "name": "Father Spore",
+  "type": "material",
+  "desc": "One spore the size of a plum. Do not plant it.",
+  "value": 360,
+  "rarity": "epic"
+ },
+ "still_shard": {
+  "name": "Still Shard",
+  "type": "material",
+  "desc": "A piece of the Still Water. Your reflection in it is a moment late.",
+  "value": 380,
+  "rarity": "epic"
+ },
+ "wyrm_scale": {
+  "name": "Wyrm Bark",
+  "type": "material",
+  "desc": "A plate from the Rootwyrm's back, ringed like a tree.",
+  "value": 400,
+  "rarity": "epic"
+ },
+ "keystone": {
+  "name": "Gatewright's Keystone",
+  "type": "material",
+  "desc": "The stone that held every arch on the stair. It is heavier than it looks.",
+  "value": 440,
+  "rarity": "legendary"
+ },
+ "almanac_leaf": {
+  "name": "Almanac Leaf",
+  "type": "material",
+  "desc": "One page with two dates on it. Both are today.",
+  "value": 480,
+  "rarity": "legendary"
+ },
+ "unsown_seed": {
+  "name": "Unsown Seed",
+  "type": "material",
+  "desc": "A seed with nothing in it. It weighs exactly what a seed should.",
+  "value": 520,
+  "rarity": "legendary"
+ },
+ "first_root": {
+  "name": "First Root",
+  "type": "material",
+  "desc": "A cutting from the First Arch. Everything down here grew from this.",
+  "value": 900,
+  "rarity": "mythic"
+ }
+}

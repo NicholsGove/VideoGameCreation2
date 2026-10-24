@@ -1,0 +1,18 @@
+{
+ "rare_metal": {"name": "Rare Metal", "type": "material", "value": 28, "rarity": "rare",
+  "desc": "Bright, hard metal from the yards and the mason's country. The forge at home makes weapons better with it."},
+ "rootglass": {"name": "Rootglass", "type": "material", "value": 36, "rarity": "rare",
+  "desc": "Teal crystal the Rootbed grows where it copies things. It holds the gate's light: the best buildings at home are made with it."},
+ "glowcap": {"name": "Glowcap", "type": "material", "value": 9, "rarity": "uncommon",
+  "desc": "A mushroom that shines in the dark of the Hollow. Brewed, it heals; dried, it lights a lamp."},
+ "resin": {"name": "Graft Resin", "type": "material", "value": 12, "rarity": "uncommon",
+  "desc": "Sticky sap from a grafted tree. Binds a wound, seals a joint, catches fire very easily."},
+ "chitin": {"name": "Chitin Plate", "type": "material", "value": 16, "rarity": "uncommon",
+  "desc": "Shell off something that crawled in the Hollow. Light, hard, good armor."},
+ "sinew": {"name": "Sinew Cord", "type": "material", "value": 11, "rarity": "uncommon",
+  "desc": "Tough cord from a regrown body. Bowstrings and armor lacing."},
+ "tonic_vigor": {"name": "Glowcap Tonic", "type": "consumable", "heal": 70, "value": 40, "rarity": "uncommon",
+  "desc": "Restores 70 health. Bitter, and it makes your fingertips glow for an hour."},
+ "resin_salve": {"name": "Resin Salve", "type": "consumable", "heal": 45, "value": 22,
+  "desc": "Restores 45 health. Seals a cut before it bleeds."}
+}

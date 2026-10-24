@@ -1,0 +1,153 @@
+{
+ "order": [
+  "wall",
+  "door",
+  "floor",
+  "fence",
+  "chest",
+  "workbench",
+  "bed",
+  "training_dummy",
+  "research_desk",
+  "enchanter",
+  "sanctuary",
+  "trophy_case",
+  "forge",
+  "rootglass_lamp"
+ ],
+ "wall": {
+  "name": "Wall",
+  "cost": {
+   "wood": 2
+  },
+  "solid": true,
+  "layer": "object"
+ },
+ "door": {
+  "name": "Door",
+  "cost": {
+   "wood": 3
+  },
+  "solid": false,
+  "layer": "object"
+ },
+ "floor": {
+  "name": "Floor",
+  "cost": {
+   "wood": 1
+  },
+  "solid": false,
+  "layer": "floor"
+ },
+ "fence": {
+  "name": "Fence",
+  "cost": {
+   "wood": 1
+  },
+  "solid": true,
+  "layer": "object"
+ },
+ "chest": {
+  "name": "Storage chest",
+  "cost": {
+   "wood": 5
+  },
+  "solid": true,
+  "layer": "object"
+ },
+ "workbench": {
+  "name": "Workbench",
+  "cost": {
+   "wood": 6,
+   "stone": 2
+  },
+  "solid": true,
+  "layer": "object"
+ },
+ "bed": {
+  "name": "Bed",
+  "cost": {
+   "wood": 6,
+   "hide": 2
+  },
+  "solid": true,
+  "layer": "object"
+ },
+ "training_dummy": {
+  "name": "Training dummy",
+  "cost": {
+   "wood": 6,
+   "hide": 2
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_training_dummy",
+  "desc": "Strike it to measure your damage. It never dies and gives nothing: no experience, no loot, no mastery."
+ },
+ "research_desk": {
+  "name": "Research desk",
+  "cost": {
+   "wood": 8,
+   "scrap": 4
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_research_desk",
+  "desc": "The Bestiary: what you have fought, and research into what they fear."
+ },
+ "enchanter": {
+  "name": "Enchanting table",
+  "cost": {
+   "stone": 8,
+   "rootglass": 1,
+   "rare_metal": 2
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_enchanter",
+  "desc": "Lay one enchantment on a weapon or a piece of armor."
+ },
+ "sanctuary": {
+  "name": "Summoning sanctuary",
+  "cost": {
+   "wood": 12,
+   "hide": 6
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_sanctuary",
+  "desc": "Your companions: their forms, their kills, the way to the dragon."
+ },
+ "trophy_case": {
+  "name": "Trophy case",
+  "cost": {
+   "wood": 6,
+   "scrap": 6,
+   "copper_ore": 2
+  },
+  "solid": true,
+  "layer": "object",
+  "flag": "bp_trophy_case",
+  "desc": "Everything you have done, kept where you can see it."
+ },
+ "forge": {
+  "name": "Forge",
+  "cost": {
+   "stone": 12,
+   "rare_metal": 4,
+   "rootglass": 1,
+   "scrap": 6
+  },
+  "solid": true,
+  "layer": "object"
+ },
+ "rootglass_lamp": {
+  "name": "Rootglass lamp",
+  "cost": {
+   "rootglass": 2,
+   "wood": 2
+  },
+  "solid": true,
+  "layer": "object"
+ }
+}

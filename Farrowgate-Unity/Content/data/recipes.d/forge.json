@@ -1,0 +1,808 @@
+{
+ "recipes": [
+  {
+   "id": "forge_melee_harrows_tooth",
+   "name": "Forge Harrow's Tooth",
+   "station": "forge",
+   "need_flag": "boss_old_harrow_dead",
+   "inputs": {
+    "heartwood_windbreak": 3,
+    "rare_metal": 2,
+    "scrap": 6
+   },
+   "output": {
+    "id": "melee_harrows_tooth",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_melee_long_count",
+   "name": "Forge The Long Count",
+   "station": "forge",
+   "need_flag": "boss_tallyman_dead",
+   "inputs": {
+    "tally_bead": 3,
+    "rare_metal": 2,
+    "scrap": 6
+   },
+   "output": {
+    "id": "melee_long_count",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_shotgun_sowbelly",
+   "name": "Forge Sowbelly",
+   "station": "forge",
+   "need_flag": "boss_brood_sow_dead",
+   "inputs": {
+    "marrow_tusk": 3,
+    "rare_metal": 2,
+    "scrap": 6
+   },
+   "output": {
+    "id": "shotgun_sowbelly",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_energy_stormglass",
+   "name": "Forge Stormglass",
+   "station": "forge",
+   "need_flag": "boss_weathervane_dead",
+   "inputs": {
+    "storm_cup": 3,
+    "rare_metal": 3,
+    "scrap": 6
+   },
+   "output": {
+    "id": "energy_stormglass",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_melee_second_opinion",
+   "name": "Forge Second Opinion",
+   "station": "forge",
+   "need_flag": "boss_grafter_dead",
+   "inputs": {
+    "graft_tape": 3,
+    "rare_metal": 3,
+    "scrap": 6
+   },
+   "output": {
+    "id": "melee_second_opinion",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_smg_bloodletter",
+   "name": "Forge Bloodletter",
+   "station": "forge",
+   "need_flag": "boss_leech_dead",
+   "inputs": {
+    "leech_tooth": 3,
+    "rare_metal": 3,
+    "scrap": 6
+   },
+   "output": {
+    "id": "smg_bloodletter",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_melee_vespers",
+   "name": "Forge Vespers",
+   "station": "forge",
+   "need_flag": "boss_bellringer_dead",
+   "inputs": {
+    "bell_bronze": 3,
+    "rare_metal": 3,
+    "scrap": 6
+   },
+   "output": {
+    "id": "melee_vespers",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_crossbow_kindling",
+   "name": "Forge Kindling",
+   "station": "forge",
+   "need_flag": "boss_wickerwife_dead",
+   "inputs": {
+    "ember_heart": 3,
+    "rare_metal": 4,
+    "scrap": 6
+   },
+   "output": {
+    "id": "crossbow_kindling",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_mg_yardmaster",
+   "name": "Forge Yardmaster",
+   "station": "forge",
+   "need_flag": "boss_gantry_dead",
+   "inputs": {
+    "gantry_lamp": 3,
+    "rare_metal": 4,
+    "scrap": 6,
+    "rootglass": 2
+   },
+   "output": {
+    "id": "mg_yardmaster",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_revolver_vanes_word",
+   "name": "Forge Vane's Word",
+   "station": "forge",
+   "need_flag": "boss_captain_dead",
+   "inputs": {
+    "vane_medal": 3,
+    "rare_metal": 4,
+    "scrap": 6,
+    "rootglass": 2
+   },
+   "output": {
+    "id": "revolver_vanes_word",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_exp_chorister",
+   "name": "Forge Chorister",
+   "station": "forge",
+   "need_flag": "boss_furnace_choir_dead",
+   "inputs": {
+    "choir_slag": 3,
+    "rare_metal": 4,
+    "scrap": 6,
+    "rootglass": 2
+   },
+   "output": {
+    "id": "exp_chorister",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_shotgun_cowcatcher",
+   "name": "Forge Cowcatcher",
+   "station": "forge",
+   "need_flag": "boss_switchback_dead",
+   "inputs": {
+    "switch_whistle": 3,
+    "rare_metal": 5,
+    "scrap": 6,
+    "rootglass": 2
+   },
+   "output": {
+    "id": "shotgun_cowcatcher",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_sniper_red_widow",
+   "name": "Forge Red Widow",
+   "station": "forge",
+   "need_flag": "boss_tessel_dead",
+   "inputs": {
+    "tessel_silk": 3,
+    "rare_metal": 5,
+    "scrap": 6,
+    "rootglass": 2
+   },
+   "output": {
+    "id": "sniper_red_widow",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_exp_mycelia",
+   "name": "Forge Mycelia",
+   "station": "forge",
+   "need_flag": "boss_sporefather_dead",
+   "inputs": {
+    "father_spore": 3,
+    "rare_metal": 5,
+    "scrap": 6,
+    "rootglass": 2
+   },
+   "output": {
+    "id": "exp_mycelia",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_pistol_afterimage",
+   "name": "Forge Afterimage",
+   "station": "forge",
+   "need_flag": "boss_echo_dead",
+   "inputs": {
+    "still_shard": 3,
+    "rare_metal": 5,
+    "scrap": 6,
+    "rootglass": 2
+   },
+   "output": {
+    "id": "pistol_afterimage",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_melee_heartroot_lash",
+   "name": "Forge Heartroot Lash",
+   "station": "forge",
+   "need_flag": "boss_rootwyrm_dead",
+   "inputs": {
+    "wyrm_scale": 3,
+    "rare_metal": 6,
+    "scrap": 6,
+    "rootglass": 3
+   },
+   "output": {
+    "id": "melee_heartroot_lash",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_energy_keystone",
+   "name": "Forge Keystone",
+   "station": "forge",
+   "need_flag": "boss_gatewright_dead",
+   "inputs": {
+    "keystone": 3,
+    "rare_metal": 6,
+    "scrap": 6,
+    "rootglass": 3
+   },
+   "output": {
+    "id": "energy_keystone",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_revolver_last_dawn",
+   "name": "Forge Last Dawn",
+   "station": "forge",
+   "need_flag": "boss_almanacs_dead",
+   "inputs": {
+    "almanac_leaf": 3,
+    "rare_metal": 6,
+    "scrap": 6,
+    "rootglass": 3
+   },
+   "output": {
+    "id": "revolver_last_dawn",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_exp_fallow",
+   "name": "Forge Fallow",
+   "station": "forge",
+   "need_flag": "boss_unsown_dead",
+   "inputs": {
+    "unsown_seed": 3,
+    "rare_metal": 6,
+    "scrap": 6,
+    "rootglass": 3
+   },
+   "output": {
+    "id": "exp_fallow",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_energy_first_light",
+   "name": "Forge First Light",
+   "station": "forge",
+   "need_flag": "boss_first_arch_dead",
+   "inputs": {
+    "first_root": 3,
+    "rare_metal": 7,
+    "scrap": 6,
+    "rootglass": 3
+   },
+   "output": {
+    "id": "energy_first_light",
+    "n": 1,
+    "rank": "A"
+   }
+  },
+  {
+   "id": "forge_harrowhide_coat",
+   "name": "Forge Harrowhide coat",
+   "station": "forge",
+   "need_flag": "boss_old_harrow_dead",
+   "inputs": {
+    "heartwood_windbreak": 1,
+    "hide": 4,
+    "rare_metal": 1
+   },
+   "output": {
+    "id": "harrowhide_coat",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_crowkeeper_chest",
+   "name": "Forge Ledger coat",
+   "station": "forge",
+   "need_flag": "boss_tallyman_dead",
+   "inputs": {
+    "tally_bead": 1,
+    "hide": 4,
+    "rare_metal": 1
+   },
+   "output": {
+    "id": "crowkeeper_chest",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_wallowhide_chest",
+   "name": "Forge Wallowhide jerkin",
+   "station": "forge",
+   "need_flag": "boss_brood_sow_dead",
+   "inputs": {
+    "marrow_tusk": 1,
+    "hide": 4,
+    "rare_metal": 1
+   },
+   "output": {
+    "id": "wallowhide_chest",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_galvanic_chest",
+   "name": "Forge Conductor's coat",
+   "station": "forge",
+   "need_flag": "boss_weathervane_dead",
+   "inputs": {
+    "storm_cup": 1,
+    "hide": 4,
+    "rare_metal": 1
+   },
+   "output": {
+    "id": "galvanic_chest",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_orchardist_chest",
+   "name": "Forge Tape-bound vest",
+   "station": "forge",
+   "need_flag": "boss_grafter_dead",
+   "inputs": {
+    "graft_tape": 1,
+    "hide": 4,
+    "rare_metal": 1
+   },
+   "output": {
+    "id": "orchardist_chest",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_leechskin_chest",
+   "name": "Forge Leechskin coat",
+   "station": "forge",
+   "need_flag": "boss_leech_dead",
+   "inputs": {
+    "leech_tooth": 1,
+    "hide": 4,
+    "rare_metal": 2
+   },
+   "output": {
+    "id": "leechskin_chest",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_sexton_chest",
+   "name": "Forge Bell-bronze plate",
+   "station": "forge",
+   "need_flag": "boss_bellringer_dead",
+   "inputs": {
+    "bell_bronze": 1,
+    "hide": 4,
+    "rare_metal": 2
+   },
+   "output": {
+    "id": "sexton_chest",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_wickerbound_chest",
+   "name": "Forge Woven cuirass",
+   "station": "forge",
+   "need_flag": "boss_wickerwife_dead",
+   "inputs": {
+    "ember_heart": 1,
+    "hide": 4,
+    "rare_metal": 2
+   },
+   "output": {
+    "id": "wickerbound_chest",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_gantryman_chest",
+   "name": "Forge Hazard vest",
+   "station": "forge",
+   "need_flag": "boss_gantry_dead",
+   "inputs": {
+    "gantry_lamp": 1,
+    "sinew": 4,
+    "rare_metal": 2
+   },
+   "output": {
+    "id": "gantryman_chest",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_muster_captain_chest",
+   "name": "Forge Muster coat",
+   "station": "forge",
+   "need_flag": "boss_captain_dead",
+   "inputs": {
+    "vane_medal": 1,
+    "sinew": 4,
+    "rare_metal": 2
+   },
+   "output": {
+    "id": "muster_captain_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_smelter_chest",
+   "name": "Forge Smelter's apron",
+   "station": "forge",
+   "need_flag": "boss_furnace_choir_dead",
+   "inputs": {
+    "choir_slag": 1,
+    "sinew": 4,
+    "rare_metal": 2
+   },
+   "output": {
+    "id": "smelter_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_signalman_chest",
+   "name": "Forge Signal coat",
+   "station": "forge",
+   "need_flag": "boss_switchback_dead",
+   "inputs": {
+    "switch_whistle": 1,
+    "sinew": 4,
+    "rare_metal": 3
+   },
+   "output": {
+    "id": "signalman_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_silkstep_chest",
+   "name": "Forge Silk wrap",
+   "station": "forge",
+   "need_flag": "boss_tessel_dead",
+   "inputs": {
+    "tessel_silk": 1,
+    "chitin": 4,
+    "rare_metal": 3
+   },
+   "output": {
+    "id": "silkstep_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_sporeskin_chest",
+   "name": "Forge Mycelium coat",
+   "station": "forge",
+   "need_flag": "boss_sporefather_dead",
+   "inputs": {
+    "father_spore": 1,
+    "chitin": 4,
+    "rare_metal": 3
+   },
+   "output": {
+    "id": "sporeskin_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_stillwater_chest",
+   "name": "Forge Glass coat",
+   "station": "forge",
+   "need_flag": "boss_echo_dead",
+   "inputs": {
+    "still_shard": 1,
+    "chitin": 4,
+    "rare_metal": 3
+   },
+   "output": {
+    "id": "stillwater_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_barkplate_chest",
+   "name": "Forge Barkplate",
+   "station": "forge",
+   "need_flag": "boss_rootwyrm_dead",
+   "inputs": {
+    "wyrm_scale": 1,
+    "chitin": 4,
+    "rare_metal": 3
+   },
+   "output": {
+    "id": "barkplate_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_gatewright_chest",
+   "name": "Forge Keystone mantle",
+   "station": "forge",
+   "need_flag": "boss_gatewright_dead",
+   "inputs": {
+    "keystone": 1,
+    "chitin": 4,
+    "rare_metal": 3
+   },
+   "output": {
+    "id": "gatewright_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_chronicler_chest",
+   "name": "Forge Chronicler's robe",
+   "station": "forge",
+   "need_flag": "boss_almanacs_dead",
+   "inputs": {
+    "almanac_leaf": 1,
+    "chitin": 4,
+    "rare_metal": 4
+   },
+   "output": {
+    "id": "chronicler_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_fallowfield_chest",
+   "name": "Forge Chaff coat",
+   "station": "forge",
+   "need_flag": "boss_unsown_dead",
+   "inputs": {
+    "unsown_seed": 1,
+    "chitin": 4,
+    "rare_metal": 4
+   },
+   "output": {
+    "id": "fallowfield_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "forge_rootbound_chest",
+   "name": "Forge Rootbound plate",
+   "station": "forge",
+   "need_flag": "boss_first_arch_dead",
+   "inputs": {
+    "first_root": 1,
+    "chitin": 4,
+    "rare_metal": 4
+   },
+   "output": {
+    "id": "rootbound_chest",
+    "n": 1,
+    "rank": "B"
+   }
+  },
+  {
+   "id": "tonic_vigor",
+   "name": "Glowcap Tonic",
+   "station": "workbench",
+   "inputs": {
+    "glowcap": 3,
+    "herb": 1
+   },
+   "output": {
+    "id": "tonic_vigor",
+    "n": 1
+   }
+  },
+  {
+   "id": "resin_salve",
+   "name": "Resin Salve",
+   "station": "workbench",
+   "inputs": {
+    "resin": 2,
+    "fiber": 1
+   },
+   "output": {
+    "id": "resin_salve",
+    "n": 2
+   }
+  },
+  {
+   "id": "ammo_rifle_bulk",
+   "name": "Rifle rounds x40 (rare metal)",
+   "station": "workbench",
+   "inputs": {
+    "scrap": 3,
+    "rare_metal": 1
+   },
+   "output": {
+    "id": "ammo_rifle",
+    "n": 40
+   }
+  },
+  {
+   "id": "ammo_shell_bulk",
+   "name": "Shotgun shells x20 (rare metal)",
+   "station": "workbench",
+   "inputs": {
+    "scrap": 3,
+    "rare_metal": 1
+   },
+   "output": {
+    "id": "ammo_shell",
+    "n": 20
+   }
+  },
+  {
+   "id": "anchor_sinew",
+   "name": "Anchor stake (sinew-bound)",
+   "station": "workbench",
+   "inputs": {
+    "wood": 2,
+    "sinew": 1
+   },
+   "output": {
+    "id": "_anchor",
+    "n": 1
+   }
+  },
+  {
+   "id": "metal_tools",
+   "name": "Rare metal tool heads (gather three times as fast)",
+   "station": "forge",
+   "inputs": {
+    "rare_metal": 5,
+    "wood": 4,
+    "copper_ore": 4
+   },
+   "output": {
+    "id": "_tool_tier",
+    "n": 3
+   }
+  },
+  {
+   "id": "glass_tools",
+   "name": "Rootglass tool edges (gather four times as fast)",
+   "station": "forge",
+   "inputs": {
+    "rootglass": 4,
+    "rare_metal": 4,
+    "wood": 4
+   },
+   "output": {
+    "id": "_tool_tier",
+    "n": 4
+   }
+  },
+  {
+   "id": "forge_bow",
+   "name": "Hunting Bow",
+   "station": "forge",
+   "inputs": {
+    "wood": 6,
+    "sinew": 3
+   },
+   "output": {
+    "id": "bow_hunting",
+    "n": 1,
+    "rank": "D"
+   }
+  },
+  {
+   "id": "forge_crossbow",
+   "name": "Pin Crossbow",
+   "station": "forge",
+   "inputs": {
+    "wood": 6,
+    "sinew": 3,
+    "rare_metal": 2
+   },
+   "output": {
+    "id": "crossbow_pin",
+    "n": 1,
+    "rank": "D"
+   }
+  },
+  {
+   "id": "forge_sledge",
+   "name": "Rail Sledge",
+   "station": "forge",
+   "inputs": {
+    "rare_metal": 4,
+    "wood": 4,
+    "scrap": 6
+   },
+   "output": {
+    "id": "melee_sledge",
+    "n": 1,
+    "rank": "C"
+   }
+  },
+  {
+   "id": "forge_lamp_rifle",
+   "name": "Lamp Rifle",
+   "station": "forge",
+   "inputs": {
+    "rootglass": 5,
+    "rare_metal": 5,
+    "scrap": 8
+   },
+   "output": {
+    "id": "energy_lamp",
+    "n": 1,
+    "rank": "C"
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+	"recipes": [
+		{"id": "bandage", "name": "Bandage", "station": "workbench", "inputs": {"stitchleaf": 2}, "output": {"id": "bandage", "n": 1}},
+		{"id": "bandage_herb", "name": "Herb poultice (bandage)", "station": "workbench", "inputs": {"herb": 3}, "output": {"id": "bandage", "n": 1}},
+		{"id": "medkit", "name": "Medkit", "station": "workbench", "inputs": {"bandage": 2, "herb": 2}, "output": {"id": "medkit", "n": 1}},
+		{"id": "ammo_shell", "name": "Shotgun shells x6", "station": "workbench", "inputs": {"scrap": 2, "copper_ore": 1}, "output": {"id": "ammo_shell", "n": 6}},
+		{"id": "ammo_rifle", "name": "Rifle rounds x12", "station": "workbench", "inputs": {"scrap": 2, "copper_ore": 2}, "output": {"id": "ammo_rifle", "n": 12}},
+		{"id": "fieldhand_hat", "name": "Fieldhand hat", "station": "workbench", "inputs": {"hide": 2, "herb": 2}, "output": {"id": "fieldhand_hat", "n": 1}},
+		{"id": "fieldhand_jacket", "name": "Fieldhand jacket", "station": "workbench", "inputs": {"hide": 4, "scrap": 2}, "output": {"id": "fieldhand_jacket", "n": 1}},
+		{"id": "fieldhand_gloves", "name": "Fieldhand gloves", "station": "workbench", "inputs": {"hide": 2}, "output": {"id": "fieldhand_gloves", "n": 1}},
+		{"id": "fieldhand_boots", "name": "Fieldhand boots", "station": "workbench", "inputs": {"hide": 3, "scrap": 1}, "output": {"id": "fieldhand_boots", "n": 1}},
+		{"id": "copper_tools", "name": "Copper tool heads (gather twice as fast)", "station": "workbench", "inputs": {"copper_ore": 6, "wood": 4}, "output": {"id": "_tool_tier", "n": 2}},
+		{"id": "anchor_stake", "name": "Anchor stake", "station": "workbench", "inputs": {"wood": 3, "scrap": 2}, "output": {"id": "_anchor", "n": 1}}
+	]
+}

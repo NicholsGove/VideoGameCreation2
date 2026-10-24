@@ -1,0 +1,16 @@
+{
+ "frame": [
+  120,
+  96
+ ],
+ "origin": [
+  60,
+  88
+ ],
+ "frames": 4,
+ "views": [
+  "side",
+  "down",
+  "up"
+ ]
+}

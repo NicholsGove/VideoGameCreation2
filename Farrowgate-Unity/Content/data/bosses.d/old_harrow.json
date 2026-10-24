@@ -1,0 +1,36 @@
+{
+ "old_harrow": {
+  "name": "Old Harrow",
+  "title": "The Combine That Kept Its Herd",
+  "floor": 1,
+  "color": "f08a2a",
+  "hp": 1500,
+  "speed": 215,
+  "damage": 26,
+  "radius": 30,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.25
+  ],
+  "intro": "The gate slams shut. Old Harrow wakes.",
+  "defeat": "The drum stops turning. Somewhere on this floor a way onward has opened.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 6,
+    "max": 6
+   },
+   {
+    "id": "hide",
+    "min": 6,
+    "max": 6
+   }
+  ],
+  "weapon": "melee_harrows_tooth",
+  "armor_set": "harrowhide",
+  "cosmetic": "scarecrow",
+  "material": "heartwood_windbreak"
+ }
+}

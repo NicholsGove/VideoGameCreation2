@@ -1,0 +1,36 @@
+{
+ "grafter": {
+  "name": "Grafter Wyle",
+  "title": "Who Made Two Trees One",
+  "floor": 5,
+  "color": "b7d36a",
+  "hp": 1750,
+  "speed": 85,
+  "damage": 22,
+  "radius": 14,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.28
+  ],
+  "intro": "Something on a ladder is working in the big trees. It stops cutting when it hears you.",
+  "defeat": "Wyle folds up like his ladder. The grafts he bound begin, slowly, to let go.",
+  "loot": [
+   {
+    "id": "wood",
+    "min": 8,
+    "max": 12
+   },
+   {
+    "id": "fiber",
+    "min": 5,
+    "max": 7
+   }
+  ],
+  "weapon": "melee_second_opinion",
+  "armor_set": "orchardist",
+  "cosmetic": "grafters_veil",
+  "material": "graft_tape"
+ }
+}

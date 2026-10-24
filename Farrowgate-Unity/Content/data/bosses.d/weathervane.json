@@ -1,0 +1,36 @@
+{
+ "weathervane": {
+  "name": "The Weathervane",
+  "title": "It Points at You",
+  "floor": 4,
+  "color": "9fd6e8",
+  "hp": 1700,
+  "speed": 0,
+  "damage": 22,
+  "radius": 20,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.66,
+   0.33
+  ],
+  "intro": "The wind drops. On the hill, the vane swings round and stops, pointing at you.",
+  "defeat": "The vane spins free. For the first time on Vane Hill, the air is still.",
+  "loot": [
+   {
+    "id": "copper_ore",
+    "min": 6,
+    "max": 8
+   },
+   {
+    "id": "scrap",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "energy_stormglass",
+  "armor_set": "galvanic",
+  "cosmetic": "vane_crest",
+  "material": "storm_cup"
+ }
+}

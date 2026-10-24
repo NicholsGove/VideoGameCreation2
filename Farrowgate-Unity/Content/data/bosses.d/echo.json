@@ -1,0 +1,36 @@
+{
+ "echo": {
+  "name": "Echo",
+  "title": "It Learned You",
+  "floor": 15,
+  "color": "6fe0d0",
+  "hp": 1800,
+  "speed": 90,
+  "damage": 22,
+  "radius": 9,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "The water is perfectly still. Your reflection stands up before you do.",
+  "defeat": "It comes apart like a dropped glass, and for a moment every piece is you.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 6,
+    "max": 8
+   },
+   {
+    "id": "copper_ore",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "pistol_afterimage",
+  "armor_set": "stillwater",
+  "cosmetic": "mirror_mask",
+  "material": "still_shard"
+ }
+}

@@ -1,0 +1,19 @@
+{
+    "name": "Farrowgate.Editor",
+    "rootNamespace": "Farrowgate.EditorTools",
+    "references": [
+        "Farrowgate.Core",
+        "Farrowgate.Unity"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

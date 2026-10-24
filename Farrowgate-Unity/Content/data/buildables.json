@@ -1,0 +1,10 @@
+{
+	"order": ["wall", "door", "floor", "fence", "chest", "workbench", "bed"],
+	"wall": {"name": "Wall", "cost": {"wood": 2}, "solid": true, "layer": "object"},
+	"door": {"name": "Door", "cost": {"wood": 3}, "solid": false, "layer": "object"},
+	"floor": {"name": "Floor", "cost": {"wood": 1}, "solid": false, "layer": "floor"},
+	"fence": {"name": "Fence", "cost": {"wood": 1}, "solid": true, "layer": "object"},
+	"chest": {"name": "Storage chest", "cost": {"wood": 5}, "solid": true, "layer": "object"},
+	"workbench": {"name": "Workbench", "cost": {"wood": 6, "stone": 2}, "solid": true, "layer": "object"},
+	"bed": {"name": "Bed", "cost": {"wood": 6, "hide": 2}, "solid": true, "layer": "object"}
+}

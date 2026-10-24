@@ -1,0 +1,28 @@
+{
+	"wood": {"name": "Wood", "type": "material", "value": 2, "desc": "For building and crafting."},
+	"stone": {"name": "Stone", "type": "material", "value": 2, "desc": "For foundations and the workbench."},
+	"copper_ore": {"name": "Copper ore", "type": "material", "value": 6, "desc": "Found in veins. Used for ammunition and tools."},
+	"herb": {"name": "Wild herbs", "type": "material", "value": 4, "desc": "Medicine and stitching."},
+	"scrap": {"name": "Scrap", "type": "material", "value": 5, "desc": "Old Accord metal. Dee always wants more."},
+	"hide": {"name": "Stray hide", "type": "material", "value": 8, "desc": "Tough hide from regrown animals."},
+
+	"seed_potato": {"name": "Potato seeds", "type": "seed", "crop": "potato", "value": 4, "desc": "Grows in 3 days."},
+	"seed_sunwheat": {"name": "Sunwheat seeds", "type": "seed", "crop": "sunwheat", "value": 6, "desc": "Grows in 4 days."},
+	"seed_stitchleaf": {"name": "Stitchleaf seeds", "type": "seed", "crop": "stitchleaf", "value": 5, "desc": "Grows in 4 days. Makes bandages."},
+	"seed_tallowbean": {"name": "Tallowbean seeds", "type": "seed", "crop": "tallowbean", "value": 9, "desc": "Grows in 5 days. Sells well."},
+
+	"potato": {"name": "Potato", "type": "produce", "value": 14, "heal": 8, "desc": "Staple food. Eat it raw in a pinch."},
+	"sunwheat": {"name": "Sunwheat", "type": "produce", "value": 20, "desc": "Golden grain."},
+	"stitchleaf": {"name": "Stitchleaf", "type": "produce", "value": 12, "desc": "Fibrous leaf used for bandages."},
+	"tallowbean": {"name": "Tallowbean", "type": "produce", "value": 30, "desc": "Oily bean. Good money."},
+
+	"bandage": {"name": "Bandage", "type": "consumable", "heal": 30, "value": 8, "desc": "Restores 30 health."},
+	"medkit": {"name": "Medkit", "type": "consumable", "heal": 70, "value": 24, "desc": "Restores 70 health."},
+
+	"ammo_shell": {"name": "Shotgun shells", "type": "ammo", "value": 2, "desc": "For shotguns."},
+	"ammo_rifle": {"name": "Rifle rounds", "type": "ammo", "value": 1, "desc": "For rifles."},
+
+
+	"heartwood_windbreak": {"name": "Heartwood of the Windbreak", "type": "key", "value": 0, "desc": "Warm to the touch. The second gate wants it."},
+	"ledger_page_1": {"name": "Ledger page: Farrow plot", "type": "lore", "value": 0, "desc": "Granary Office field ledger. Plot: Farrow. Taken: forty tonnes of topsoil. Returned: none. Note: the seam widens when we draw from it. Recommend drawing more."}
+}

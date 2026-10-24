@@ -1,0 +1,36 @@
+{
+ "tallyman": {
+  "name": "The Tallyman",
+  "title": "Keeper of the Count",
+  "floor": 2,
+  "color": "e8b04a",
+  "hp": 2000,
+  "speed": 70,
+  "damage": 20,
+  "radius": 16,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.25
+  ],
+  "intro": "Every scarecrow in the field turns to look. One of them is counting.",
+  "defeat": "The count stops at you. The crows lift and do not come back.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 5,
+    "max": 7
+   },
+   {
+    "id": "fiber",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "melee_long_count",
+  "armor_set": "crowkeeper",
+  "cosmetic": "tally_hat",
+  "material": "tally_bead"
+ }
+}

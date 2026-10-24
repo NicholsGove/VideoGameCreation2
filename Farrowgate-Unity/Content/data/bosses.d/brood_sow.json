@@ -1,0 +1,36 @@
+{
+ "brood_sow": {
+  "name": "Brood Sow Marrow",
+  "title": "Mother of the Wallow",
+  "floor": 3,
+  "color": "e58fa0",
+  "hp": 1900,
+  "speed": 150,
+  "damage": 24,
+  "radius": 30,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.65,
+   0.3
+  ],
+  "intro": "The mud breathes in. Something very large rolls over underneath it.",
+  "defeat": "Marrow settles into the wallow for the last time. The litter scatters.",
+  "loot": [
+   {
+    "id": "hide",
+    "min": 8,
+    "max": 10
+   },
+   {
+    "id": "scrap",
+    "min": 3,
+    "max": 5
+   }
+  ],
+  "weapon": "shotgun_sowbelly",
+  "armor_set": "wallowhide",
+  "cosmetic": "tusk_mask",
+  "material": "marrow_tusk"
+ }
+}

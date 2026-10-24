@@ -1,0 +1,24 @@
+{
+ "sporeling": {
+  "name": "Sporeling",
+  "family": "stray",
+  "behaviour": "rusher",
+  "draw": "sporeling",
+  "hp": 16,
+  "speed": 44,
+  "damage": 6,
+  "attack_range": 14,
+  "attack_cooldown": 2.0,
+  "aggro": 700,
+  "radius": 6,
+  "xp": 1,
+  "loot": [
+   {
+    "id": "tallies",
+    "chance": 0.15,
+    "min": 1,
+    "max": 2
+   }
+  ]
+ }
+}

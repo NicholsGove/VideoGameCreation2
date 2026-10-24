@@ -1,0 +1,31 @@
+{
+ "note": "Farm defence. A raid comes at night on a scheduled day (saved, so a reload never brings it back). Raiders fight the player; buildings and crops are never harmed. Leaving the farm, sleeping or dying ends a raid with no reward and no loss.",
+ "raid": {
+  "first_day": 4,
+  "gap_min": 5,
+  "gap_max": 8,
+  "from_hour": 19,
+  "to_hour": 23.5,
+  "waves": [
+   {
+    "enemies": {
+     "husk_shambler": 5,
+     "husk_spitter": 2
+    }
+   },
+   {
+    "enemies": {
+     "yard_raider": 4,
+     "raider_gunner": 2
+    },
+    "elites": 1
+   }
+  ],
+  "reward": {
+   "tallies": 180,
+   "scrap": 4,
+   "hide": 3
+  },
+  "trust": 1
+ }
+}

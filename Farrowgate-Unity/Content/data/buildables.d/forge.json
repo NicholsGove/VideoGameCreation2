@@ -1,0 +1,26 @@
+{
+ "order": [
+  "forge",
+  "rootglass_lamp"
+ ],
+ "forge": {
+  "name": "Forge",
+  "cost": {
+   "stone": 12,
+   "rare_metal": 4,
+   "rootglass": 1,
+   "scrap": 6
+  },
+  "solid": true,
+  "layer": "object"
+ },
+ "rootglass_lamp": {
+  "name": "Rootglass lamp",
+  "cost": {
+   "rootglass": 2,
+   "wood": 2
+  },
+  "solid": true,
+  "layer": "object"
+ }
+}

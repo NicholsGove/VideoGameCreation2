@@ -1,0 +1,36 @@
+{
+ "gatewright": {
+  "name": "The Gatewright",
+  "title": "Every Door Is His",
+  "floor": 17,
+  "color": "b89cf0",
+  "hp": 2300,
+  "speed": 70,
+  "damage": 26,
+  "radius": 18,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "A mason is setting stones on the stair. Each arch he finishes opens onto somewhere else.",
+  "defeat": "The keystone drops out. Every arch on the stair is just an arch.",
+  "loot": [
+   {
+    "id": "stone",
+    "min": 12,
+    "max": 16
+   },
+   {
+    "id": "copper_ore",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "energy_keystone",
+  "armor_set": "gatewright",
+  "cosmetic": "masons_hood",
+  "material": "keystone"
+ }
+}

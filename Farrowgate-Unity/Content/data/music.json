@@ -1,0 +1,31 @@
+{
+ "_about": "Which music plays when. Each category has a pool of tracks (one is picked at random, never the one that played last time). The files are Assets/Resources/Music/<track>.wav, composed by Tools/music/compose.py. A track with a <track>_layer file gets an intensity layer the game fades in (boss phases). Stings are short cues over the music; 'duck' is how far the music drops under them (1 = not at all), 'priority' decides which wins when two arrive together.",
+ "volume": 0.8,
+ "fade": 1.6,
+ "combat_fade": 0.8,
+ "combat_linger": 6.0,
+ "combat_range": 230,
+ "pause_duck": 0.55,
+ "categories": {
+  "title": ["title"],
+  "farm_day": ["farm_day"],
+  "farm_night": ["farm_night"],
+  "explore_shallow": ["explore_shallow"],
+  "explore_deep": ["explore_deep"],
+  "explore_abyss": ["explore_abyss"],
+  "combat": ["combat_a", "combat_b"],
+  "elite": ["elite"],
+  "boss": ["boss_a", "boss_b"],
+  "boss_final": ["boss_final"],
+  "sanctum": ["sanctum"]
+ },
+ "depth": { "deep": 8, "abyss": 15 },
+ "layers": ["boss_a", "boss_b", "boss_final"],
+ "stings": {
+  "achievement": { "track": "st_achievement", "seconds": 4.2, "duck": 0.5, "priority": 1 },
+  "secret": { "track": "st_secret", "seconds": 6.0, "duck": 0.45, "priority": 2 },
+  "victory": { "track": "st_victory", "seconds": 7.2, "duck": 0.0, "priority": 3 },
+  "awaken": { "track": "st_awaken", "seconds": 9.4, "duck": 0.1, "priority": 4 },
+  "defeat": { "track": "st_defeat", "seconds": 10.4, "duck": 0.0, "priority": 5 }
+ }
+}

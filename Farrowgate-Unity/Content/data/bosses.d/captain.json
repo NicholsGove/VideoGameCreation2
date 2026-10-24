@@ -1,0 +1,36 @@
+{
+ "captain": {
+  "name": "Captain Sorrel Vane",
+  "title": "Last Muster of the Windbreak",
+  "floor": 10,
+  "color": "d9534a",
+  "hp": 1700,
+  "speed": 96,
+  "damage": 22,
+  "radius": 9,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "\"You came through the Arch too. Then you know why I cannot let you past.\"",
+  "defeat": "\"Tell them the muster held.\" The captain's hat is all that is left on the ground.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 6,
+    "max": 8
+   },
+   {
+    "id": "ammo_rifle",
+    "min": 20,
+    "max": 30
+   }
+  ],
+  "weapon": "revolver_vanes_word",
+  "armor_set": "muster_captain",
+  "cosmetic": "captains_hat",
+  "material": "vane_medal"
+ }
+}

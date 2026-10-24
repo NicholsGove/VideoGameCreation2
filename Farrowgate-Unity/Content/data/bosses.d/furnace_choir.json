@@ -1,0 +1,36 @@
+{
+ "furnace_choir": {
+  "name": "The Furnace Choir",
+  "title": "Three Mouths, One Fire",
+  "floor": 11,
+  "color": "ff7a2a",
+  "hp": 2400,
+  "speed": 0,
+  "damage": 26,
+  "radius": 30,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.66,
+   0.33
+  ],
+  "intro": "Three grilles glow in the dark of the smelt, and begin, one after another, to sing.",
+  "defeat": "The last note gutters. The furnace is only brick now, and cooling.",
+  "loot": [
+   {
+    "id": "copper_ore",
+    "min": 8,
+    "max": 12
+   },
+   {
+    "id": "scrap",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "exp_chorister",
+  "armor_set": "smelter",
+  "cosmetic": "choir_mask",
+  "material": "choir_slag"
+ }
+}

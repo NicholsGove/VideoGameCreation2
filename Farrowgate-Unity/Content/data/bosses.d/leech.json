@@ -1,0 +1,36 @@
+{
+ "leech": {
+  "name": "The Millpond Leech",
+  "title": "What the Wheel Brought Up",
+  "floor": 6,
+  "color": "7fb8a8",
+  "hp": 2100,
+  "speed": 120,
+  "damage": 24,
+  "radius": 22,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "The millpond is flat as slate. Then a ring spreads across it from underneath.",
+  "defeat": "It goes slack, and the pond water runs out of it. The ponds settle, flat as slate again.",
+  "loot": [
+   {
+    "id": "hide",
+    "min": 6,
+    "max": 8
+   },
+   {
+    "id": "scrap",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "smg_bloodletter",
+  "armor_set": "leechskin",
+  "cosmetic": "pond_hood",
+  "material": "leech_tooth"
+ }
+}

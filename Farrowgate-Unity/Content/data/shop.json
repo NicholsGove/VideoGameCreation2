@@ -1,0 +1,28 @@
+{
+	"dee": {
+		"title": "Dee's Bench and Sundries",
+		"buy": [
+			{"item": "seed_potato", "price": 8},
+			{"item": "seed_sunwheat", "price": 12},
+			{"item": "seed_stitchleaf", "price": 10},
+			{"item": "seed_tallowbean", "price": 18},
+			{"item": "bandage", "price": 16},
+			{"item": "medkit", "price": 48},
+			{"item": "ammo_shell", "price": 24, "n": 6},
+			{"item": "ammo_rifle", "price": 30, "n": 12},
+			{"weapon": "shotgun_pump", "price": 220},
+			{"weapon": "rifle_carbine", "price": 420},
+			{"item": "fieldhand_hat", "price": 60},
+			{"item": "fieldhand_gloves", "price": 50}
+		],
+		"upgrades": {
+			"damage": [
+				{"tallies": 120, "scrap": 5, "trust": 0},
+				{"tallies": 320, "scrap": 10, "trust": 2}
+			],
+			"barrel": {"tallies": 110, "copper_ore": 4, "trust": 0},
+			"magazine": {"tallies": 130, "scrap": 5, "trust": 1}
+		},
+		"trust_discount": [0.0, 0.1, 0.1, 0.2]
+	}
+}

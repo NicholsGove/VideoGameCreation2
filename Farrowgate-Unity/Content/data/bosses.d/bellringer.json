@@ -1,0 +1,36 @@
+{
+ "bellringer": {
+  "name": "Bell-Ringer Osk",
+  "title": "He Still Keeps the Hours",
+  "floor": 7,
+  "color": "c9a55a",
+  "hp": 2800,
+  "speed": 60,
+  "damage": 28,
+  "radius": 20,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.25
+  ],
+  "intro": "One bell. Then a shape in the drowned nave lifts its head and reaches for the rope.",
+  "defeat": "The last toll hangs in the air a long while, and then the chapel is only a ruin.",
+  "loot": [
+   {
+    "id": "copper_ore",
+    "min": 6,
+    "max": 9
+   },
+   {
+    "id": "stone",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "melee_vespers",
+  "armor_set": "sexton",
+  "cosmetic": "ringers_cowl",
+  "material": "bell_bronze"
+ }
+}

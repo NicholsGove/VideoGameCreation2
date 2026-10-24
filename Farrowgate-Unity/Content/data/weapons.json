@@ -1,0 +1,102 @@
+{
+	"pistol_sidearm": {
+		"name": "Farrow Sidearm",
+		"class": "pistol",
+		"rarity": "common",
+		"damage": 13,
+		"fire_rate": 4.5,
+		"magazine": 10,
+		"reload_time": 1.1,
+		"clean_window": [
+			0.45,
+			0.65
+		],
+		"spread": 3,
+		"pellets": 1,
+		"projectile_speed": 450,
+		"range": 260,
+		"ammo": "",
+		"auto": false,
+		"brk": 3,
+		"knock": 30,
+		"price": 0,
+		"sound": "shot",
+		"desc": "Reliable sidearm. Never runs out of rounds."
+	},
+	"shotgun_pump": {
+		"name": "Hedgecutter Shotgun",
+		"class": "shotgun",
+		"rarity": "uncommon",
+		"damage": 8,
+		"fire_rate": 1.3,
+		"magazine": 5,
+		"reload_time": 1.9,
+		"clean_window": [
+			0.5,
+			0.66
+		],
+		"spread": 20,
+		"pellets": 7,
+		"projectile_speed": 400,
+		"range": 150,
+		"ammo": "ammo_shell",
+		"auto": false,
+		"brk": 6,
+		"knock": 75,
+		"price": 220,
+		"sound": "shotgun",
+		"desc": "Seven pellets. Fills break meters fast."
+	},
+	"rifle_carbine": {
+		"name": "Windbreak Carbine",
+		"class": "rifle",
+		"rarity": "rare",
+		"damage": 19,
+		"fire_rate": 7.0,
+		"magazine": 24,
+		"reload_time": 1.7,
+		"clean_window": [
+			0.5,
+			0.64
+		],
+		"spread": 4,
+		"pellets": 1,
+		"projectile_speed": 550,
+		"range": 320,
+		"ammo": "ammo_rifle",
+		"auto": true,
+		"brk": 2,
+		"knock": 25,
+		"price": 420,
+		"sound": "rifle",
+		"desc": "Automatic and steady at mid range."
+	},
+	"melee_hatchet": {
+		"name": "Field Hatchet",
+		"class": "melee",
+		"rarity": "common",
+		"damage": 20,
+		"reach": 27,
+		"arc": 115,
+		"swing_time": 0.28,
+		"brk": 14,
+		"knock": 85,
+		"unique": "",
+		"price": 0,
+		"desc": "Chops wood, stone and Husks. Third hit lands harder."
+	},
+	"melee_harrows_tooth": {
+		"name": "Harrow's Tooth",
+		"class": "melee",
+		"rarity": "legendary",
+		"damage": 36,
+		"reach": 35,
+		"arc": 135,
+		"swing_time": 0.26,
+		"brk": 24,
+		"knock": 110,
+		"unique": "furrow",
+		"price": 0,
+		"desc": "A tine from Old Harrow. The third hit furrows the ground and slows what it strikes."
+	}
+}

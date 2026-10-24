@@ -1,0 +1,115 @@
+{
+ "note": "One enchantment to an item. Laying a new one replaces the old, after asking. No randomness: what it says is what it does. Costs are paid only when it is laid.",
+ "enchants": {
+  "flame_rune": {
+   "name": "Flame Rune",
+   "kind": "weapon",
+   "stats": {
+    "burn": 0.12
+   },
+   "cost": {
+    "rootglass": 1,
+    "tallies": 200
+   },
+   "desc": "12% chance for a hit to set its target burning."
+  },
+  "keen_edge": {
+   "name": "Keen Edge",
+   "kind": "weapon",
+   "stats": {
+    "crit_chance": 0.05
+   },
+   "cost": {
+    "rare_metal": 1,
+    "tallies": 200
+   },
+   "desc": "5% more critical hits."
+  },
+  "storm_rune": {
+   "name": "Storm Rune",
+   "kind": "weapon",
+   "stats": {
+    "shock": 0.1
+   },
+   "cost": {
+    "rootglass": 1,
+    "copper_ore": 4,
+    "tallies": 200
+   },
+   "desc": "10% chance for a shot to shock and arc."
+  },
+  "venom_rune": {
+   "name": "Venom Rune",
+   "kind": "weapon",
+   "stats": {
+    "poison": 0.1
+   },
+   "cost": {
+    "glowcap": 3,
+    "tallies": 200
+   },
+   "desc": "10% chance for a shot to poison."
+  },
+  "cruel_rune": {
+   "name": "Cruel Rune",
+   "kind": "weapon",
+   "stats": {
+    "status_damage": 0.2
+   },
+   "cost": {
+    "sinew": 3,
+    "tallies": 250
+   },
+   "desc": "Burning, bleeding and poison all bite 20% harder."
+  },
+  "warding": {
+   "name": "Warding",
+   "kind": "armor",
+   "stats": {
+    "resist": 0.05
+   },
+   "cost": {
+    "rootglass": 1,
+    "tallies": 250
+   },
+   "desc": "5% of all harm turned aside."
+  },
+  "quickening": {
+   "name": "Quickening",
+   "kind": "armor",
+   "stats": {
+    "cooldown": 0.06
+   },
+   "cost": {
+    "rootglass": 1,
+    "sinew": 2,
+    "tallies": 250
+   },
+   "desc": "Powers and abilities return 6% sooner."
+  },
+  "vigor": {
+   "name": "Vigor",
+   "kind": "armor",
+   "stats": {
+    "max_hp": 15
+   },
+   "cost": {
+    "hide": 4,
+    "tallies": 150
+   },
+   "desc": "15 more health."
+  },
+  "beastbond": {
+   "name": "Beastbond",
+   "kind": "accessory",
+   "stats": {
+    "summon_damage": 0.15
+   },
+   "cost": {
+    "hide": 6,
+    "tallies": 250
+   },
+   "desc": "Companions hit 15% harder (charms only)."
+  }
+ }
+}

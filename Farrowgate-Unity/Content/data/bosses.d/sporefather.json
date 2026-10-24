@@ -1,0 +1,36 @@
+{
+ "sporefather": {
+  "name": "The Sporefather",
+  "title": "Breathe Deep",
+  "floor": 14,
+  "color": "9fe06a",
+  "hp": 2500,
+  "speed": 34,
+  "damage": 24,
+  "radius": 26,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "The air is thick and sweet. The largest cap in the cavern tilts, slowly, toward you.",
+  "defeat": "The cap folds. What rises from it now is only dust.",
+  "loot": [
+   {
+    "id": "herb",
+    "min": 8,
+    "max": 12
+   },
+   {
+    "id": "fiber",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "exp_mycelia",
+  "armor_set": "sporeskin",
+  "cosmetic": "spore_cap",
+  "material": "father_spore"
+ }
+}

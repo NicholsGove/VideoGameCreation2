@@ -1,0 +1,36 @@
+{
+ "rootwyrm": {
+  "name": "The Rootwyrm",
+  "title": "The Floor Is Its Back",
+  "floor": 16,
+  "color": "c58b4a",
+  "hp": 2600,
+  "speed": 105,
+  "damage": 26,
+  "radius": 16,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.62,
+   0.3
+  ],
+  "intro": "The tunnel floor shifts under your boots. It is not a floor.",
+  "defeat": "It lies still, the length of the run. Roots are already growing over it.",
+  "loot": [
+   {
+    "id": "wood",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "hide",
+    "min": 6,
+    "max": 8
+   }
+  ],
+  "weapon": "melee_heartroot_lash",
+  "armor_set": "barkplate",
+  "cosmetic": "wyrm_crest",
+  "material": "wyrm_scale"
+ }
+}

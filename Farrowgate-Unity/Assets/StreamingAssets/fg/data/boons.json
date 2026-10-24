@@ -1,0 +1,131 @@
+{
+ "note": "Boons: temporary run relics. Found during a climb, gone when it ends (home, death or quitting). Each has a rarity, a description that says its cost, and a stack limit. 'stats' are added per stack; 'effects' are read by the code (see Loot/Boons.cs).",
+ "rarity_weights": {
+  "common": 70,
+  "rare": 25,
+  "legendary": 5
+ },
+ "rarity_colors": {
+  "common": "c9c1a8",
+  "rare": "6fa8f0",
+  "legendary": "f4b14b"
+ },
+ "boons": {
+  "ember_shard": {
+   "name": "Ember Shard",
+   "rarity": "common",
+   "stacks": 3,
+   "effects": {
+    "element_damage": 0.15
+   },
+   "desc": "Class powers and fusions hit 15% harder with their element."
+  },
+  "quickening_bone": {
+   "name": "Quickening Bone",
+   "rarity": "common",
+   "stacks": 2,
+   "effects": {
+    "kill_haste": 0.3
+   },
+   "desc": "Every kill makes you 30% faster for 3 seconds."
+  },
+  "beast_pact": {
+   "name": "Beast Pact",
+   "rarity": "common",
+   "stacks": 2,
+   "stats": {
+    "summon_damage": 0.35,
+    "defense": -3
+   },
+   "desc": "Companions hit 35% harder; you have 3 less defense."
+  },
+  "leech_crown": {
+   "name": "Leech Crown",
+   "rarity": "rare",
+   "stacks": 2,
+   "effects": {
+    "elite_heal": 0.1
+   },
+   "desc": "Every elite you kill gives back a tenth of your health."
+  },
+  "greed_sigil": {
+   "name": "Greed Sigil",
+   "rarity": "rare",
+   "stacks": 2,
+   "stats": {
+    "luck": 0.25,
+    "money": 0.2
+   },
+   "effects": {
+    "enemy_hp": 0.15
+   },
+   "desc": "25% more luck and 20% more money; enemies on later floors have 15% more health."
+  },
+  "hourglass_sand": {
+   "name": "Hourglass Sand",
+   "rarity": "rare",
+   "stacks": 2,
+   "stats": {
+    "cooldown": 0.12,
+    "max_hp_pct": -0.08
+   },
+   "desc": "Powers and abilities return 12% sooner; 8% less health."
+  },
+  "iron_heart": {
+   "name": "Iron Heart",
+   "rarity": "common",
+   "stacks": 2,
+   "stats": {
+    "max_hp_pct": 0.15,
+    "move_speed": -0.05
+   },
+   "desc": "15% more health; 5% slower on foot."
+  },
+  "storm_charm": {
+   "name": "Storm Charm",
+   "rarity": "common",
+   "stacks": 3,
+   "stats": {
+    "shock": 0.12
+   },
+   "desc": "12% chance for your shots to shock."
+  },
+  "glass_fang": {
+   "name": "Glass Fang",
+   "rarity": "rare",
+   "stacks": 2,
+   "stats": {
+    "crit_damage": 0.4,
+    "defense": -4
+   },
+   "desc": "Critical hits land 40% harder; you have 4 less defense."
+  },
+  "second_breath": {
+   "name": "Second Breath",
+   "rarity": "legendary",
+   "stacks": 1,
+   "effects": {
+    "cheat_death": 1
+   },
+   "desc": "Once on each floor, a blow that would kill you leaves you standing at 1 health instead."
+  },
+  "rootbed_heart": {
+   "name": "Heart of the Rootbed",
+   "rarity": "legendary",
+   "stacks": 1,
+   "stats": {
+    "damage": 0.3
+   },
+   "effects": {
+    "enemy_hp": 0.3
+   },
+   "desc": "Everything you do hits 30% harder; enemies on later floors have 30% more health."
+  }
+ },
+ "drops": {
+  "boss_choice": 3,
+  "mini_chance": 0.35,
+  "banner_chance": 0.5,
+  "endless_every": 5
+ }
+}

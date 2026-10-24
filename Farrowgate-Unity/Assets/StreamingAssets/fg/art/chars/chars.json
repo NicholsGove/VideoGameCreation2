@@ -1,0 +1,3367 @@
+{
+ "frame": [
+  32,
+  48
+ ],
+ "origin": [
+  16,
+  44
+ ],
+ "dirs": [
+  "down",
+  "side",
+  "up"
+ ],
+ "frames_per_dir": 78,
+ "anims": {
+  "idle": {
+   "start": 0,
+   "count": 4,
+   "fps": 4,
+   "loop": true
+  },
+  "walk": {
+   "start": 4,
+   "count": 8,
+   "fps": 11,
+   "loop": true
+  },
+  "run": {
+   "start": 12,
+   "count": 6,
+   "fps": 13,
+   "loop": true
+  },
+  "idle_gun": {
+   "start": 18,
+   "count": 4,
+   "fps": 4,
+   "loop": true
+  },
+  "walk_gun": {
+   "start": 22,
+   "count": 8,
+   "fps": 11,
+   "loop": true
+  },
+  "run_gun": {
+   "start": 30,
+   "count": 6,
+   "fps": 13,
+   "loop": true
+  },
+  "shoot": {
+   "start": 36,
+   "count": 3,
+   "fps": 20,
+   "loop": false
+  },
+  "reload": {
+   "start": 39,
+   "count": 4,
+   "fps": 7,
+   "loop": false
+  },
+  "roll": {
+   "start": 43,
+   "count": 6,
+   "fps": 20,
+   "loop": false
+  },
+  "hit": {
+   "start": 49,
+   "count": 2,
+   "fps": 9,
+   "loop": false
+  },
+  "death": {
+   "start": 51,
+   "count": 5,
+   "fps": 8,
+   "loop": false
+  },
+  "melee": {
+   "start": 56,
+   "count": 4,
+   "fps": 18,
+   "loop": false
+  },
+  "heavy": {
+   "start": 60,
+   "count": 5,
+   "fps": 14,
+   "loop": false
+  },
+  "interact": {
+   "start": 65,
+   "count": 3,
+   "fps": 10,
+   "loop": false
+  },
+  "water": {
+   "start": 68,
+   "count": 3,
+   "fps": 7,
+   "loop": false
+  },
+  "use": {
+   "start": 71,
+   "count": 3,
+   "fps": 7,
+   "loop": false
+  },
+  "celebrate": {
+   "start": 74,
+   "count": 4,
+   "fps": 8,
+   "loop": true
+  }
+ },
+ "layers": {
+  "body": {
+   "base": {
+    "m0": "ix/body.base.m0.fgix",
+    "m1": "ix/body.base.m1.fgix",
+    "m2": "ix/body.base.m2.fgix",
+    "f0": "ix/body.base.f0.fgix",
+    "f1": "ix/body.base.f1.fgix",
+    "f2": "ix/body.base.f2.fgix"
+   }
+  },
+  "top": {
+   "work_shirt": {
+    "m0": "ix/top.work_shirt.m0.fgix",
+    "m1": "ix/top.work_shirt.m1.fgix",
+    "m2": "ix/top.work_shirt.m2.fgix",
+    "f0": "ix/top.work_shirt.f0.fgix",
+    "f1": "ix/top.work_shirt.f1.fgix",
+    "f2": "ix/top.work_shirt.f2.fgix"
+   },
+   "flannel": {
+    "m0": "ix/top.flannel.m0.fgix",
+    "m1": "ix/top.flannel.m1.fgix",
+    "m2": "ix/top.flannel.m2.fgix",
+    "f0": "ix/top.flannel.f0.fgix",
+    "f1": "ix/top.flannel.f1.fgix",
+    "f2": "ix/top.flannel.f2.fgix"
+   },
+   "field_vest": {
+    "m0": "ix/top.field_vest.m0.fgix",
+    "m1": "ix/top.field_vest.m1.fgix",
+    "m2": "ix/top.field_vest.m2.fgix",
+    "f0": "ix/top.field_vest.f0.fgix",
+    "f1": "ix/top.field_vest.f1.fgix",
+    "f2": "ix/top.field_vest.f2.fgix"
+   },
+   "knit_jumper": {
+    "m0": "ix/top.knit_jumper.m0.fgix",
+    "m1": "ix/top.knit_jumper.m1.fgix",
+    "m2": "ix/top.knit_jumper.m2.fgix",
+    "f0": "ix/top.knit_jumper.f0.fgix",
+    "f1": "ix/top.knit_jumper.f1.fgix",
+    "f2": "ix/top.knit_jumper.f2.fgix"
+   },
+   "hunter_jacket": {
+    "m0": "ix/top.hunter_jacket.m0.fgix",
+    "m1": "ix/top.hunter_jacket.m1.fgix",
+    "m2": "ix/top.hunter_jacket.m2.fgix",
+    "f0": "ix/top.hunter_jacket.f0.fgix",
+    "f1": "ix/top.hunter_jacket.f1.fgix",
+    "f2": "ix/top.hunter_jacket.f2.fgix"
+   },
+   "braces_shirt": {
+    "m0": "ix/top.braces_shirt.m0.fgix",
+    "m1": "ix/top.braces_shirt.m1.fgix",
+    "m2": "ix/top.braces_shirt.m2.fgix",
+    "f0": "ix/top.braces_shirt.f0.fgix",
+    "f1": "ix/top.braces_shirt.f1.fgix",
+    "f2": "ix/top.braces_shirt.f2.fgix"
+   },
+   "striped_tee": {
+    "m0": "ix/top.striped_tee.m0.fgix",
+    "m1": "ix/top.striped_tee.m1.fgix",
+    "m2": "ix/top.striped_tee.m2.fgix",
+    "f0": "ix/top.striped_tee.f0.fgix",
+    "f1": "ix/top.striped_tee.f1.fgix",
+    "f2": "ix/top.striped_tee.f2.fgix"
+   },
+   "scout_hoodie": {
+    "m0": "ix/top.scout_hoodie.m0.fgix",
+    "m1": "ix/top.scout_hoodie.m1.fgix",
+    "m2": "ix/top.scout_hoodie.m2.fgix",
+    "f0": "ix/top.scout_hoodie.f0.fgix",
+    "f1": "ix/top.scout_hoodie.f1.fgix",
+    "f2": "ix/top.scout_hoodie.f2.fgix"
+   },
+   "mechanic_coverall": {
+    "m0": "ix/top.mechanic_coverall.m0.fgix",
+    "m1": "ix/top.mechanic_coverall.m1.fgix",
+    "m2": "ix/top.mechanic_coverall.m2.fgix",
+    "f0": "ix/top.mechanic_coverall.f0.fgix",
+    "f1": "ix/top.mechanic_coverall.f1.fgix",
+    "f2": "ix/top.mechanic_coverall.f2.fgix"
+   },
+   "adventurer_tunic": {
+    "m0": "ix/top.adventurer_tunic.m0.fgix",
+    "m1": "ix/top.adventurer_tunic.m1.fgix",
+    "m2": "ix/top.adventurer_tunic.m2.fgix",
+    "f0": "ix/top.adventurer_tunic.f0.fgix",
+    "f1": "ix/top.adventurer_tunic.f1.fgix",
+    "f2": "ix/top.adventurer_tunic.f2.fgix"
+   },
+   "wasteland_poncho": {
+    "m0": "ix/top.wasteland_poncho.m0.fgix",
+    "m1": "ix/top.wasteland_poncho.m1.fgix",
+    "m2": "ix/top.wasteland_poncho.m2.fgix",
+    "f0": "ix/top.wasteland_poncho.f0.fgix",
+    "f1": "ix/top.wasteland_poncho.f1.fgix",
+    "f2": "ix/top.wasteland_poncho.f2.fgix"
+   },
+   "tactical_tank": {
+    "m0": "ix/top.tactical_tank.m0.fgix",
+    "m1": "ix/top.tactical_tank.m1.fgix",
+    "m2": "ix/top.tactical_tank.m2.fgix",
+    "f0": "ix/top.tactical_tank.f0.fgix",
+    "f1": "ix/top.tactical_tank.f1.fgix",
+    "f2": "ix/top.tactical_tank.f2.fgix"
+   }
+  },
+  "gloves": {
+   "fieldhand_gloves": {
+    "m0": "ix/gloves.fieldhand_gloves.m0.fgix",
+    "m1": "ix/gloves.fieldhand_gloves.m1.fgix",
+    "m2": "ix/gloves.fieldhand_gloves.m2.fgix",
+    "f0": "ix/gloves.fieldhand_gloves.f0.fgix",
+    "f1": "ix/gloves.fieldhand_gloves.f1.fgix",
+    "f2": "ix/gloves.fieldhand_gloves.f2.fgix"
+   },
+   "fingerless": {
+    "m0": "ix/gloves.fingerless.m0.fgix",
+    "m1": "ix/gloves.fingerless.m1.fgix",
+    "m2": "ix/gloves.fingerless.m2.fgix",
+    "f0": "ix/gloves.fingerless.f0.fgix",
+    "f1": "ix/gloves.fingerless.f1.fgix",
+    "f2": "ix/gloves.fingerless.f2.fgix"
+   },
+   "harrowhide_gloves": {
+    "m0": "ix/gloves.harrowhide_gloves.m0.fgix",
+    "m1": "ix/gloves.harrowhide_gloves.m1.fgix",
+    "m2": "ix/gloves.harrowhide_gloves.m2.fgix",
+    "f0": "ix/gloves.harrowhide_gloves.f0.fgix",
+    "f1": "ix/gloves.harrowhide_gloves.f1.fgix",
+    "f2": "ix/gloves.harrowhide_gloves.f2.fgix"
+   },
+   "crowkeeper_gloves": {
+    "m0": "ix/gloves.crowkeeper_gloves.m0.fgix",
+    "m1": "ix/gloves.crowkeeper_gloves.m1.fgix",
+    "m2": "ix/gloves.crowkeeper_gloves.m2.fgix",
+    "f0": "ix/gloves.crowkeeper_gloves.f0.fgix",
+    "f1": "ix/gloves.crowkeeper_gloves.f1.fgix",
+    "f2": "ix/gloves.crowkeeper_gloves.f2.fgix"
+   },
+   "wallowhide_gloves": {
+    "m0": "ix/gloves.wallowhide_gloves.m0.fgix",
+    "m1": "ix/gloves.wallowhide_gloves.m1.fgix",
+    "m2": "ix/gloves.wallowhide_gloves.m2.fgix",
+    "f0": "ix/gloves.wallowhide_gloves.f0.fgix",
+    "f1": "ix/gloves.wallowhide_gloves.f1.fgix",
+    "f2": "ix/gloves.wallowhide_gloves.f2.fgix"
+   },
+   "galvanic_gloves": {
+    "m0": "ix/gloves.galvanic_gloves.m0.fgix",
+    "m1": "ix/gloves.galvanic_gloves.m1.fgix",
+    "m2": "ix/gloves.galvanic_gloves.m2.fgix",
+    "f0": "ix/gloves.galvanic_gloves.f0.fgix",
+    "f1": "ix/gloves.galvanic_gloves.f1.fgix",
+    "f2": "ix/gloves.galvanic_gloves.f2.fgix"
+   },
+   "orchardist_gloves": {
+    "m0": "ix/gloves.orchardist_gloves.m0.fgix",
+    "m1": "ix/gloves.orchardist_gloves.m1.fgix",
+    "m2": "ix/gloves.orchardist_gloves.m2.fgix",
+    "f0": "ix/gloves.orchardist_gloves.f0.fgix",
+    "f1": "ix/gloves.orchardist_gloves.f1.fgix",
+    "f2": "ix/gloves.orchardist_gloves.f2.fgix"
+   },
+   "leechskin_gloves": {
+    "m0": "ix/gloves.leechskin_gloves.m0.fgix",
+    "m1": "ix/gloves.leechskin_gloves.m1.fgix",
+    "m2": "ix/gloves.leechskin_gloves.m2.fgix",
+    "f0": "ix/gloves.leechskin_gloves.f0.fgix",
+    "f1": "ix/gloves.leechskin_gloves.f1.fgix",
+    "f2": "ix/gloves.leechskin_gloves.f2.fgix"
+   },
+   "sexton_gloves": {
+    "m0": "ix/gloves.sexton_gloves.m0.fgix",
+    "m1": "ix/gloves.sexton_gloves.m1.fgix",
+    "m2": "ix/gloves.sexton_gloves.m2.fgix",
+    "f0": "ix/gloves.sexton_gloves.f0.fgix",
+    "f1": "ix/gloves.sexton_gloves.f1.fgix",
+    "f2": "ix/gloves.sexton_gloves.f2.fgix"
+   },
+   "wickerbound_gloves": {
+    "m0": "ix/gloves.wickerbound_gloves.m0.fgix",
+    "m1": "ix/gloves.wickerbound_gloves.m1.fgix",
+    "m2": "ix/gloves.wickerbound_gloves.m2.fgix",
+    "f0": "ix/gloves.wickerbound_gloves.f0.fgix",
+    "f1": "ix/gloves.wickerbound_gloves.f1.fgix",
+    "f2": "ix/gloves.wickerbound_gloves.f2.fgix"
+   },
+   "gantryman_gloves": {
+    "m0": "ix/gloves.gantryman_gloves.m0.fgix",
+    "m1": "ix/gloves.gantryman_gloves.m1.fgix",
+    "m2": "ix/gloves.gantryman_gloves.m2.fgix",
+    "f0": "ix/gloves.gantryman_gloves.f0.fgix",
+    "f1": "ix/gloves.gantryman_gloves.f1.fgix",
+    "f2": "ix/gloves.gantryman_gloves.f2.fgix"
+   },
+   "muster_captain_gloves": {
+    "m0": "ix/gloves.muster_captain_gloves.m0.fgix",
+    "m1": "ix/gloves.muster_captain_gloves.m1.fgix",
+    "m2": "ix/gloves.muster_captain_gloves.m2.fgix",
+    "f0": "ix/gloves.muster_captain_gloves.f0.fgix",
+    "f1": "ix/gloves.muster_captain_gloves.f1.fgix",
+    "f2": "ix/gloves.muster_captain_gloves.f2.fgix"
+   },
+   "smelter_gloves": {
+    "m0": "ix/gloves.smelter_gloves.m0.fgix",
+    "m1": "ix/gloves.smelter_gloves.m1.fgix",
+    "m2": "ix/gloves.smelter_gloves.m2.fgix",
+    "f0": "ix/gloves.smelter_gloves.f0.fgix",
+    "f1": "ix/gloves.smelter_gloves.f1.fgix",
+    "f2": "ix/gloves.smelter_gloves.f2.fgix"
+   },
+   "signalman_gloves": {
+    "m0": "ix/gloves.signalman_gloves.m0.fgix",
+    "m1": "ix/gloves.signalman_gloves.m1.fgix",
+    "m2": "ix/gloves.signalman_gloves.m2.fgix",
+    "f0": "ix/gloves.signalman_gloves.f0.fgix",
+    "f1": "ix/gloves.signalman_gloves.f1.fgix",
+    "f2": "ix/gloves.signalman_gloves.f2.fgix"
+   },
+   "silkstep_gloves": {
+    "m0": "ix/gloves.silkstep_gloves.m0.fgix",
+    "m1": "ix/gloves.silkstep_gloves.m1.fgix",
+    "m2": "ix/gloves.silkstep_gloves.m2.fgix",
+    "f0": "ix/gloves.silkstep_gloves.f0.fgix",
+    "f1": "ix/gloves.silkstep_gloves.f1.fgix",
+    "f2": "ix/gloves.silkstep_gloves.f2.fgix"
+   },
+   "sporeskin_gloves": {
+    "m0": "ix/gloves.sporeskin_gloves.m0.fgix",
+    "m1": "ix/gloves.sporeskin_gloves.m1.fgix",
+    "m2": "ix/gloves.sporeskin_gloves.m2.fgix",
+    "f0": "ix/gloves.sporeskin_gloves.f0.fgix",
+    "f1": "ix/gloves.sporeskin_gloves.f1.fgix",
+    "f2": "ix/gloves.sporeskin_gloves.f2.fgix"
+   },
+   "stillwater_gloves": {
+    "m0": "ix/gloves.stillwater_gloves.m0.fgix",
+    "m1": "ix/gloves.stillwater_gloves.m1.fgix",
+    "m2": "ix/gloves.stillwater_gloves.m2.fgix",
+    "f0": "ix/gloves.stillwater_gloves.f0.fgix",
+    "f1": "ix/gloves.stillwater_gloves.f1.fgix",
+    "f2": "ix/gloves.stillwater_gloves.f2.fgix"
+   },
+   "barkplate_gloves": {
+    "m0": "ix/gloves.barkplate_gloves.m0.fgix",
+    "m1": "ix/gloves.barkplate_gloves.m1.fgix",
+    "m2": "ix/gloves.barkplate_gloves.m2.fgix",
+    "f0": "ix/gloves.barkplate_gloves.f0.fgix",
+    "f1": "ix/gloves.barkplate_gloves.f1.fgix",
+    "f2": "ix/gloves.barkplate_gloves.f2.fgix"
+   },
+   "gatewright_gloves": {
+    "m0": "ix/gloves.gatewright_gloves.m0.fgix",
+    "m1": "ix/gloves.gatewright_gloves.m1.fgix",
+    "m2": "ix/gloves.gatewright_gloves.m2.fgix",
+    "f0": "ix/gloves.gatewright_gloves.f0.fgix",
+    "f1": "ix/gloves.gatewright_gloves.f1.fgix",
+    "f2": "ix/gloves.gatewright_gloves.f2.fgix"
+   },
+   "chronicler_gloves": {
+    "m0": "ix/gloves.chronicler_gloves.m0.fgix",
+    "m1": "ix/gloves.chronicler_gloves.m1.fgix",
+    "m2": "ix/gloves.chronicler_gloves.m2.fgix",
+    "f0": "ix/gloves.chronicler_gloves.f0.fgix",
+    "f1": "ix/gloves.chronicler_gloves.f1.fgix",
+    "f2": "ix/gloves.chronicler_gloves.f2.fgix"
+   },
+   "fallowfield_gloves": {
+    "m0": "ix/gloves.fallowfield_gloves.m0.fgix",
+    "m1": "ix/gloves.fallowfield_gloves.m1.fgix",
+    "m2": "ix/gloves.fallowfield_gloves.m2.fgix",
+    "f0": "ix/gloves.fallowfield_gloves.f0.fgix",
+    "f1": "ix/gloves.fallowfield_gloves.f1.fgix",
+    "f2": "ix/gloves.fallowfield_gloves.f2.fgix"
+   },
+   "rootbound_gloves": {
+    "m0": "ix/gloves.rootbound_gloves.m0.fgix",
+    "m1": "ix/gloves.rootbound_gloves.m1.fgix",
+    "m2": "ix/gloves.rootbound_gloves.m2.fgix",
+    "f0": "ix/gloves.rootbound_gloves.f0.fgix",
+    "f1": "ix/gloves.rootbound_gloves.f1.fgix",
+    "f2": "ix/gloves.rootbound_gloves.f2.fgix"
+   }
+  },
+  "chest": {
+   "fieldhand_jacket": {
+    "m0": "ix/chest.fieldhand_jacket.m0.fgix",
+    "m1": "ix/chest.fieldhand_jacket.m1.fgix",
+    "m2": "ix/chest.fieldhand_jacket.m2.fgix",
+    "f0": "ix/chest.fieldhand_jacket.f0.fgix",
+    "f1": "ix/chest.fieldhand_jacket.f1.fgix",
+    "f2": "ix/chest.fieldhand_jacket.f2.fgix"
+   },
+   "harrowhide_coat": {
+    "m0": "ix/chest.harrowhide_coat.m0.fgix",
+    "m1": "ix/chest.harrowhide_coat.m1.fgix",
+    "m2": "ix/chest.harrowhide_coat.m2.fgix",
+    "f0": "ix/chest.harrowhide_coat.f0.fgix",
+    "f1": "ix/chest.harrowhide_coat.f1.fgix",
+    "f2": "ix/chest.harrowhide_coat.f2.fgix"
+   },
+   "crowkeeper_chest": {
+    "m0": "ix/chest.crowkeeper_chest.m0.fgix",
+    "m1": "ix/chest.crowkeeper_chest.m1.fgix",
+    "m2": "ix/chest.crowkeeper_chest.m2.fgix",
+    "f0": "ix/chest.crowkeeper_chest.f0.fgix",
+    "f1": "ix/chest.crowkeeper_chest.f1.fgix",
+    "f2": "ix/chest.crowkeeper_chest.f2.fgix"
+   },
+   "wallowhide_chest": {
+    "m0": "ix/chest.wallowhide_chest.m0.fgix",
+    "m1": "ix/chest.wallowhide_chest.m1.fgix",
+    "m2": "ix/chest.wallowhide_chest.m2.fgix",
+    "f0": "ix/chest.wallowhide_chest.f0.fgix",
+    "f1": "ix/chest.wallowhide_chest.f1.fgix",
+    "f2": "ix/chest.wallowhide_chest.f2.fgix"
+   },
+   "galvanic_chest": {
+    "m0": "ix/chest.galvanic_chest.m0.fgix",
+    "m1": "ix/chest.galvanic_chest.m1.fgix",
+    "m2": "ix/chest.galvanic_chest.m2.fgix",
+    "f0": "ix/chest.galvanic_chest.f0.fgix",
+    "f1": "ix/chest.galvanic_chest.f1.fgix",
+    "f2": "ix/chest.galvanic_chest.f2.fgix"
+   },
+   "orchardist_chest": {
+    "m0": "ix/chest.orchardist_chest.m0.fgix",
+    "m1": "ix/chest.orchardist_chest.m1.fgix",
+    "m2": "ix/chest.orchardist_chest.m2.fgix",
+    "f0": "ix/chest.orchardist_chest.f0.fgix",
+    "f1": "ix/chest.orchardist_chest.f1.fgix",
+    "f2": "ix/chest.orchardist_chest.f2.fgix"
+   },
+   "leechskin_chest": {
+    "m0": "ix/chest.leechskin_chest.m0.fgix",
+    "m1": "ix/chest.leechskin_chest.m1.fgix",
+    "m2": "ix/chest.leechskin_chest.m2.fgix",
+    "f0": "ix/chest.leechskin_chest.f0.fgix",
+    "f1": "ix/chest.leechskin_chest.f1.fgix",
+    "f2": "ix/chest.leechskin_chest.f2.fgix"
+   },
+   "sexton_chest": {
+    "m0": "ix/chest.sexton_chest.m0.fgix",
+    "m1": "ix/chest.sexton_chest.m1.fgix",
+    "m2": "ix/chest.sexton_chest.m2.fgix",
+    "f0": "ix/chest.sexton_chest.f0.fgix",
+    "f1": "ix/chest.sexton_chest.f1.fgix",
+    "f2": "ix/chest.sexton_chest.f2.fgix"
+   },
+   "wickerbound_chest": {
+    "m0": "ix/chest.wickerbound_chest.m0.fgix",
+    "m1": "ix/chest.wickerbound_chest.m1.fgix",
+    "m2": "ix/chest.wickerbound_chest.m2.fgix",
+    "f0": "ix/chest.wickerbound_chest.f0.fgix",
+    "f1": "ix/chest.wickerbound_chest.f1.fgix",
+    "f2": "ix/chest.wickerbound_chest.f2.fgix"
+   },
+   "gantryman_chest": {
+    "m0": "ix/chest.gantryman_chest.m0.fgix",
+    "m1": "ix/chest.gantryman_chest.m1.fgix",
+    "m2": "ix/chest.gantryman_chest.m2.fgix",
+    "f0": "ix/chest.gantryman_chest.f0.fgix",
+    "f1": "ix/chest.gantryman_chest.f1.fgix",
+    "f2": "ix/chest.gantryman_chest.f2.fgix"
+   },
+   "muster_captain_chest": {
+    "m0": "ix/chest.muster_captain_chest.m0.fgix",
+    "m1": "ix/chest.muster_captain_chest.m1.fgix",
+    "m2": "ix/chest.muster_captain_chest.m2.fgix",
+    "f0": "ix/chest.muster_captain_chest.f0.fgix",
+    "f1": "ix/chest.muster_captain_chest.f1.fgix",
+    "f2": "ix/chest.muster_captain_chest.f2.fgix"
+   },
+   "smelter_chest": {
+    "m0": "ix/chest.smelter_chest.m0.fgix",
+    "m1": "ix/chest.smelter_chest.m1.fgix",
+    "m2": "ix/chest.smelter_chest.m2.fgix",
+    "f0": "ix/chest.smelter_chest.f0.fgix",
+    "f1": "ix/chest.smelter_chest.f1.fgix",
+    "f2": "ix/chest.smelter_chest.f2.fgix"
+   },
+   "signalman_chest": {
+    "m0": "ix/chest.signalman_chest.m0.fgix",
+    "m1": "ix/chest.signalman_chest.m1.fgix",
+    "m2": "ix/chest.signalman_chest.m2.fgix",
+    "f0": "ix/chest.signalman_chest.f0.fgix",
+    "f1": "ix/chest.signalman_chest.f1.fgix",
+    "f2": "ix/chest.signalman_chest.f2.fgix"
+   },
+   "silkstep_chest": {
+    "m0": "ix/chest.silkstep_chest.m0.fgix",
+    "m1": "ix/chest.silkstep_chest.m1.fgix",
+    "m2": "ix/chest.silkstep_chest.m2.fgix",
+    "f0": "ix/chest.silkstep_chest.f0.fgix",
+    "f1": "ix/chest.silkstep_chest.f1.fgix",
+    "f2": "ix/chest.silkstep_chest.f2.fgix"
+   },
+   "sporeskin_chest": {
+    "m0": "ix/chest.sporeskin_chest.m0.fgix",
+    "m1": "ix/chest.sporeskin_chest.m1.fgix",
+    "m2": "ix/chest.sporeskin_chest.m2.fgix",
+    "f0": "ix/chest.sporeskin_chest.f0.fgix",
+    "f1": "ix/chest.sporeskin_chest.f1.fgix",
+    "f2": "ix/chest.sporeskin_chest.f2.fgix"
+   },
+   "stillwater_chest": {
+    "m0": "ix/chest.stillwater_chest.m0.fgix",
+    "m1": "ix/chest.stillwater_chest.m1.fgix",
+    "m2": "ix/chest.stillwater_chest.m2.fgix",
+    "f0": "ix/chest.stillwater_chest.f0.fgix",
+    "f1": "ix/chest.stillwater_chest.f1.fgix",
+    "f2": "ix/chest.stillwater_chest.f2.fgix"
+   },
+   "barkplate_chest": {
+    "m0": "ix/chest.barkplate_chest.m0.fgix",
+    "m1": "ix/chest.barkplate_chest.m1.fgix",
+    "m2": "ix/chest.barkplate_chest.m2.fgix",
+    "f0": "ix/chest.barkplate_chest.f0.fgix",
+    "f1": "ix/chest.barkplate_chest.f1.fgix",
+    "f2": "ix/chest.barkplate_chest.f2.fgix"
+   },
+   "gatewright_chest": {
+    "m0": "ix/chest.gatewright_chest.m0.fgix",
+    "m1": "ix/chest.gatewright_chest.m1.fgix",
+    "m2": "ix/chest.gatewright_chest.m2.fgix",
+    "f0": "ix/chest.gatewright_chest.f0.fgix",
+    "f1": "ix/chest.gatewright_chest.f1.fgix",
+    "f2": "ix/chest.gatewright_chest.f2.fgix"
+   },
+   "chronicler_chest": {
+    "m0": "ix/chest.chronicler_chest.m0.fgix",
+    "m1": "ix/chest.chronicler_chest.m1.fgix",
+    "m2": "ix/chest.chronicler_chest.m2.fgix",
+    "f0": "ix/chest.chronicler_chest.f0.fgix",
+    "f1": "ix/chest.chronicler_chest.f1.fgix",
+    "f2": "ix/chest.chronicler_chest.f2.fgix"
+   },
+   "fallowfield_chest": {
+    "m0": "ix/chest.fallowfield_chest.m0.fgix",
+    "m1": "ix/chest.fallowfield_chest.m1.fgix",
+    "m2": "ix/chest.fallowfield_chest.m2.fgix",
+    "f0": "ix/chest.fallowfield_chest.f0.fgix",
+    "f1": "ix/chest.fallowfield_chest.f1.fgix",
+    "f2": "ix/chest.fallowfield_chest.f2.fgix"
+   },
+   "rootbound_chest": {
+    "m0": "ix/chest.rootbound_chest.m0.fgix",
+    "m1": "ix/chest.rootbound_chest.m1.fgix",
+    "m2": "ix/chest.rootbound_chest.m2.fgix",
+    "f0": "ix/chest.rootbound_chest.f0.fgix",
+    "f1": "ix/chest.rootbound_chest.f1.fgix",
+    "f2": "ix/chest.rootbound_chest.f2.fgix"
+   }
+  },
+  "outfit": {
+   "scarecrow": {
+    "m0": "ix/outfit.scarecrow.m0.fgix",
+    "m1": "ix/outfit.scarecrow.m1.fgix",
+    "m2": "ix/outfit.scarecrow.m2.fgix",
+    "f0": "ix/outfit.scarecrow.f0.fgix",
+    "f1": "ix/outfit.scarecrow.f1.fgix",
+    "f2": "ix/outfit.scarecrow.f2.fgix"
+   }
+  },
+  "face": {
+   "0": {
+    "m": "ix/face.0.m.fgix",
+    "f": "ix/face.0.f.fgix"
+   },
+   "1": {
+    "m": "ix/face.1.m.fgix",
+    "f": "ix/face.1.f.fgix"
+   },
+   "2": {
+    "m": "ix/face.2.m.fgix",
+    "f": "ix/face.2.f.fgix"
+   },
+   "3": {
+    "m": "ix/face.3.m.fgix",
+    "f": "ix/face.3.f.fgix"
+   }
+  },
+  "hair": {
+   "cropped": {
+    "m": "ix/hair.cropped.m.fgix",
+    "f": "ix/hair.cropped.f.fgix"
+   },
+   "side_swept": {
+    "m": "ix/hair.side_swept.m.fgix",
+    "f": "ix/hair.side_swept.f.fgix"
+   },
+   "buzz": {
+    "m": "ix/hair.buzz.m.fgix",
+    "f": "ix/hair.buzz.f.fgix"
+   },
+   "mohawk": {
+    "m": "ix/hair.mohawk.m.fgix",
+    "f": "ix/hair.mohawk.f.fgix"
+   },
+   "curly": {
+    "m": "ix/hair.curly.m.fgix",
+    "f": "ix/hair.curly.f.fgix"
+   },
+   "afro": {
+    "m": "ix/hair.afro.m.fgix",
+    "f": "ix/hair.afro.f.fgix"
+   },
+   "shoulder": {
+    "m": "ix/hair.shoulder.m.fgix",
+    "f": "ix/hair.shoulder.f.fgix"
+   },
+   "bob": {
+    "m": "ix/hair.bob.m.fgix",
+    "f": "ix/hair.bob.f.fgix"
+   },
+   "bun": {
+    "m": "ix/hair.bun.m.fgix",
+    "f": "ix/hair.bun.f.fgix"
+   },
+   "ponytail": {
+    "m": "ix/hair.ponytail.m.fgix",
+    "f": "ix/hair.ponytail.f.fgix"
+   },
+   "braid": {
+    "m": "ix/hair.braid.m.fgix",
+    "f": "ix/hair.braid.f.fgix"
+   },
+   "locs": {
+    "m": "ix/hair.locs.m.fgix",
+    "f": "ix/hair.locs.f.fgix"
+   }
+  },
+  "pants": {
+   "work_trousers": {
+    "ma": "ix/pants.work_trousers.ma.fgix",
+    "mb": "ix/pants.work_trousers.mb.fgix",
+    "fa": "ix/pants.work_trousers.fa.fgix",
+    "fb": "ix/pants.work_trousers.fb.fgix"
+   },
+   "patched_denims": {
+    "ma": "ix/pants.patched_denims.ma.fgix",
+    "mb": "ix/pants.patched_denims.mb.fgix",
+    "fa": "ix/pants.patched_denims.fa.fgix",
+    "fb": "ix/pants.patched_denims.fb.fgix"
+   },
+   "overalls": {
+    "ma": "ix/pants.overalls.ma.fgix",
+    "mb": "ix/pants.overalls.mb.fgix",
+    "fa": "ix/pants.overalls.fa.fgix",
+    "fb": "ix/pants.overalls.fb.fgix"
+   },
+   "cargo": {
+    "ma": "ix/pants.cargo.ma.fgix",
+    "mb": "ix/pants.cargo.mb.fgix",
+    "fa": "ix/pants.cargo.fa.fgix",
+    "fb": "ix/pants.cargo.fb.fgix"
+   },
+   "corduroys": {
+    "ma": "ix/pants.corduroys.ma.fgix",
+    "mb": "ix/pants.corduroys.mb.fgix",
+    "fa": "ix/pants.corduroys.fa.fgix",
+    "fb": "ix/pants.corduroys.fb.fgix"
+   },
+   "linens": {
+    "ma": "ix/pants.linens.ma.fgix",
+    "mb": "ix/pants.linens.mb.fgix",
+    "fa": "ix/pants.linens.fa.fgix",
+    "fb": "ix/pants.linens.fb.fgix"
+   },
+   "shorts": {
+    "ma": "ix/pants.shorts.ma.fgix",
+    "mb": "ix/pants.shorts.mb.fgix",
+    "fa": "ix/pants.shorts.fa.fgix",
+    "fb": "ix/pants.shorts.fb.fgix"
+   },
+   "wrap": {
+    "ma": "ix/pants.wrap.ma.fgix",
+    "mb": "ix/pants.wrap.mb.fgix",
+    "fa": "ix/pants.wrap.fa.fgix",
+    "fb": "ix/pants.wrap.fb.fgix"
+   },
+   "pleated": {
+    "ma": "ix/pants.pleated.ma.fgix",
+    "mb": "ix/pants.pleated.mb.fgix",
+    "fa": "ix/pants.pleated.fa.fgix",
+    "fb": "ix/pants.pleated.fb.fgix"
+   },
+   "breeches": {
+    "ma": "ix/pants.breeches.ma.fgix",
+    "mb": "ix/pants.breeches.mb.fgix",
+    "fa": "ix/pants.breeches.fa.fgix",
+    "fb": "ix/pants.breeches.fb.fgix"
+   },
+   "rain": {
+    "ma": "ix/pants.rain.ma.fgix",
+    "mb": "ix/pants.rain.mb.fgix",
+    "fa": "ix/pants.rain.fa.fgix",
+    "fb": "ix/pants.rain.fb.fgix"
+   },
+   "tactical": {
+    "ma": "ix/pants.tactical.ma.fgix",
+    "mb": "ix/pants.tactical.mb.fgix",
+    "fa": "ix/pants.tactical.fa.fgix",
+    "fb": "ix/pants.tactical.fb.fgix"
+   }
+  },
+  "shoes": {
+   "work_boots": {
+    "any": "ix/shoes.work_boots.any.fgix"
+   },
+   "rubber_boots": {
+    "any": "ix/shoes.rubber_boots.any.fgix"
+   },
+   "sneakers": {
+    "any": "ix/shoes.sneakers.any.fgix"
+   },
+   "hikers": {
+    "any": "ix/shoes.hikers.any.fgix"
+   },
+   "sandals": {
+    "any": "ix/shoes.sandals.any.fgix"
+   },
+   "riding_boots": {
+    "any": "ix/shoes.riding_boots.any.fgix"
+   },
+   "clogs": {
+    "any": "ix/shoes.clogs.any.fgix"
+   },
+   "steel_toe": {
+    "any": "ix/shoes.steel_toe.any.fgix"
+   },
+   "wraps": {
+    "any": "ix/shoes.wraps.any.fgix"
+   },
+   "ankle_boots": {
+    "any": "ix/shoes.ankle_boots.any.fgix"
+   },
+   "winter_boots": {
+    "any": "ix/shoes.winter_boots.any.fgix"
+   },
+   "moccasins": {
+    "any": "ix/shoes.moccasins.any.fgix"
+   }
+  },
+  "boots": {
+   "fieldhand_boots": {
+    "any": "ix/boots.fieldhand_boots.any.fgix"
+   },
+   "harrowhide_boots": {
+    "any": "ix/boots.harrowhide_boots.any.fgix"
+   },
+   "crowkeeper_boots": {
+    "any": "ix/boots.crowkeeper_boots.any.fgix"
+   },
+   "wallowhide_boots": {
+    "any": "ix/boots.wallowhide_boots.any.fgix"
+   },
+   "galvanic_boots": {
+    "any": "ix/boots.galvanic_boots.any.fgix"
+   },
+   "orchardist_boots": {
+    "any": "ix/boots.orchardist_boots.any.fgix"
+   },
+   "leechskin_boots": {
+    "any": "ix/boots.leechskin_boots.any.fgix"
+   },
+   "sexton_boots": {
+    "any": "ix/boots.sexton_boots.any.fgix"
+   },
+   "wickerbound_boots": {
+    "any": "ix/boots.wickerbound_boots.any.fgix"
+   },
+   "gantryman_boots": {
+    "any": "ix/boots.gantryman_boots.any.fgix"
+   },
+   "muster_captain_boots": {
+    "any": "ix/boots.muster_captain_boots.any.fgix"
+   },
+   "smelter_boots": {
+    "any": "ix/boots.smelter_boots.any.fgix"
+   },
+   "signalman_boots": {
+    "any": "ix/boots.signalman_boots.any.fgix"
+   },
+   "silkstep_boots": {
+    "any": "ix/boots.silkstep_boots.any.fgix"
+   },
+   "sporeskin_boots": {
+    "any": "ix/boots.sporeskin_boots.any.fgix"
+   },
+   "stillwater_boots": {
+    "any": "ix/boots.stillwater_boots.any.fgix"
+   },
+   "barkplate_boots": {
+    "any": "ix/boots.barkplate_boots.any.fgix"
+   },
+   "gatewright_boots": {
+    "any": "ix/boots.gatewright_boots.any.fgix"
+   },
+   "chronicler_boots": {
+    "any": "ix/boots.chronicler_boots.any.fgix"
+   },
+   "fallowfield_boots": {
+    "any": "ix/boots.fallowfield_boots.any.fgix"
+   },
+   "rootbound_boots": {
+    "any": "ix/boots.rootbound_boots.any.fgix"
+   }
+  },
+  "hat": {
+   "fieldhand_hat": {
+    "any": "ix/hat.fieldhand_hat.any.fgix"
+   },
+   "scout_cap": {
+    "any": "ix/hat.scout_cap.any.fgix"
+   },
+   "bandana": {
+    "any": "ix/hat.bandana.any.fgix"
+   },
+   "goggles": {
+    "any": "ix/hat.goggles.any.fgix"
+   },
+   "harrowhide_helm": {
+    "any": "ix/hat.harrowhide_helm.any.fgix"
+   },
+   "crowkeeper_helm": {
+    "any": "ix/hat.crowkeeper_helm.any.fgix"
+   },
+   "wallowhide_helm": {
+    "any": "ix/hat.wallowhide_helm.any.fgix"
+   },
+   "galvanic_helm": {
+    "any": "ix/hat.galvanic_helm.any.fgix"
+   },
+   "orchardist_helm": {
+    "any": "ix/hat.orchardist_helm.any.fgix"
+   },
+   "leechskin_helm": {
+    "any": "ix/hat.leechskin_helm.any.fgix"
+   },
+   "sexton_helm": {
+    "any": "ix/hat.sexton_helm.any.fgix"
+   },
+   "wickerbound_helm": {
+    "any": "ix/hat.wickerbound_helm.any.fgix"
+   },
+   "gantryman_helm": {
+    "any": "ix/hat.gantryman_helm.any.fgix"
+   },
+   "muster_captain_helm": {
+    "any": "ix/hat.muster_captain_helm.any.fgix"
+   },
+   "smelter_helm": {
+    "any": "ix/hat.smelter_helm.any.fgix"
+   },
+   "signalman_helm": {
+    "any": "ix/hat.signalman_helm.any.fgix"
+   },
+   "silkstep_helm": {
+    "any": "ix/hat.silkstep_helm.any.fgix"
+   },
+   "sporeskin_helm": {
+    "any": "ix/hat.sporeskin_helm.any.fgix"
+   },
+   "stillwater_helm": {
+    "any": "ix/hat.stillwater_helm.any.fgix"
+   },
+   "barkplate_helm": {
+    "any": "ix/hat.barkplate_helm.any.fgix"
+   },
+   "gatewright_helm": {
+    "any": "ix/hat.gatewright_helm.any.fgix"
+   },
+   "chronicler_helm": {
+    "any": "ix/hat.chronicler_helm.any.fgix"
+   },
+   "fallowfield_helm": {
+    "any": "ix/hat.fallowfield_helm.any.fgix"
+   },
+   "rootbound_helm": {
+    "any": "ix/hat.rootbound_helm.any.fgix"
+   }
+  },
+  "mask": {
+   "dust_mask": {
+    "any": "ix/mask.dust_mask.any.fgix"
+   },
+   "respirator": {
+    "any": "ix/mask.respirator.any.fgix"
+   }
+  },
+  "back": {
+   "backpack": {
+    "any": "ix/back.backpack.any.fgix"
+   },
+   "bedroll": {
+    "any": "ix/back.bedroll.any.fgix"
+   }
+  },
+  "cosmetic": {
+   "tally_hat": {
+    "any": "ix/cosmetic.tally_hat.any.fgix"
+   },
+   "tusk_mask": {
+    "any": "ix/cosmetic.tusk_mask.any.fgix"
+   },
+   "vane_crest": {
+    "any": "ix/cosmetic.vane_crest.any.fgix"
+   },
+   "grafters_veil": {
+    "any": "ix/cosmetic.grafters_veil.any.fgix"
+   },
+   "pond_hood": {
+    "any": "ix/cosmetic.pond_hood.any.fgix"
+   },
+   "ringers_cowl": {
+    "any": "ix/cosmetic.ringers_cowl.any.fgix"
+   },
+   "reed_crown": {
+    "any": "ix/cosmetic.reed_crown.any.fgix"
+   },
+   "hard_hat": {
+    "any": "ix/cosmetic.hard_hat.any.fgix"
+   },
+   "captains_hat": {
+    "any": "ix/cosmetic.captains_hat.any.fgix"
+   },
+   "choir_mask": {
+    "any": "ix/cosmetic.choir_mask.any.fgix"
+   },
+   "conductors_cap": {
+    "any": "ix/cosmetic.conductors_cap.any.fgix"
+   },
+   "porcelain_mask": {
+    "any": "ix/cosmetic.porcelain_mask.any.fgix"
+   },
+   "spore_cap": {
+    "any": "ix/cosmetic.spore_cap.any.fgix"
+   },
+   "mirror_mask": {
+    "any": "ix/cosmetic.mirror_mask.any.fgix"
+   },
+   "wyrm_crest": {
+    "any": "ix/cosmetic.wyrm_crest.any.fgix"
+   },
+   "masons_hood": {
+    "any": "ix/cosmetic.masons_hood.any.fgix"
+   },
+   "sundial_circlet": {
+    "any": "ix/cosmetic.sundial_circlet.any.fgix"
+   },
+   "husk_veil": {
+    "any": "ix/cosmetic.husk_veil.any.fgix"
+   },
+   "rook_crown": {
+    "any": "ix/cosmetic.rook_crown.any.fgix"
+   },
+   "bloat_bonnet": {
+    "any": "ix/cosmetic.bloat_bonnet.any.fgix"
+   },
+   "pruners_mask": {
+    "any": "ix/cosmetic.pruners_mask.any.fgix"
+   },
+   "hedge_wreath": {
+    "any": "ix/cosmetic.hedge_wreath.any.fgix"
+   },
+   "foremans_helmet": {
+    "any": "ix/cosmetic.foremans_helmet.any.fgix"
+   },
+   "deadeye_hat": {
+    "any": "ix/cosmetic.deadeye_hat.any.fgix"
+   },
+   "brood_veil": {
+    "any": "ix/cosmetic.brood_veil.any.fgix"
+   },
+   "nobodys_face": {
+    "any": "ix/cosmetic.nobodys_face.any.fgix"
+   },
+   "wardens_visor": {
+    "any": "ix/cosmetic.wardens_visor.any.fgix"
+   },
+   "gatecallers_halo": {
+    "any": "ix/cosmetic.gatecallers_halo.any.fgix"
+   },
+   "cape_ember": {
+    "any": "ix/cosmetic.cape_ember.any.fgix"
+   },
+   "cape_gate": {
+    "any": "ix/cosmetic.cape_gate.any.fgix"
+   },
+   "cape_crow": {
+    "any": "ix/cosmetic.cape_crow.any.fgix"
+   },
+   "cape_harvest": {
+    "any": "ix/cosmetic.cape_harvest.any.fgix"
+   },
+   "cape_root": {
+    "any": "ix/cosmetic.cape_root.any.fgix"
+   },
+   "cape_night": {
+    "any": "ix/cosmetic.cape_night.any.fgix"
+   },
+   "archborn": {
+    "any": "ix/cosmetic.archborn.any.fgix"
+   },
+   "banner_accord": {
+    "any": "ix/cosmetic.banner_accord.any.fgix"
+   },
+   "banner_farrow": {
+    "any": "ix/cosmetic.banner_farrow.any.fgix"
+   }
+  },
+  "legs": {
+   "fieldhand_legs": {
+    "ma": "ix/legs.fieldhand_legs.ma.fgix",
+    "mb": "ix/legs.fieldhand_legs.mb.fgix",
+    "fa": "ix/legs.fieldhand_legs.fa.fgix",
+    "fb": "ix/legs.fieldhand_legs.fb.fgix"
+   },
+   "harrowhide_legs": {
+    "ma": "ix/legs.harrowhide_legs.ma.fgix",
+    "mb": "ix/legs.harrowhide_legs.mb.fgix",
+    "fa": "ix/legs.harrowhide_legs.fa.fgix",
+    "fb": "ix/legs.harrowhide_legs.fb.fgix"
+   },
+   "crowkeeper_legs": {
+    "ma": "ix/legs.crowkeeper_legs.ma.fgix",
+    "mb": "ix/legs.crowkeeper_legs.mb.fgix",
+    "fa": "ix/legs.crowkeeper_legs.fa.fgix",
+    "fb": "ix/legs.crowkeeper_legs.fb.fgix"
+   },
+   "wallowhide_legs": {
+    "ma": "ix/legs.wallowhide_legs.ma.fgix",
+    "mb": "ix/legs.wallowhide_legs.mb.fgix",
+    "fa": "ix/legs.wallowhide_legs.fa.fgix",
+    "fb": "ix/legs.wallowhide_legs.fb.fgix"
+   },
+   "galvanic_legs": {
+    "ma": "ix/legs.galvanic_legs.ma.fgix",
+    "mb": "ix/legs.galvanic_legs.mb.fgix",
+    "fa": "ix/legs.galvanic_legs.fa.fgix",
+    "fb": "ix/legs.galvanic_legs.fb.fgix"
+   },
+   "orchardist_legs": {
+    "ma": "ix/legs.orchardist_legs.ma.fgix",
+    "mb": "ix/legs.orchardist_legs.mb.fgix",
+    "fa": "ix/legs.orchardist_legs.fa.fgix",
+    "fb": "ix/legs.orchardist_legs.fb.fgix"
+   },
+   "leechskin_legs": {
+    "ma": "ix/legs.leechskin_legs.ma.fgix",
+    "mb": "ix/legs.leechskin_legs.mb.fgix",
+    "fa": "ix/legs.leechskin_legs.fa.fgix",
+    "fb": "ix/legs.leechskin_legs.fb.fgix"
+   },
+   "sexton_legs": {
+    "ma": "ix/legs.sexton_legs.ma.fgix",
+    "mb": "ix/legs.sexton_legs.mb.fgix",
+    "fa": "ix/legs.sexton_legs.fa.fgix",
+    "fb": "ix/legs.sexton_legs.fb.fgix"
+   },
+   "wickerbound_legs": {
+    "ma": "ix/legs.wickerbound_legs.ma.fgix",
+    "mb": "ix/legs.wickerbound_legs.mb.fgix",
+    "fa": "ix/legs.wickerbound_legs.fa.fgix",
+    "fb": "ix/legs.wickerbound_legs.fb.fgix"
+   },
+   "gantryman_legs": {
+    "ma": "ix/legs.gantryman_legs.ma.fgix",
+    "mb": "ix/legs.gantryman_legs.mb.fgix",
+    "fa": "ix/legs.gantryman_legs.fa.fgix",
+    "fb": "ix/legs.gantryman_legs.fb.fgix"
+   },
+   "muster_captain_legs": {
+    "ma": "ix/legs.muster_captain_legs.ma.fgix",
+    "mb": "ix/legs.muster_captain_legs.mb.fgix",
+    "fa": "ix/legs.muster_captain_legs.fa.fgix",
+    "fb": "ix/legs.muster_captain_legs.fb.fgix"
+   },
+   "smelter_legs": {
+    "ma": "ix/legs.smelter_legs.ma.fgix",
+    "mb": "ix/legs.smelter_legs.mb.fgix",
+    "fa": "ix/legs.smelter_legs.fa.fgix",
+    "fb": "ix/legs.smelter_legs.fb.fgix"
+   },
+   "signalman_legs": {
+    "ma": "ix/legs.signalman_legs.ma.fgix",
+    "mb": "ix/legs.signalman_legs.mb.fgix",
+    "fa": "ix/legs.signalman_legs.fa.fgix",
+    "fb": "ix/legs.signalman_legs.fb.fgix"
+   },
+   "silkstep_legs": {
+    "ma": "ix/legs.silkstep_legs.ma.fgix",
+    "mb": "ix/legs.silkstep_legs.mb.fgix",
+    "fa": "ix/legs.silkstep_legs.fa.fgix",
+    "fb": "ix/legs.silkstep_legs.fb.fgix"
+   },
+   "sporeskin_legs": {
+    "ma": "ix/legs.sporeskin_legs.ma.fgix",
+    "mb": "ix/legs.sporeskin_legs.mb.fgix",
+    "fa": "ix/legs.sporeskin_legs.fa.fgix",
+    "fb": "ix/legs.sporeskin_legs.fb.fgix"
+   },
+   "stillwater_legs": {
+    "ma": "ix/legs.stillwater_legs.ma.fgix",
+    "mb": "ix/legs.stillwater_legs.mb.fgix",
+    "fa": "ix/legs.stillwater_legs.fa.fgix",
+    "fb": "ix/legs.stillwater_legs.fb.fgix"
+   },
+   "barkplate_legs": {
+    "ma": "ix/legs.barkplate_legs.ma.fgix",
+    "mb": "ix/legs.barkplate_legs.mb.fgix",
+    "fa": "ix/legs.barkplate_legs.fa.fgix",
+    "fb": "ix/legs.barkplate_legs.fb.fgix"
+   },
+   "gatewright_legs": {
+    "ma": "ix/legs.gatewright_legs.ma.fgix",
+    "mb": "ix/legs.gatewright_legs.mb.fgix",
+    "fa": "ix/legs.gatewright_legs.fa.fgix",
+    "fb": "ix/legs.gatewright_legs.fb.fgix"
+   },
+   "chronicler_legs": {
+    "ma": "ix/legs.chronicler_legs.ma.fgix",
+    "mb": "ix/legs.chronicler_legs.mb.fgix",
+    "fa": "ix/legs.chronicler_legs.fa.fgix",
+    "fb": "ix/legs.chronicler_legs.fb.fgix"
+   },
+   "fallowfield_legs": {
+    "ma": "ix/legs.fallowfield_legs.ma.fgix",
+    "mb": "ix/legs.fallowfield_legs.mb.fgix",
+    "fa": "ix/legs.fallowfield_legs.fa.fgix",
+    "fb": "ix/legs.fallowfield_legs.fb.fgix"
+   },
+   "rootbound_legs": {
+    "ma": "ix/legs.rootbound_legs.ma.fgix",
+    "mb": "ix/legs.rootbound_legs.mb.fgix",
+    "fa": "ix/legs.rootbound_legs.fa.fgix",
+    "fb": "ix/legs.rootbound_legs.fb.fgix"
+   }
+  }
+ },
+ "options": {
+  "top": [
+   {
+    "id": "work_shirt",
+    "name": "Farmhand work shirt",
+    "accent": "linen"
+   },
+   {
+    "id": "flannel",
+    "name": "Survivor flannel",
+    "accent": "linen"
+   },
+   {
+    "id": "field_vest",
+    "name": "Explorer field vest",
+    "accent": "khaki"
+   },
+   {
+    "id": "knit_jumper",
+    "name": "Knit jumper",
+    "accent": "linen"
+   },
+   {
+    "id": "hunter_jacket",
+    "name": "Hunter quilted jacket",
+    "accent": "linen"
+   },
+   {
+    "id": "braces_shirt",
+    "name": "Worker shirt and braces",
+    "accent": "linen"
+   },
+   {
+    "id": "striped_tee",
+    "name": "Casual striped tee",
+    "accent": "linen"
+   },
+   {
+    "id": "scout_hoodie",
+    "name": "Scout hooded pullover",
+    "accent": "linen"
+   },
+   {
+    "id": "mechanic_coverall",
+    "name": "Mechanic coverall top",
+    "accent": "steel"
+   },
+   {
+    "id": "adventurer_tunic",
+    "name": "Adventurer tunic",
+    "accent": "brass"
+   },
+   {
+    "id": "wasteland_poncho",
+    "name": "Wasteland poncho",
+    "accent": "linen"
+   },
+   {
+    "id": "tactical_tank",
+    "name": "Tactical tank and harness",
+    "accent": "dark"
+   }
+  ],
+  "pants": [
+   {
+    "id": "work_trousers",
+    "name": "Canvas work trousers",
+    "name_m": "Canvas work trousers"
+   },
+   {
+    "id": "patched_denims",
+    "name": "Patched denims",
+    "name_m": "Patched denims"
+   },
+   {
+    "id": "overalls",
+    "name": "Farmer overalls",
+    "name_m": "Farmer overalls"
+   },
+   {
+    "id": "cargo",
+    "name": "Explorer cargo trousers",
+    "name_m": "Explorer cargo trousers"
+   },
+   {
+    "id": "corduroys",
+    "name": "Corduroys",
+    "name_m": "Corduroys"
+   },
+   {
+    "id": "linens",
+    "name": "Drawstring linens",
+    "name_m": "Drawstring linens"
+   },
+   {
+    "id": "shorts",
+    "name": "Knee-length shorts",
+    "name_m": "Knee-length shorts"
+   },
+   {
+    "id": "wrap",
+    "name": "Wrap skirt",
+    "name_m": "Scout kilt"
+   },
+   {
+    "id": "pleated",
+    "name": "Pleated skirt and leggings",
+    "name_m": "Hunter chaps"
+   },
+   {
+    "id": "breeches",
+    "name": "Riding breeches",
+    "name_m": "Riding breeches"
+   },
+   {
+    "id": "rain",
+    "name": "Waxed rain trousers",
+    "name_m": "Waxed rain trousers"
+   },
+   {
+    "id": "tactical",
+    "name": "Tactical trousers",
+    "name_m": "Tactical trousers"
+   }
+  ],
+  "shoes": [
+   {
+    "id": "work_boots",
+    "name": "Leather work boots"
+   },
+   {
+    "id": "rubber_boots",
+    "name": "Rubber field boots"
+   },
+   {
+    "id": "sneakers",
+    "name": "Canvas sneakers"
+   },
+   {
+    "id": "hikers",
+    "name": "Lace-up hikers"
+   },
+   {
+    "id": "sandals",
+    "name": "Strap sandals"
+   },
+   {
+    "id": "riding_boots",
+    "name": "Riding boots"
+   },
+   {
+    "id": "clogs",
+    "name": "Wooden clogs"
+   },
+   {
+    "id": "steel_toe",
+    "name": "Steel-toe boots"
+   },
+   {
+    "id": "wraps",
+    "name": "Wrapped cloth shoes"
+   },
+   {
+    "id": "ankle_boots",
+    "name": "Scout ankle boots"
+   },
+   {
+    "id": "winter_boots",
+    "name": "Fur-lined winter boots"
+   },
+   {
+    "id": "moccasins",
+    "name": "Hunter moccasins"
+   }
+  ],
+  "hair": [
+   {
+    "id": "cropped",
+    "name": "Cropped"
+   },
+   {
+    "id": "side_swept",
+    "name": "Side-swept"
+   },
+   {
+    "id": "buzz",
+    "name": "Buzz cut"
+   },
+   {
+    "id": "mohawk",
+    "name": "Mohawk"
+   },
+   {
+    "id": "curly",
+    "name": "Curly mop"
+   },
+   {
+    "id": "afro",
+    "name": "Afro"
+   },
+   {
+    "id": "shoulder",
+    "name": "Shoulder length"
+   },
+   {
+    "id": "bob",
+    "name": "Bob"
+   },
+   {
+    "id": "bun",
+    "name": "Top bun"
+   },
+   {
+    "id": "ponytail",
+    "name": "Ponytail"
+   },
+   {
+    "id": "braid",
+    "name": "Long braid"
+   },
+   {
+    "id": "locs",
+    "name": "Locs"
+   }
+  ],
+  "face": {
+   "m": [
+    "Open",
+    "Stubble",
+    "Scarred",
+    "Bearded"
+   ],
+   "f": [
+    "Bright",
+    "Freckled",
+    "Sharp",
+    "Weathered"
+   ]
+  },
+  "hat": [
+   {
+    "id": "fieldhand_hat",
+    "name": "Fieldhand straw hat"
+   },
+   {
+    "id": "scout_cap",
+    "name": "Scout cap"
+   },
+   {
+    "id": "bandana",
+    "name": "Red bandana"
+   },
+   {
+    "id": "goggles",
+    "name": "Gate goggles"
+   }
+  ],
+  "mask": [
+   {
+    "id": "dust_mask",
+    "name": "Dust bandana"
+   },
+   {
+    "id": "respirator",
+    "name": "Respirator"
+   }
+  ],
+  "back": [
+   {
+    "id": "backpack",
+    "name": "Field backpack"
+   },
+   {
+    "id": "bedroll",
+    "name": "Bedroll and strap"
+   }
+  ],
+  "gloves": [
+   {
+    "id": "fieldhand_gloves",
+    "name": "Fieldhand gloves"
+   },
+   {
+    "id": "fingerless",
+    "name": "Fingerless gloves"
+   }
+  ],
+  "chest": [
+   {
+    "id": "fieldhand_jacket",
+    "name": "Fieldhand jacket"
+   },
+   {
+    "id": "harrowhide_coat",
+    "name": "Harrowhide coat"
+   }
+  ],
+  "outfit": [
+   {
+    "id": "scarecrow",
+    "name": "Sunday Scarecrow"
+   }
+  ],
+  "cosmetic": [
+   {
+    "id": "tally_hat",
+    "name": "Tallyman's Stovepipe",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "tusk_mask",
+    "name": "Sow-Tusk Mask",
+    "kind": "mask",
+    "source": "boss"
+   },
+   {
+    "id": "vane_crest",
+    "name": "Weathervane Crest",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "grafters_veil",
+    "name": "Grafter's Veil",
+    "kind": "mask",
+    "source": "boss"
+   },
+   {
+    "id": "pond_hood",
+    "name": "Pond Hood",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "ringers_cowl",
+    "name": "Ringer's Cowl",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "reed_crown",
+    "name": "Reed Crown",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "hard_hat",
+    "name": "Gantry Hard Hat",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "captains_hat",
+    "name": "Captain's Cap",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "choir_mask",
+    "name": "Choir Mask",
+    "kind": "mask",
+    "source": "boss"
+   },
+   {
+    "id": "conductors_cap",
+    "name": "Conductor's Cap",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "porcelain_mask",
+    "name": "Porcelain Face",
+    "kind": "mask",
+    "source": "boss"
+   },
+   {
+    "id": "spore_cap",
+    "name": "Spore Cap",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "mirror_mask",
+    "name": "Mirror Mask",
+    "kind": "mask",
+    "source": "boss"
+   },
+   {
+    "id": "wyrm_crest",
+    "name": "Wyrm Crest",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "masons_hood",
+    "name": "Mason's Hood",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "sundial_circlet",
+    "name": "Sundial Circlet",
+    "kind": "hat",
+    "source": "boss"
+   },
+   {
+    "id": "husk_veil",
+    "name": "Husk Veil",
+    "kind": "mask",
+    "source": "boss"
+   },
+   {
+    "id": "rook_crown",
+    "name": "Rook King's Crown",
+    "kind": "hat",
+    "source": "mini"
+   },
+   {
+    "id": "bloat_bonnet",
+    "name": "Grandmother's Bonnet",
+    "kind": "hat",
+    "source": "mini"
+   },
+   {
+    "id": "pruners_mask",
+    "name": "Pruner's Hood",
+    "kind": "mask",
+    "source": "mini"
+   },
+   {
+    "id": "hedge_wreath",
+    "name": "Hedge Wreath",
+    "kind": "hat",
+    "source": "mini"
+   },
+   {
+    "id": "foremans_helmet",
+    "name": "Foreman's Helmet",
+    "kind": "hat",
+    "source": "mini"
+   },
+   {
+    "id": "deadeye_hat",
+    "name": "Deadeye's Tricorn",
+    "kind": "hat",
+    "source": "mini"
+   },
+   {
+    "id": "brood_veil",
+    "name": "Brood Veil",
+    "kind": "mask",
+    "source": "mini"
+   },
+   {
+    "id": "nobodys_face",
+    "name": "Nobody's Face",
+    "kind": "mask",
+    "source": "mini"
+   },
+   {
+    "id": "wardens_visor",
+    "name": "Warden's Visor",
+    "kind": "hat",
+    "source": "mini"
+   },
+   {
+    "id": "gatecallers_halo",
+    "name": "Gatecaller's Halo",
+    "kind": "hat",
+    "source": "mini"
+   },
+   {
+    "id": "cape_ember",
+    "name": "Ember Cape",
+    "kind": "back",
+    "source": "treasure"
+   },
+   {
+    "id": "cape_gate",
+    "name": "Gatelight Cape",
+    "kind": "back",
+    "source": "treasure"
+   },
+   {
+    "id": "cape_crow",
+    "name": "Crowfeather Cape",
+    "kind": "back",
+    "source": "treasure"
+   },
+   {
+    "id": "cape_harvest",
+    "name": "Harvest Cape",
+    "kind": "back",
+    "source": "treasure"
+   },
+   {
+    "id": "cape_root",
+    "name": "Rootweave Cape",
+    "kind": "back",
+    "source": "treasure"
+   },
+   {
+    "id": "cape_night",
+    "name": "Night-Sky Cape",
+    "kind": "back",
+    "source": "treasure"
+   },
+   {
+    "id": "archborn",
+    "name": "Archborn Mantle",
+    "kind": "back",
+    "source": "boss"
+   },
+   {
+    "id": "banner_accord",
+    "name": "Accord Banner",
+    "kind": "back",
+    "source": "treasure"
+   },
+   {
+    "id": "banner_farrow",
+    "name": "Farrow Banner",
+    "kind": "back",
+    "source": "treasure"
+   }
+  ],
+  "build": [
+   "Slim",
+   "Average",
+   "Broad"
+  ]
+ },
+ "palette": {
+  "ramp_names": [
+   "ink",
+   "skin",
+   "hair",
+   "iris",
+   "top",
+   "pants",
+   "shoes",
+   "accent",
+   "linen",
+   "leather",
+   "dark",
+   "steel",
+   "brass",
+   "straw",
+   "red",
+   "green",
+   "blue",
+   "khaki",
+   "denim",
+   "olive",
+   "burlap",
+   "rust",
+   "bone",
+   "portal",
+   "ember",
+   "void",
+   "eyewhite",
+   "lip",
+   "wood",
+   "stone",
+   "grass",
+   "dirt"
+  ],
+  "master": [
+   [
+    "#17111b",
+    "#221927",
+    "#2f2435",
+    "#41344a",
+    "#5b4b63",
+    "#83728a"
+   ],
+   [
+    "#421c23",
+    "#884235",
+    "#ad6b4f",
+    "#d19a6e",
+    "#ddb886",
+    "#e8d3a0"
+   ],
+   [
+    "#1f0e16",
+    "#2c0a07",
+    "#3b1a0f",
+    "#4a2e1a",
+    "#80633e",
+    "#b7a270"
+   ],
+   [
+    "#17231d",
+    "#16481a",
+    "#2a6126",
+    "#4a7a3a",
+    "#79a25e",
+    "#adca8a"
+   ],
+   [
+    "#330d1c",
+    "#6b030a",
+    "#902114",
+    "#b5522d",
+    "#cb8551",
+    "#e1b67c"
+   ],
+   [
+    "#18112c",
+    "#151b4e",
+    "#253869",
+    "#3b5b84",
+    "#5e8aa9",
+    "#8abcce"
+   ],
+   [
+    "#221019",
+    "#351210",
+    "#48251c",
+    "#5a3d2b",
+    "#8c7051",
+    "#bdaa82"
+   ],
+   [
+    "#3c2b30",
+    "#897063",
+    "#b9a58f",
+    "#e9dcc0",
+    "#f0e8ce",
+    "#f6f0dc"
+   ],
+   [
+    "#3c2d31",
+    "#887366",
+    "#b7a693",
+    "#e6dcc4",
+    "#eee7d1",
+    "#f5f0df"
+   ],
+   [
+    "#2b0f18",
+    "#51160f",
+    "#6e341f",
+    "#8a5a34",
+    "#ad8a57",
+    "#d0bc82"
+   ],
+   [
+    "#1b1520",
+    "#1e1b26",
+    "#2b2733",
+    "#3a3440",
+    "#736779",
+    "#af9fb3"
+   ],
+   [
+    "#292332",
+    "#4b4d60",
+    "#6c7182",
+    "#8f97a3",
+    "#acb6bf",
+    "#cad5da"
+   ],
+   [
+    "#391314",
+    "#7e3107",
+    "#aa651c",
+    "#d6a53a",
+    "#e2c55e",
+    "#efd886"
+   ],
+   [
+    "#3a1819",
+    "#80421d",
+    "#ad7737",
+    "#d9b45a",
+    "#e4cd79",
+    "#f0dd9c"
+   ],
+   [
+    "#350d21",
+    "#710319",
+    "#991418",
+    "#c0432f",
+    "#d37853",
+    "#e6ab7e"
+   ],
+   [
+    "#16261a",
+    "#1a5114",
+    "#386e26",
+    "#5d8a3c",
+    "#8cad5f",
+    "#bdd08a"
+   ],
+   [
+    "#171236",
+    "#1b2a6d",
+    "#315492",
+    "#4f86b8",
+    "#70afcd",
+    "#95d5e3"
+   ],
+   [
+    "#331b20",
+    "#6b412e",
+    "#906b49",
+    "#b59a6a",
+    "#cbbc88",
+    "#e1d5a9"
+   ],
+   [
+    "#19112e",
+    "#161a54",
+    "#283972",
+    "#3f5f8f",
+    "#628db1",
+    "#8cbdd2"
+   ],
+   [
+    "#271d1b",
+    "#443d1b",
+    "#5b5b2c",
+    "#6b7340",
+    "#9d9d65",
+    "#c7bf92"
+   ],
+   [
+    "#31171d",
+    "#633425",
+    "#865a3d",
+    "#a8875a",
+    "#c2ae7a",
+    "#dccf9f"
+   ],
+   [
+    "#2e0d1b",
+    "#5b050a",
+    "#7a2014",
+    "#9a4a2a",
+    "#b87c4d",
+    "#d7b079"
+   ],
+   [
+    "#392a2e",
+    "#7f6b5d",
+    "#ac9c86",
+    "#d8cfb4",
+    "#e4ddc5",
+    "#efead7"
+   ],
+   [
+    "#1a3345",
+    "#217b86",
+    "#35a6a4",
+    "#4fc7b4",
+    "#69d4b6",
+    "#85e2bd"
+   ],
+   [
+    "#4d1114",
+    "#a12300",
+    "#c95110",
+    "#f08a2a",
+    "#f4b14b",
+    "#f7d16d"
+   ],
+   [
+    "#201431",
+    "#331e5e",
+    "#52347f",
+    "#7d4fa0",
+    "#a770bc",
+    "#d097d9"
+   ],
+   [
+    "#3e3238",
+    "#90827c",
+    "#c2b8af",
+    "#f4efe6",
+    "#f7f5ec",
+    "#fbf9f2"
+   ],
+   [
+    "#3c1423",
+    "#761d2b",
+    "#953132",
+    "#b5584a",
+    "#c87f66",
+    "#dba685"
+   ],
+   [
+    "#2e0f17",
+    "#5b1d11",
+    "#7a3f22",
+    "#9a6a3a",
+    "#b8985c",
+    "#d7c586"
+   ],
+   [
+    "#282330",
+    "#4a4c5a",
+    "#696e79",
+    "#8b9198",
+    "#aab2b7",
+    "#cbd3d6"
+   ],
+   [
+    "#1a2d23",
+    "#24672a",
+    "#428a3c",
+    "#6fae5a",
+    "#98c67a",
+    "#c2df9e"
+   ],
+   [
+    "#2b1319",
+    "#512519",
+    "#6e452c",
+    "#8a6a43",
+    "#ad9866",
+    "#d0c290"
+   ]
+  ],
+  "skin": [
+   [
+    "#4b3037",
+    "#a0746b",
+    "#cba492",
+    "#f6d7bd",
+    "#f8e4c9",
+    "#fbf0d4"
+   ],
+   [
+    "#48262e",
+    "#9a5d52",
+    "#c38b74",
+    "#ecbe9a",
+    "#f1d3ab",
+    "#f6e4bd"
+   ],
+   [
+    "#441f26",
+    "#8f4a3e",
+    "#b5745a",
+    "#dba57c",
+    "#e4c092",
+    "#edd8a9"
+   ],
+   [
+    "#3f1820",
+    "#80382b",
+    "#a35f42",
+    "#c58c5f",
+    "#d4ad79",
+    "#e3cb95"
+   ],
+   [
+    "#39141d",
+    "#6d271e",
+    "#8b4731",
+    "#a86e48",
+    "#be9364",
+    "#d4b884"
+   ],
+   [
+    "#31121b",
+    "#581b15",
+    "#6f3524",
+    "#875436",
+    "#a67c53",
+    "#c4a777"
+   ],
+   [
+    "#29111a",
+    "#421411",
+    "#54281c",
+    "#663f2a",
+    "#8d6948",
+    "#b4986e"
+   ],
+   [
+    "#231019",
+    "#300e0d",
+    "#3d1c16",
+    "#4a2d20",
+    "#785840",
+    "#a68b68"
+   ]
+  ],
+  "lip": [
+   [
+    "#47192a",
+    "#962d3c",
+    "#bf4948",
+    "#e77c69",
+    "#eda082",
+    "#f3bf9c"
+   ],
+   [
+    "#451425",
+    "#91202d",
+    "#b73c38",
+    "#de6e56",
+    "#e69571",
+    "#efb88e"
+   ],
+   [
+    "#421022",
+    "#881521",
+    "#ac302a",
+    "#d05f45",
+    "#dc8862",
+    "#e8af82"
+   ],
+   [
+    "#3d0d1e",
+    "#7b0c15",
+    "#9c261e",
+    "#bd5135",
+    "#ce7c53",
+    "#dfa675"
+   ],
+   [
+    "#380d1d",
+    "#6b0610",
+    "#871914",
+    "#a43f28",
+    "#bb6a46",
+    "#d29869"
+   ],
+   [
+    "#310d1c",
+    "#59030c",
+    "#70110e",
+    "#88301e",
+    "#a65b3b",
+    "#c58a60"
+   ],
+   [
+    "#2b0d1a",
+    "#46020a",
+    "#580b0a",
+    "#6b2417",
+    "#914d32",
+    "#b67f58"
+   ],
+   [
+    "#250d19",
+    "#360109",
+    "#450708",
+    "#531a11",
+    "#7f412b",
+    "#ab7451"
+   ]
+  ],
+  "hair": [
+   [
+    "#16111a",
+    "#100d13",
+    "#171319",
+    "#1f1a20",
+    "#635463",
+    "#a693a3"
+   ],
+   [
+    "#1d1018",
+    "#240d0c",
+    "#301a14",
+    "#3d2a1e",
+    "#776147",
+    "#b1a07b"
+   ],
+   [
+    "#260e17",
+    "#3f0e0a",
+    "#552516",
+    "#6b4226",
+    "#977549",
+    "#c4ae78"
+   ],
+   [
+    "#2c0d18",
+    "#540401",
+    "#72220e",
+    "#8f4a22",
+    "#b17d45",
+    "#d2b272"
+   ],
+   [
+    "#350d19",
+    "#720400",
+    "#9a270b",
+    "#c25e24",
+    "#d4924a",
+    "#e7c176"
+   ],
+   [
+    "#3a1416",
+    "#803715",
+    "#ad6b2d",
+    "#d9a94e",
+    "#e4cb6f",
+    "#f0dc94"
+   ],
+   [
+    "#3e2728",
+    "#8d674b",
+    "#be9f72",
+    "#efdca0",
+    "#f4e6b3",
+    "#f9eec7"
+   ],
+   [
+    "#2a232f",
+    "#504c59",
+    "#6d6b77",
+    "#8d8d96",
+    "#aeadb6",
+    "#d0cdd5"
+   ],
+   [
+    "#3c3137",
+    "#897d77",
+    "#b8b0a7",
+    "#e8e4dc",
+    "#efede5",
+    "#f6f4ee"
+   ],
+   [
+    "#170e35",
+    "#10166b",
+    "#243e90",
+    "#3f6fb5",
+    "#619ccb",
+    "#89c8e1"
+   ],
+   [
+    "#351333",
+    "#711f56",
+    "#993768",
+    "#c0577a",
+    "#d37788",
+    "#e69a9d"
+   ],
+   [
+    "#17242d",
+    "#17514d",
+    "#286e5d",
+    "#3f8a6b",
+    "#62ad83",
+    "#8cd0a0"
+   ]
+  ],
+  "hair_names": [
+   "Black",
+   "Dark brown",
+   "Chestnut",
+   "Auburn",
+   "Ginger",
+   "Blonde",
+   "Platinum",
+   "Grey",
+   "White",
+   "Gate blue",
+   "Rose",
+   "Moss"
+  ],
+  "iris": [
+   [
+    "#220e17",
+    "#350e0a",
+    "#482114",
+    "#5a3a22",
+    "#8c6e46",
+    "#bdaa76"
+   ],
+   [
+    "#2b1114",
+    "#512008",
+    "#6e4217",
+    "#8a6a2b",
+    "#ad984e",
+    "#d0bd7a"
+   ],
+   [
+    "#17231d",
+    "#16481a",
+    "#2a6126",
+    "#4a7a3a",
+    "#79a25e",
+    "#adca8a"
+   ],
+   [
+    "#170e35",
+    "#10166b",
+    "#243e90",
+    "#3f6fb5",
+    "#619ccb",
+    "#89c8e1"
+   ],
+   [
+    "#25202e",
+    "#424555",
+    "#5e6572",
+    "#7d8790",
+    "#9fabb1",
+    "#c2d0d3"
+   ],
+   [
+    "#371114",
+    "#772400",
+    "#a04c01",
+    "#c98a1a",
+    "#d9b842",
+    "#e9cf6f"
+   ],
+   [
+    "#201431",
+    "#331e5e",
+    "#4f347f",
+    "#7a4fa0",
+    "#a470bc",
+    "#ce97d9"
+   ],
+   [
+    "#121c2e",
+    "#0a4254",
+    "#1a6b72",
+    "#2f8f86",
+    "#52b199",
+    "#7ed2b1"
+   ]
+  ],
+  "iris_names": [
+   "Brown",
+   "Hazel",
+   "Green",
+   "Blue",
+   "Grey",
+   "Amber",
+   "Violet",
+   "Teal"
+  ],
+  "dye": [
+   [
+    "#3c2d31",
+    "#887366",
+    "#b7a693",
+    "#e6dcc4",
+    "#eee7d1",
+    "#f5f0df"
+   ],
+   [
+    "#330d1c",
+    "#6b030a",
+    "#902114",
+    "#b5522d",
+    "#cb8551",
+    "#e1b67c"
+   ],
+   [
+    "#16261a",
+    "#1a5114",
+    "#386e26",
+    "#5d8a3c",
+    "#8cad5f",
+    "#bdd08a"
+   ],
+   [
+    "#171236",
+    "#1b2a6d",
+    "#315492",
+    "#4f86b8",
+    "#70afcd",
+    "#95d5e3"
+   ],
+   [
+    "#381414",
+    "#7c2d00",
+    "#a76113",
+    "#d2a12f",
+    "#e0c155",
+    "#edd57f"
+   ],
+   [
+    "#23152b",
+    "#40204a",
+    "#603363",
+    "#7d4a78",
+    "#a46e97",
+    "#cb99b7"
+   ],
+   [
+    "#1e1823",
+    "#28252f",
+    "#383540",
+    "#4a4650",
+    "#7f7784",
+    "#b5abb9"
+   ],
+   [
+    "#19112e",
+    "#161a54",
+    "#283972",
+    "#3f5f8f",
+    "#628db1",
+    "#8cbdd2"
+   ],
+   [
+    "#271d1b",
+    "#443d1b",
+    "#5b5b2c",
+    "#6b7340",
+    "#9d9d65",
+    "#c7bf92"
+   ],
+   [
+    "#31171d",
+    "#633425",
+    "#865a3d",
+    "#a8875a",
+    "#c2ae7a",
+    "#dccf9f"
+   ],
+   [
+    "#2c0d25",
+    "#540a2c",
+    "#721a33",
+    "#8f2f3a",
+    "#b15552",
+    "#d28d7e"
+   ],
+   [
+    "#121c2e",
+    "#0a4254",
+    "#1a6b72",
+    "#2f8f86",
+    "#52b199",
+    "#7ed2b1"
+   ]
+  ],
+  "dye_names": [
+   "Cream",
+   "Rust",
+   "Leaf",
+   "Sky",
+   "Mustard",
+   "Plum",
+   "Charcoal",
+   "Denim",
+   "Olive",
+   "Burlap",
+   "Wine",
+   "Teal"
+  ]
+ },
+ "hands": {
+  "down": [
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    16,
+    38
+   ],
+   [
+    16,
+    38
+   ],
+   [
+    16,
+    38
+   ],
+   [
+    16,
+    38
+   ],
+   [
+    16,
+    34
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    36
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    34
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    32
+   ]
+  ],
+  "side": [
+   [
+    16,
+    34
+   ],
+   [
+    16,
+    34
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    13,
+    34
+   ],
+   [
+    14,
+    34
+   ],
+   [
+    16,
+    34
+   ],
+   [
+    18,
+    34
+   ],
+   [
+    19,
+    34
+   ],
+   [
+    18,
+    34
+   ],
+   [
+    16,
+    34
+   ],
+   [
+    14,
+    34
+   ],
+   [
+    13,
+    31
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    21,
+    31
+   ],
+   [
+    18,
+    32
+   ],
+   [
+    14,
+    30
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    21,
+    30
+   ],
+   [
+    21,
+    31
+   ],
+   [
+    21,
+    29
+   ],
+   [
+    21,
+    30
+   ],
+   [
+    21,
+    31
+   ],
+   [
+    21,
+    29
+   ],
+   [
+    17,
+    30
+   ],
+   [
+    19,
+    30
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    20,
+    32
+   ],
+   [
+    20,
+    32
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    17,
+    35
+   ],
+   [
+    18,
+    36
+   ],
+   [
+    18,
+    36
+   ],
+   [
+    18,
+    36
+   ],
+   [
+    18,
+    36
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    14,
+    33
+   ],
+   [
+    14,
+    33
+   ],
+   [
+    13,
+    31
+   ],
+   [
+    16,
+    39
+   ],
+   [
+    17,
+    32
+   ],
+   [
+    17,
+    34
+   ],
+   [
+    17,
+    34
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    19,
+    19
+   ],
+   [
+    23,
+    29
+   ],
+   [
+    21,
+    33
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    22,
+    25
+   ],
+   [
+    24,
+    34
+   ],
+   [
+    20,
+    35
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    23,
+    27
+   ],
+   [
+    20,
+    29
+   ],
+   [
+    21,
+    31
+   ],
+   [
+    21,
+    33
+   ],
+   [
+    21,
+    31
+   ],
+   [
+    19,
+    24
+   ],
+   [
+    20,
+    22
+   ],
+   [
+    19,
+    24
+   ],
+   [
+    18,
+    17
+   ],
+   [
+    18,
+    16
+   ],
+   [
+    18,
+    15
+   ],
+   [
+    18,
+    16
+   ]
+  ],
+  "up": [
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    32
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    16,
+    35
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    33
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    28
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    31
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    30
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    16,
+    29
+   ]
+  ]
+ }
+}

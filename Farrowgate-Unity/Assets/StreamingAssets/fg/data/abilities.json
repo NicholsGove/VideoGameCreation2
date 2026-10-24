@@ -1,0 +1,1131 @@
+{
+ "abilities": {
+  "farmhands_arm": {
+   "name": "Farmhand's Arm",
+   "rank": "F",
+   "tags": [
+    "MELEE"
+   ],
+   "max": 5,
+   "desc": "Melee attacks deal {a%} more damage.",
+   "kind": "passive",
+   "stats": {
+    "melee_damage": 0.08
+   },
+   "a": [
+    0.08,
+    0.16,
+    0.24,
+    0.32,
+    0.4
+   ]
+  },
+  "steady_hands": {
+   "name": "Steady Hands",
+   "rank": "F",
+   "tags": [
+    "RANGED"
+   ],
+   "max": 5,
+   "desc": "Guns deal {a%} more damage.",
+   "kind": "passive",
+   "stats": {
+    "gun_damage": 0.05
+   },
+   "a": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25
+   ]
+  },
+  "thick_skin": {
+   "name": "Thick Skin",
+   "rank": "F",
+   "tags": [
+    "DEFENSE",
+    "SURVIVAL"
+   ],
+   "max": 5,
+   "desc": "+{a} health.",
+   "kind": "passive",
+   "stats": {
+    "max_hp": 12
+   },
+   "a": [
+    12,
+    24,
+    36,
+    48,
+    60
+   ]
+  },
+  "fleet_foot": {
+   "name": "Fleet Foot",
+   "rank": "F",
+   "tags": [
+    "MOVEMENT"
+   ],
+   "max": 5,
+   "desc": "Move {a%} faster.",
+   "kind": "passive",
+   "stats": {
+    "move_speed": 0.04
+   },
+   "a": [
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2
+   ]
+  },
+  "bench_rest": {
+   "name": "Bench Rest",
+   "rank": "F",
+   "tags": [
+    "RANGED"
+   ],
+   "max": 4,
+   "desc": "Shots spread {a%} less and reach {b%} farther.",
+   "kind": "passive",
+   "stats": {
+    "accuracy": 0.1,
+    "range": 0.05
+   },
+   "a": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+   ],
+   "b": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+   ]
+  },
+  "keen_eye": {
+   "name": "Keen Eye",
+   "rank": "E",
+   "tags": [
+    "CRITICAL",
+    "RANGED"
+   ],
+   "max": 5,
+   "desc": "+{a%} chance for any hit to be critical.",
+   "kind": "passive",
+   "stats": {
+    "crit_chance": 0.04
+   },
+   "a": [
+    0.04,
+    0.08,
+    0.12,
+    0.16,
+    0.2
+   ]
+  },
+  "second_wind": {
+   "name": "Second Wind",
+   "rank": "E",
+   "tags": [
+    "SURVIVAL"
+   ],
+   "max": 5,
+   "desc": "After 3 seconds without being hurt, recover {a} health a second.",
+   "kind": "passive",
+   "stats": {
+    "regen": 0.6
+   },
+   "a": [
+    0.6,
+    1.2,
+    1.8,
+    2.4,
+    3.0
+   ]
+  },
+  "tumbler": {
+   "name": "Tumbler",
+   "rank": "E",
+   "tags": [
+    "MOVEMENT"
+   ],
+   "max": 4,
+   "desc": "Rolling costs {a%} less stamina and is ready {b%} sooner.",
+   "kind": "passive",
+   "stats": {
+    "roll_cost": 0.12,
+    "roll_recovery": 0.12
+   },
+   "a": [
+    0.12,
+    0.24,
+    0.36,
+    0.48
+   ],
+   "b": [
+    0.12,
+    0.24,
+    0.36,
+    0.48
+   ]
+  },
+  "quick_hands": {
+   "name": "Quick Hands",
+   "rank": "E",
+   "tags": [
+    "RANGED"
+   ],
+   "max": 5,
+   "desc": "Reload {a%} faster.",
+   "kind": "passive",
+   "stats": {
+    "reload_speed": 0.08
+   },
+   "a": [
+    0.08,
+    0.16,
+    0.24,
+    0.32,
+    0.4
+   ]
+  },
+  "staggering_blow": {
+   "name": "Staggering Blow",
+   "rank": "E",
+   "tags": [
+    "MELEE"
+   ],
+   "max": 4,
+   "desc": "Melee hits stagger {a%} harder and knock enemies back farther.",
+   "kind": "passive",
+   "stats": {
+    "stagger": 0.2
+   },
+   "a": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+   ]
+  },
+  "tally_sense": {
+   "name": "Tally Sense",
+   "rank": "E",
+   "tags": [
+    "FORTUNE"
+   ],
+   "max": 5,
+   "desc": "Find {a%} more tallies.",
+   "kind": "passive",
+   "stats": {
+    "money": 0.12
+   },
+   "a": [
+    0.12,
+    0.24,
+    0.36,
+    0.48,
+    0.6
+   ]
+  },
+  "cruel_edge": {
+   "name": "Cruel Edge",
+   "rank": "D",
+   "tags": [
+    "CRITICAL"
+   ],
+   "max": 5,
+   "desc": "Critical hits deal {a%} more.",
+   "kind": "passive",
+   "stats": {
+    "crit_damage": 0.15
+   },
+   "a": [
+    0.15,
+    0.3,
+    0.45,
+    0.6,
+    0.75
+   ]
+  },
+  "tin_opener": {
+   "name": "Tin Opener",
+   "rank": "D",
+   "tags": [
+    "RANGED",
+    "MELEE"
+   ],
+   "max": 4,
+   "desc": "Attacks ignore {a%} of armor: plated enemies, shields and armoured bosses.",
+   "kind": "passive",
+   "stats": {
+    "armor_pen": 0.12
+   },
+   "a": [
+    0.12,
+    0.24,
+    0.36,
+    0.48
+   ]
+  },
+  "briar_coat": {
+   "name": "Briar Coat",
+   "rank": "D",
+   "tags": [
+    "DEFENSE",
+    "BLEED"
+   ],
+   "max": 4,
+   "desc": "Anything that strikes you up close takes {a} damage and bleeds.",
+   "kind": "passive",
+   "stats": {
+    "thorns": 9
+   },
+   "a": [
+    9,
+    18,
+    27,
+    36
+   ]
+  },
+  "open_vein": {
+   "name": "Open Vein",
+   "rank": "D",
+   "tags": [
+    "MELEE",
+    "BLEED"
+   ],
+   "max": 5,
+   "desc": "Melee hits open a wound that bleeds for {a%} of the hit over 4 seconds.",
+   "kind": "passive",
+   "stats": {
+    "bleed": 0.3
+   },
+   "a": [
+    0.3,
+    0.6,
+    0.9,
+    1.2,
+    1.5
+   ]
+  },
+  "lucky_find": {
+   "name": "Lucky Find",
+   "rank": "D",
+   "tags": [
+    "FORTUNE"
+   ],
+   "max": 5,
+   "desc": "+{a%} luck: better ranks on everything you find.",
+   "kind": "passive",
+   "stats": {
+    "luck": 0.12
+   },
+   "a": [
+    0.12,
+    0.24,
+    0.36,
+    0.48,
+    0.6
+   ]
+  },
+  "marksmans_patience": {
+   "name": "Marksman's Patience",
+   "rank": "C",
+   "tags": [
+    "CRITICAL",
+    "RANGED"
+   ],
+   "max": 3,
+   "desc": "Shots that fly more than 7 tiles before they hit gain +{a%} critical chance and {b%} damage.",
+   "kind": "passive",
+   "stats": {
+    "deadeye": 0.1,
+    "deadeye_damage": 0.12
+   },
+   "a": [
+    0.1,
+    0.2,
+    0.3
+   ],
+   "b": [
+    0.12,
+    0.24,
+    0.36
+   ]
+  },
+  "opening_shot": {
+   "name": "Opening Shot",
+   "rank": "C",
+   "tags": [
+    "RANGED",
+    "CRITICAL"
+   ],
+   "max": 3,
+   "desc": "The first shots from a full magazine are always critical: {a} of them.",
+   "kind": "passive",
+   "a": [
+    1,
+    2,
+    3
+   ]
+  },
+  "hard_bargain": {
+   "name": "Hard Bargain",
+   "rank": "C",
+   "tags": [
+    "DEFENSE"
+   ],
+   "max": 4,
+   "desc": "Take {a%} less damage from everything.",
+   "kind": "passive",
+   "stats": {
+    "resist": 0.05
+   },
+   "a": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+   ]
+  },
+  "slipstream": {
+   "name": "Slipstream",
+   "rank": "C",
+   "tags": [
+    "MOVEMENT",
+    "RANGED"
+   ],
+   "max": 3,
+   "desc": "For {a} seconds after a roll, move 20% faster and fire {b%} faster.",
+   "kind": "passive",
+   "a": [
+    2,
+    2.5,
+    3
+   ],
+   "b": [
+    0.15,
+    0.2,
+    0.25
+   ]
+  },
+  "ember_rounds": {
+   "name": "Ember Rounds",
+   "rank": "C",
+   "tags": [
+    "ELEMENTAL",
+    "RANGED"
+   ],
+   "max": 4,
+   "desc": "Shots have a {a%} chance to set the target burning.",
+   "kind": "passive",
+   "stats": {
+    "burn": 0.1
+   },
+   "a": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+   ]
+  },
+  "venom_rounds": {
+   "name": "Venom Rounds",
+   "rank": "C",
+   "tags": [
+    "ELEMENTAL",
+    "RANGED"
+   ],
+   "max": 4,
+   "desc": "Shots have a {a%} chance to poison. Poisoned enemies hit a fifth weaker.",
+   "kind": "passive",
+   "stats": {
+    "poison": 0.1
+   },
+   "a": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+   ]
+  },
+  "flurry": {
+   "name": "Flurry",
+   "rank": "C",
+   "tags": [
+    "MELEE"
+   ],
+   "max": 4,
+   "desc": "Swing {a%} faster. Each hit in a combo deals {b%} more than the last.",
+   "kind": "passive",
+   "stats": {
+    "melee_speed": 0.07,
+    "combo_damage": 0.06
+   },
+   "a": [
+    0.07,
+    0.14,
+    0.21,
+    0.28
+   ],
+   "b": [
+    0.06,
+    0.12,
+    0.18,
+    0.24
+   ]
+  },
+  "dowser": {
+   "name": "Dowser",
+   "rank": "C",
+   "tags": [
+    "FORTUNE"
+   ],
+   "max": 3,
+   "desc": "Ore, crates and hidden rooms are marked at the edge of the screen. Gather {a%} more.",
+   "kind": "passive",
+   "stats": {
+    "gather": 0.15
+   },
+   "a": [
+    0.15,
+    0.3,
+    0.45
+   ]
+  },
+  "giant_killer": {
+   "name": "Giant Killer",
+   "rank": "B",
+   "tags": [
+    "CRITICAL"
+   ],
+   "max": 5,
+   "desc": "Deal {a%} more damage to bosses, mini-bosses and elites.",
+   "kind": "passive",
+   "stats": {
+    "boss_damage": 0.08,
+    "elite_damage": 0.08
+   },
+   "a": [
+    0.08,
+    0.16,
+    0.24,
+    0.32,
+    0.4
+   ],
+   "b": [
+    0.08,
+    0.16,
+    0.24,
+    0.32,
+    0.4
+   ]
+  },
+  "rootglass_skin": {
+   "name": "Rootglass Skin",
+   "rank": "B",
+   "tags": [
+    "DEFENSE"
+   ],
+   "max": 4,
+   "desc": "A barrier that soaks {a} damage and grows back after 6 seconds without a hit.",
+   "kind": "passive",
+   "stats": {
+    "shield": 20
+   },
+   "a": [
+    20,
+    40,
+    60,
+    80
+   ]
+  },
+  "bloodletters_trick": {
+   "name": "Bloodletter's Trick",
+   "rank": "B",
+   "tags": [
+    "SURVIVAL",
+    "BLEED"
+   ],
+   "max": 5,
+   "desc": "Recover {a%} of the damage your guns deal as health.",
+   "kind": "passive",
+   "stats": {
+    "lifesteal": 0.006
+   },
+   "a": [
+    0.006,
+    0.012,
+    0.018,
+    0.024,
+    0.03
+   ]
+  },
+  "double_roll": {
+   "name": "Double Roll",
+   "rank": "B",
+   "tags": [
+    "MOVEMENT"
+   ],
+   "max": 2,
+   "desc": "Roll again straight after a roll: {a} extra held in reserve.",
+   "kind": "passive",
+   "stats": {
+    "roll_charges": 1
+   },
+   "a": [
+    1,
+    2
+   ]
+  },
+  "through_and_through": {
+   "name": "Through and Through",
+   "rank": "B",
+   "tags": [
+    "RANGED"
+   ],
+   "max": 3,
+   "desc": "Bullets pass through {a} enemies, losing 15% of their damage each time.",
+   "kind": "passive",
+   "stats": {
+    "pierce": 1
+   },
+   "a": [
+    1,
+    2,
+    3
+   ]
+  },
+  "storm_rounds": {
+   "name": "Storm Rounds",
+   "rank": "B",
+   "tags": [
+    "ELEMENTAL",
+    "RANGED"
+   ],
+   "max": 4,
+   "desc": "Shots have a {a%} chance to arc to two more enemies for 40% of the damage.",
+   "kind": "passive",
+   "stats": {
+    "shock": 0.08
+   },
+   "a": [
+    0.08,
+    0.16,
+    0.24,
+    0.32
+   ]
+  },
+  "reapers_due": {
+   "name": "Reaper's Due",
+   "rank": "B",
+   "tags": [
+    "MELEE",
+    "SURVIVAL",
+    "BLEED"
+   ],
+   "max": 4,
+   "desc": "Recover {a%} of melee damage as health, and twice that from bleeding enemies.",
+   "kind": "passive",
+   "stats": {
+    "melee_lifesteal": 0.02
+   },
+   "a": [
+    0.02,
+    0.04,
+    0.06,
+    0.08
+   ]
+  },
+  "executioner": {
+   "name": "Executioner",
+   "rank": "A",
+   "tags": [
+    "CRITICAL",
+    "MELEE"
+   ],
+   "max": 3,
+   "desc": "Enemies below a quarter of their health take {a%} more damage.",
+   "kind": "passive",
+   "stats": {
+    "execute": 0.15
+   },
+   "a": [
+    0.15,
+    0.3,
+    0.45
+   ]
+  },
+  "archs_favor": {
+   "name": "Arch's Favor",
+   "rank": "A",
+   "tags": [
+    "SURVIVAL"
+   ],
+   "max": 3,
+   "desc": "Once per floor, a blow that would kill you leaves you standing and restores {a%} of your health.",
+   "kind": "passive",
+   "a": [
+    0.3,
+    0.45,
+    0.6
+   ]
+  },
+  "blasting_caps": {
+   "name": "Blasting Caps",
+   "rank": "A",
+   "tags": [
+    "RANGED",
+    "EXPLOSIVE"
+   ],
+   "max": 4,
+   "desc": "Shots have a {a%} chance to burst, hurting everything close to the target for half the damage.",
+   "kind": "passive",
+   "stats": {
+    "explosive": 0.1
+   },
+   "a": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+   ]
+  },
+  "earthbreaker": {
+   "name": "Earthbreaker",
+   "rank": "A",
+   "tags": [
+    "MELEE",
+    "EXPLOSIVE"
+   ],
+   "max": 3,
+   "desc": "The third hit of a melee combo breaks the ground in front of you for {a%} of the hit.",
+   "kind": "passive",
+   "a": [
+    0.6,
+    0.9,
+    1.2
+   ]
+  },
+  "blink": {
+   "name": "Blink",
+   "rank": "A",
+   "tags": [
+    "PORTAL",
+    "MOVEMENT"
+   ],
+   "max": 3,
+   "desc": "Step through a gate of your own to where you aim, up to 6 tiles. Arriving hurts everything close for {b}. Ready again in {a} seconds.",
+   "kind": "active",
+   "a": [
+    9,
+    7.5,
+    6
+   ],
+   "b": [
+    20,
+    35,
+    50
+   ],
+   "cooldown": 9
+  },
+  "bulwark": {
+   "name": "Bulwark",
+   "rank": "A",
+   "tags": [
+    "DEFENSE"
+   ],
+   "max": 3,
+   "desc": "Raise a dome around you for {a} seconds. Enemy shots that touch it are gone.",
+   "kind": "active",
+   "a": [
+    4,
+    5,
+    6
+   ],
+   "cooldown": 30
+  },
+  "hemorrhage": {
+   "name": "Hemorrhage",
+   "rank": "S",
+   "tags": [
+    "BLEED"
+   ],
+   "max": 2,
+   "desc": "Bleeds stack up to {a} times, and a bleeding enemy that dies bursts, wounding those around it.",
+   "kind": "passive",
+   "a": [
+    3,
+    5
+   ]
+  },
+  "berserk": {
+   "name": "Berserk",
+   "rank": "S",
+   "tags": [
+    "MELEE",
+    "SURVIVAL"
+   ],
+   "max": 3,
+   "desc": "For {a} seconds: {b%} more damage, a quarter faster, and every hit feeds you. You take a fifth more damage while it lasts.",
+   "kind": "active",
+   "a": [
+    6,
+    7,
+    8
+   ],
+   "b": [
+    0.4,
+    0.5,
+    0.6
+   ],
+   "cooldown": 40
+  },
+  "straw_sentry": {
+   "name": "Straw Sentry",
+   "rank": "S",
+   "tags": [
+    "SUMMON"
+   ],
+   "max": 3,
+   "desc": "Plant a scarecrow that shoots at whatever comes near for {a} seconds, hitting for {b%} of your gun's damage.",
+   "kind": "active",
+   "a": [
+    12,
+    14,
+    16
+   ],
+   "b": [
+    0.5,
+    0.65,
+    0.8
+   ],
+   "cooldown": 35
+  },
+  "tin_wasp": {
+   "name": "Tin Wasp",
+   "rank": "S",
+   "tags": [
+    "SUMMON",
+    "RANGED"
+   ],
+   "max": 3,
+   "desc": "A clockwork wasp circles you and stings the nearest enemy every second for {a%} of your gun's damage.",
+   "kind": "passive",
+   "a": [
+    0.3,
+    0.4,
+    0.5
+   ]
+  },
+  "still_moment": {
+   "name": "Still Moment",
+   "rank": "SS",
+   "tags": [
+    "PORTAL"
+   ],
+   "max": 3,
+   "desc": "For {a} seconds everything hostile moves at a third of its speed. You do not.",
+   "kind": "active",
+   "a": [
+    4,
+    5,
+    6
+   ],
+   "cooldown": 45
+  },
+  "gate_strike": {
+   "name": "Gate Strike",
+   "rank": "SS",
+   "tags": [
+    "PORTAL",
+    "EXPLOSIVE"
+   ],
+   "max": 3,
+   "desc": "Mark the ground where you aim. A moment later a gate opens above it and what comes through hits for {a} times your gun's damage.",
+   "kind": "active",
+   "a": [
+    6,
+    8,
+    10
+   ],
+   "cooldown": 30
+  },
+  "echo_chamber": {
+   "name": "Echo Chamber",
+   "rank": "SS",
+   "tags": [
+    "RANGED"
+   ],
+   "max": 3,
+   "desc": "Each shot has a {a%} chance to fire a second time for free.",
+   "kind": "passive",
+   "stats": {
+    "echo": 0.12
+   },
+   "a": [
+    0.12,
+    0.24,
+    0.36
+   ]
+  },
+  "chain_reaction": {
+   "name": "Chain Reaction",
+   "rank": "SSS",
+   "tags": [
+    "EXPLOSIVE",
+    "ELEMENTAL"
+   ],
+   "max": 2,
+   "desc": "An enemy that dies burning, poisoned or shocked explodes for {a%} of its health and passes the affliction on.",
+   "kind": "passive",
+   "a": [
+    0.5,
+    0.8
+   ]
+  },
+  "deadfall": {
+   "name": "Deadfall",
+   "rank": "SSS",
+   "tags": [
+    "CRITICAL"
+   ],
+   "max": 2,
+   "desc": "A critical hit has a {a%} chance to be critical a second time, doubling it again.",
+   "kind": "passive",
+   "a": [
+    0.25,
+    0.4
+   ]
+  },
+  "void_heart": {
+   "name": "Void Heart",
+   "rank": "EX",
+   "tags": [
+    "PORTAL",
+    "EXPLOSIVE"
+   ],
+   "max": 3,
+   "desc": "Hits have a {a%} chance to tear a rift at the target for 3 seconds. It drags enemies in and hurts them the whole time.",
+   "kind": "passive",
+   "a": [
+    0.08,
+    0.11,
+    0.14
+   ]
+  },
+  "regrown_twin": {
+   "name": "Regrown Twin",
+   "rank": "EX",
+   "tags": [
+    "SUMMON"
+   ],
+   "max": 2,
+   "desc": "The Rootbed grows a second you. It follows you, fires your gun for {a%} of its damage, and cannot be killed.",
+   "kind": "passive",
+   "a": [
+    0.5,
+    0.75
+   ]
+  },
+  "the_long_count": {
+   "name": "The Long Count",
+   "rank": "EX",
+   "tags": [
+    "CRITICAL"
+   ],
+   "max": 2,
+   "desc": "Every {a}th hit is critical for triple the usual, and takes a second off every ability's wait.",
+   "kind": "passive",
+   "a": [
+    10,
+    8
+   ]
+  },
+  "unwritten": {
+   "name": "Unwritten",
+   "rank": "EX",
+   "tags": [
+    "SURVIVAL",
+    "DEFENSE"
+   ],
+   "max": 2,
+   "desc": "For {a} seconds nothing can hurt you and every hit is critical. Once per floor it also triggers by itself on a blow that would have killed you.",
+   "kind": "active",
+   "a": [
+    3,
+    4
+   ],
+   "cooldown": 60
+  }
+ },
+ "synergies": {
+  "MELEE": {
+   "name": "Melee",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "+12% melee damage",
+   "desc2": "another +13% melee damage and +25% stagger",
+   "stats1": {
+    "melee_damage": 0.12
+   },
+   "stats2": {
+    "melee_damage": 0.13,
+    "stagger": 0.25
+   }
+  },
+  "RANGED": {
+   "name": "Ranged",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "+8% gun damage",
+   "desc2": "another +7%, and bullets pierce one more enemy",
+   "stats1": {
+    "gun_damage": 0.08
+   },
+   "stats2": {
+    "gun_damage": 0.07,
+    "pierce": 1
+   }
+  },
+  "CRITICAL": {
+   "name": "Critical",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "+6% critical chance",
+   "desc2": "+35% critical damage",
+   "stats1": {
+    "crit_chance": 0.06
+   },
+   "stats2": {
+    "crit_damage": 0.35
+   }
+  },
+  "BLEED": {
+   "name": "Bleed",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "bleeds, burns and poisons deal 30% more",
+   "desc2": "bleeding enemies take 15% more damage from everything",
+   "stats1": {
+    "status_damage": 0.3
+   },
+   "stats2": {}
+  },
+  "ELEMENTAL": {
+   "name": "Elemental",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "bleeds, burns and poisons deal 25% more",
+   "desc2": "+5% chance to burn, poison and shock",
+   "stats1": {
+    "status_damage": 0.25
+   },
+   "stats2": {
+    "burn": 0.05,
+    "poison": 0.05,
+    "shock": 0.05
+   }
+  },
+  "SURVIVAL": {
+   "name": "Survival",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "+10% health",
+   "desc2": "+25% healing received and +0.8 health a second",
+   "stats1": {
+    "max_hp_pct": 0.1
+   },
+   "stats2": {
+    "heal_power": 0.25,
+    "regen": 0.8
+   }
+  },
+  "MOVEMENT": {
+   "name": "Movement",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "+6% movement speed",
+   "desc2": "rolls are ready 25% sooner",
+   "stats1": {
+    "move_speed": 0.06
+   },
+   "stats2": {
+    "roll_recovery": 0.25
+   }
+  },
+  "PORTAL": {
+   "name": "Portal",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "gate abilities hit 30% harder",
+   "desc2": "every ability returns 15% sooner",
+   "stats1": {
+    "portal_damage": 0.3
+   },
+   "stats2": {
+    "cooldown": 0.15
+   }
+  },
+  "SUMMON": {
+   "name": "Summon",
+   "need1": 2,
+   "need2": 3,
+   "desc1": "companions hit 30% harder",
+   "desc2": "another +40% companion damage",
+   "stats1": {
+    "summon_damage": 0.3
+   },
+   "stats2": {
+    "summon_damage": 0.4
+   }
+  },
+  "EXPLOSIVE": {
+   "name": "Explosive",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "blasts are 20% larger",
+   "desc2": "another 20% larger and +5% burst chance",
+   "stats1": {
+    "blast_radius": 0.2
+   },
+   "stats2": {
+    "blast_radius": 0.2,
+    "explosive": 0.05
+   }
+  },
+  "DEFENSE": {
+   "name": "Defense",
+   "need1": 2,
+   "need2": 4,
+   "desc1": "take 6% less damage",
+   "desc2": "+30 barrier",
+   "stats1": {
+    "resist": 0.06
+   },
+   "stats2": {
+    "shield": 30
+   }
+  },
+  "FORTUNE": {
+   "name": "Fortune",
+   "need1": 2,
+   "need2": 3,
+   "desc1": "+15% luck",
+   "desc2": "+25% tallies and +15% experience",
+   "stats1": {
+    "luck": 0.15
+   },
+   "stats2": {
+    "money": 0.25,
+    "xp": 0.15
+   }
+  }
+ }
+}

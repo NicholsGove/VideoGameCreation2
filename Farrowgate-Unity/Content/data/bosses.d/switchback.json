@@ -1,0 +1,36 @@
+{
+ "switchback": {
+  "name": "Switchback",
+  "title": "Running Late Forever",
+  "floor": 12,
+  "color": "e9e2c8",
+  "hp": 2200,
+  "speed": 420,
+  "damage": 34,
+  "radius": 22,
+  "xp": 150,
+  "tallies": 150,
+  "phases": [
+   0.6,
+   0.3
+  ],
+  "intro": "A crossing bell starts up. There are no rails in the cut. There is still a train.",
+  "defeat": "The whistle trails off down a line that is not there any more.",
+  "loot": [
+   {
+    "id": "scrap",
+    "min": 10,
+    "max": 14
+   },
+   {
+    "id": "copper_ore",
+    "min": 4,
+    "max": 6
+   }
+  ],
+  "weapon": "shotgun_cowcatcher",
+  "armor_set": "signalman",
+  "cosmetic": "conductors_cap",
+  "material": "switch_whistle"
+ }
+}

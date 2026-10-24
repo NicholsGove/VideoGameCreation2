@@ -1,0 +1,50 @@
+{
+ "potato": {
+  "name": "Potato",
+  "seed": "seed_potato",
+  "produce": "potato",
+  "days": 3,
+  "yield": [
+   2,
+   3
+  ],
+  "color": "c9a66b",
+  "xp": 3
+ },
+ "sunwheat": {
+  "name": "Sunwheat",
+  "seed": "seed_sunwheat",
+  "produce": "sunwheat",
+  "days": 4,
+  "yield": [
+   2,
+   3
+  ],
+  "color": "e2c044",
+  "xp": 4
+ },
+ "stitchleaf": {
+  "name": "Stitchleaf",
+  "seed": "seed_stitchleaf",
+  "produce": "stitchleaf",
+  "days": 4,
+  "yield": [
+   2,
+   4
+  ],
+  "color": "6fae6b",
+  "xp": 4
+ },
+ "tallowbean": {
+  "name": "Tallowbean",
+  "seed": "seed_tallowbean",
+  "produce": "tallowbean",
+  "days": 5,
+  "yield": [
+   2,
+   3
+  ],
+  "color": "b98fd0",
+  "xp": 6
+ }
+}
