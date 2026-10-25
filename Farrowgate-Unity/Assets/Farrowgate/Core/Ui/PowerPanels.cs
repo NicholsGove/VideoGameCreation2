@@ -337,8 +337,18 @@ namespace Farrowgate
             var D = g.Powers.D;
             var r = ui.r;
             string cls = S.ActiveClass;
-            ui.Label("Element of your " + D.classes[cls].name + ": " + D.elements[g.Powers.ElementOf(cls)].name, body.x + 6, y, Ink.Text);
+            string el = g.Powers.ElementOf(cls);
+            // a hidden path (the Paladin's arcane) sets an element that is not one of the four to choose
+            string elName = D.elements.TryGetValue(el, out var cur) ? cur.name : char.ToUpperInvariant(el[0]) + el.Substring(1);
+            var view = g.Powers.View(cls);
+            bool fixedByPath = view != null && view.fixedElement != "";
+            ui.Label("Element of your " + (fixedByPath ? view.name : D.classes[cls].name) + ": " + elName, body.x + 6, y, Ink.Text);
             y += 14;
+            if (fixedByPath)
+            {
+                ui.Para("The " + view.name + " path always fights with " + elName + ". The element you chose (" + (S.Element(cls) == "" ? "none" : D.elements.TryGetValue(S.Element(cls), out var ch) ? ch.name : S.Element(cls)) + ") comes back if you leave the path.", body.x + 6, y, (int)body.w - 12, Ink.Muted);
+                return;
+            }
             bool home = !g.InRegion;
             foreach (var e in D.elements.Values)
             {

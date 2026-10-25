@@ -148,12 +148,29 @@ namespace Farrowgate
                 g.ClosePanel();
                 r.Frames(1);
             }
-            foreach (var tab in new[] { "abilities", "evolve", "element", "fusion", "companions", "relics", "paths", "corrupt", "quests" })
+            var classTabs = new[] { "abilities", "evolve", "element", "fusion", "companions", "relics", "paths", "corrupt", "quests" };
+            foreach (var tab in classTabs)
             {
                 var cp = new ClassPanel();
                 cp.SetTab(tab);
                 Show(cp, "the class panel's " + tab + " tab");
             }
+            // every hidden path too: the Paladin's arcane is not one of the four elements to choose
+            foreach (var h in g.Data.powers.hidden.Values)
+            {
+                g.P.powers.quests.Add(h.unlock);
+                Rig.Check(g.Powers.SetPath(h.baseClass, h.id, out var why), "the " + h.name + " path is taken (" + why + ")");
+                g.P.powers.active = g.P.powers.classes.IndexOf(h.baseClass);
+                foreach (var tab in classTabs)
+                {
+                    var cp = new ClassPanel();
+                    cp.SetTab(tab);
+                    Show(cp, h.name + ": the class panel's " + tab + " tab");
+                }
+                foreach (var tab in JournalPanel.Tabs) JournalPanel.Section(g, tab);
+                g.Powers.SetPath(h.baseClass, "", out _);
+            }
+            g.P.powers.active = 0;
             for (int i = 0; i < JournalPanel.Tabs.Length; i++) Show(new JournalPanel(), "the journal");
             Show(new BestiaryPanel(), "the Bestiary");
             Show(new BestiaryPanel(true), "the research desk");
