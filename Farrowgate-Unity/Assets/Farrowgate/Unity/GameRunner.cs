@@ -68,6 +68,7 @@ namespace Farrowgate.Platform
             failure = e.ToString();
             Cursor.visible = true;
             Debug.LogException(e);
+            AutoRun.Abort(failure);
         }
 
         /// An error the game did not expect. The game puts the player back

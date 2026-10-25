@@ -303,6 +303,38 @@ def _stack(base, extra):
     return out, base.height
 
 
+MAX_SHEET = 8192    # the tallest texture Unity (and most graphics cards) will load
+
+
+def _fold(img, entries, limit=MAX_SHEET):
+    """Cut a sheet that has grown taller than `limit` into bands and lay the
+    bands side by side, moving each entry with its band. Cuts only fall
+    between entries, so no picture is ever split. Entries are dicts with
+    x, y, w, h and frames (laid out across); they are changed in place."""
+    if img.height <= limit:
+        return img
+    spans = sorted((e['y'], e['y'] + e['h']) for e in entries)
+    bands, top, reach, safe = [], 0, 0, 0
+    for y0, y1 in spans:
+        if y0 >= reach:
+            safe = y0          # nothing above crosses this line
+        if y1 - top > limit:
+            if safe <= top:
+                raise ValueError('no clean place to cut the sheet under %d px' % limit)
+            bands.append((top, safe))
+            top = safe
+        reach = max(reach, y1)
+    bands.append((top, img.height))
+    out = Image.new('RGBA', (img.width * len(bands), max(b - a for a, b in bands)), (0, 0, 0, 0))
+    for i, (a, b) in enumerate(bands):
+        out.paste(img.crop((0, a, img.width, b)), (i * img.width, 0))
+    for e in entries:
+        i = next(k for k, (a, b) in enumerate(bands) if a <= e['y'] < b)
+        e['x'] += i * img.width
+        e['y'] -= bands[i][0]
+    return out
+
+
 def export_packs():
     """Merge every built pack into the game's art folder. The base sheets
     in build/ are never changed: packs are appended below them in the
@@ -359,6 +391,7 @@ def export_packs():
         os.makedirs(os.path.join(art, 'bosses'), exist_ok=True)
         json.dump(enemies, open(os.path.join(art, 'enemies', 'enemies.json'), 'w'))
         json.dump(bosses, open(os.path.join(art, 'bosses', 'bosses.json'), 'w'))
+        props_img = _fold(props_img, list(props.values()))
         props_img.save(os.path.join(art, 'world', 'props.png'))
         json.dump(props, open(os.path.join(art, 'world', 'props.json'), 'w'))
         tiles_img.save(os.path.join(art, 'world', 'tiles.png'))

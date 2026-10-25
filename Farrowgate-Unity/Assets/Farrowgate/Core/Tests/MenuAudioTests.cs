@@ -24,7 +24,26 @@ namespace Farrowgate
             Add("music: pausing ducks and muffles without restarting; stings never pile up; a keeper's music is not interrupted", MusicPauseStings);
             Add("aim assist: controller only, gentle, never through walls, never onto the dead, never steals the aim", AimAssist);
             Add("achievements: an older save is recorded quietly; a new one is announced once", AchievementsTest);
+            Add("art: no picture sheet is too big for the graphics card to load", SheetSizes);
             return t;
+        }
+
+        /// Unity refuses textures past 8192 pixels on a side; the editor
+        /// checks never upload them, so only a built game would find out.
+        static void SheetSizes(IFiles files)
+        {
+            const int Max = 8192;
+            var sheets = new List<string> { "art/world/props.png", "art/world/tiles.png", "art/items/icons.png", "art/items/weapons.png", "art/ui/ui.png", "art/ui/devices.png" };
+            foreach (var kv in Json.ParseObj(files.Text("art/enemies/enemies.json"))) sheets.Add("art/enemies/" + kv.Key + ".png");
+            foreach (var kv in Json.ParseObj(files.Text("art/bosses/bosses.json"))) sheets.Add("art/bosses/" + kv.Key + ".png");
+            foreach (var path in sheets)
+            {
+                if (!files.Exists(path)) continue;
+                var b = files.Bytes(path);
+                int w = b[16] << 24 | b[17] << 16 | b[18] << 8 | b[19];
+                int h = b[20] << 24 | b[21] << 16 | b[22] << 8 | b[23];
+                Rig.Check(w <= Max && h <= Max, path + " is " + w + "x" + h + ", over " + Max);
+            }
         }
 
         static Floor OnFloor(Rig r, int n)

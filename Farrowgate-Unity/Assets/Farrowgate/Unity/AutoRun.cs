@@ -58,6 +58,15 @@ namespace Farrowgate.Platform
             Debug.Log(s);
         }
 
+        /// The game hit an error it could not recover from. A checking run
+        /// reports it and quits, rather than waiting on the error screen.
+        public static void Abort(string why)
+        {
+            if (!MemorySave) return;
+            Line("FATAL: " + why);
+            Finish(3);
+        }
+
         static void Finish(int code)
         {
             if (logPath != null)
