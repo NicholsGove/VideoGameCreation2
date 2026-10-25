@@ -98,8 +98,98 @@ namespace Farrowgate
                 S.mastery[c] = Math.Max(1, S.Mastery(c));
                 if (D.classes[c].elements && S.Element(c) == "") S.pendingElement.Add(c);
             }
+            S.reawakenLevel = P.level;          // reawakenings count from here
             P.g.Changed();
             g.RequestSave();
+        }
+
+        // ------------------------------------------------------------ reawakening
+
+        /// For tests: every reawakening roll gives this outcome ("" for a real roll, "none" for nothing).
+        public string forceReawaken = "";
+
+        /// The next level that brings a reawakening roll (int.MaxValue if none ever will).
+        public int NextReawakenLevel
+        {
+            get
+            {
+                if (P == null || !S.awakened || S.classes.Count == 0 || S.classes.Count >= PowerData.StandardClasses.Length || D.reawakenEvery <= 0 || D.reawakenRare.Count == 0) return int.MaxValue;
+                int from = S.reawakenLevel > 0 ? S.reawakenLevel : P.level;
+                return (from / D.reawakenEvery + 1) * D.reawakenEvery;
+            }
+        }
+
+        /// The outcomes a reawakening can still give, with the chance of each at one roll.
+        public List<KeyValuePair<string, double>> ReawakenChances()
+        {
+            var o = new List<KeyValuePair<string, double>>();
+            double left = 1.0;
+            foreach (var kv in D.reawakenRare)
+            {
+                if (!ReawakenFits(kv.Key)) continue;
+                double p = Math.Max(0.0, Math.Min(1.0, kv.Value));
+                o.Add(new KeyValuePair<string, double>(kv.Key, left * p));
+                left *= 1.0 - p;
+            }
+            return o;
+        }
+
+        bool ReawakenFits(string outcome) =>
+            S.classes.Count == 0 ? false : outcome == "all" ? S.classes.Count < 3 : outcome == "dual" && S.classes.Count == 1;
+
+        /// One reawakening roll: each outcome that still fits, rarest first; "" for nothing.
+        public string RollReawaken(Rng rng)
+        {
+            if (forceReawaken != "") return forceReawaken == "none" || !ReawakenFits(forceReawaken) ? "" : forceReawaken;
+            foreach (var kv in D.reawakenRare)
+                if (ReawakenFits(kv.Key) && Fine(rng) < kv.Value) return kv.Key;
+            return "";
+        }
+
+        /// Rolls for every reawakening level the player has reached since the
+        /// last roll, stopping at the first that comes up. The level counter is
+        /// moved before anything else, so a roll is never made twice. Returns
+        /// the classes gained (empty if nothing happened).
+        public List<string> CheckReawaken(Rng rng)
+        {
+            var gained = new List<string>();
+            if (P == null || !S.awakened) return gained;
+            if (S.reawakenLevel <= 0) S.reawakenLevel = P.level;      // an older save starts counting now
+            while (NextReawakenLevel <= P.level)
+            {
+                S.reawakenLevel = NextReawakenLevel;
+                string outcome = RollReawaken(rng);
+                if (outcome == "") continue;
+                gained = Reawaken(outcome, rng);
+                break;
+            }
+            return gained;
+        }
+
+        /// Become Dual or All Class on top of what the player already is.
+        /// Everything already earned (mastery, elements, relics, the active
+        /// class) is kept; the new classes start fresh and ask for an element.
+        public List<string> Reawaken(string outcome, Rng rng)
+        {
+            var gained = new List<string>();
+            if (P == null || !S.awakened || !ReawakenFits(outcome)) return gained;
+            var missing = new List<string>();
+            foreach (var c in PowerData.StandardClasses) if (!S.Has(c) && D.classes.ContainsKey(c)) missing.Add(c);
+            if (outcome == "all") gained.AddRange(missing);
+            else if (missing.Count > 0) gained.Add(missing[rng.Int(missing.Count)]);
+            foreach (var c in gained)
+            {
+                S.classes.Add(c);
+                S.mastery[c] = Math.Max(1, S.Mastery(c));
+                if (D.classes[c].elements && S.Element(c) == "") S.pendingElement.Add(c);
+            }
+            S.outcome = S.classes.Count >= 3 ? "all" : "dual";
+            S.reawakenings++;
+            // a trait borrowed from a class the player now truly has is given back, free
+            if (S.inherit != "" && D.inheritance.TryGetValue(S.inherit, out var t) && S.Has(t.from)) S.inherit = "";
+            g.Changed();
+            g.RequestSave();
+            return gained;
         }
 
         public void ChooseElement(string cls, string el)

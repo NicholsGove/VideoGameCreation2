@@ -44,7 +44,9 @@ namespace Farrowgate
                         if (D.powers.branches.TryGetValue(D.powers.classes[c].power, out var br))
                         {
                             string chosen = S.Branch(br.ability);
-                            E(D.abilities[br.ability].name + ": a branch", chosen != "" ? "Chosen: " + br.Option(chosen).name + "." : "Chooses at mastery " + br.mastery + " (class panel, Evolve).",
+                            // a class power, so it is in the powers' own table, not the ordinary abilities
+                            string power = D.powers.abilities.TryGetValue(br.ability, out var pa) ? pa.name : br.ability;
+                            E(power + ": a branch", chosen != "" ? "Chosen: " + br.Option(chosen).name + "." : "Chooses at mastery " + br.mastery + " (class panel, Evolve).",
                                 chosen != "" ? "Done" : S.Mastery(c) >= br.mastery ? "Active" : "Locked");
                         }
                     }

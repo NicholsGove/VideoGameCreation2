@@ -171,6 +171,12 @@ namespace Farrowgate
         public readonly List<KeyValuePair<string, float>> standard = new List<KeyValuePair<string, float>>();
         /// An outcome that every roll gives (for testing a rare class); "" in play.
         public string forceOutcome = "";
+        /// Reawakening: an awakened player with fewer than three classes rolls
+        /// again at every `reawakenEvery`th level. Each outcome in
+        /// `reawakenRare` is tried rarest first with its own chance; "dual"
+        /// only applies to a single class, "all" to a single or dual class.
+        public int reawakenEvery = 5;
+        public readonly List<KeyValuePair<string, double>> reawakenRare = new List<KeyValuePair<string, double>>();
         public readonly Dictionary<string, PowerClassDef> classes = new Dictionary<string, PowerClassDef>();
         public readonly Dictionary<string, ElementDef> elements = new Dictionary<string, ElementDef>();
         public readonly Dictionary<string, PowerAbilityDef> abilities = new Dictionary<string, PowerAbilityDef>();
@@ -250,6 +256,18 @@ namespace Farrowgate
                 var sd = aw.Obj("standard");
                 if (sd != null)
                     foreach (var kv in sd) d.standard.Add(new KeyValuePair<string, float>(kv.Key, sd.Float(kv.Key)));
+            }
+            var ra = root.Obj("reawakening");
+            if (ra != null)
+            {
+                d.reawakenEvery = Math.Max(0, ra.Int("every", 5));
+                var rr = ra.Arr("rare");
+                if (rr != null)
+                    foreach (var x in rr)
+                    {
+                        var pair = x as JArr;
+                        if (pair != null && pair.Count == 2) d.reawakenRare.Add(new KeyValuePair<string, double>((string)pair[0], (double)pair[1]));
+                    }
             }
             var cl = root.Obj("classes");
             if (cl != null)
@@ -541,6 +559,14 @@ namespace Farrowgate
                     sw += Math.Max(0f, kv.Value);
                 }
                 if (sw <= 0) problems.Add("powers: the standard awakening weights add up to nothing");
+            }
+            double lastRe = -1;
+            foreach (var kv in reawakenRare)
+            {
+                if (kv.Key != "dual" && kv.Key != "all") problems.Add("powers: reawakening '" + kv.Key + "' is not dual or all");
+                if (kv.Value < 0 || kv.Value > 1) problems.Add("powers: reawakening '" + kv.Key + "' has a chance outside 0..1");
+                if (lastRe >= 0 && kv.Value < lastRe) problems.Add("powers: reawakenings must be listed rarest first ('" + kv.Key + "')");
+                lastRe = kv.Value;
             }
             if (forceOutcome != "" && forceOutcome != "dual" && forceOutcome != "all" && !classes.ContainsKey(forceOutcome))
                 problems.Add("powers: forced awakening '" + forceOutcome + "' is unknown");

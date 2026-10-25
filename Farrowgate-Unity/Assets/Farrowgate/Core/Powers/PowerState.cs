@@ -38,6 +38,8 @@ namespace Farrowgate
         public string corruption = "";                           // one at a time, cleansable
         public string inherit = "";                              // one trait from a class not held, ever
         public int companionKills;                               // every foe a companion has felled
+        public int reawakenLevel;                                // the last level a reawakening was rolled for (0: not yet counted)
+        public int reawakenings;                                 // times the player has reawakened
 
         public bool Has(string cls) => classes.Contains(cls);
         public string ActiveClass => classes.Count == 0 ? "" : classes[Mth.Clamp(active, 0, classes.Count - 1)];
@@ -78,6 +80,7 @@ namespace Farrowgate
                 { "relics", Save.Strings(new List<string>(relics)) }, { "relic_on", ro }, { "delves", Save.Counts(delves) }, { "dungeon_miss", dungeonMiss },
                 { "branch", bo }, { "meter", mo }, { "fusion", fusion },
                 { "path", po }, { "corruption", corruption }, { "inherit", inherit }, { "companion_kills", companionKills },
+                { "reawaken_level", reawakenLevel }, { "reawakenings", reawakenings },
             };
         }
 
@@ -118,6 +121,8 @@ namespace Farrowgate
             p.corruption = o.Str("corruption");
             p.inherit = o.Str("inherit");
             p.companionKills = Math.Max(0, o.Int("companion_kills"));
+            p.reawakenLevel = Math.Max(0, o.Int("reawaken_level"));
+            p.reawakenings = Math.Max(0, o.Int("reawakenings"));
             // a save that says it awakened but lost its classes is mended, not re-rolled
             if (p.awakened && p.classes.Count == 0 && p.outcome != "" && p.outcome != "dual" && p.outcome != "all") p.classes.Add(p.outcome);
             if (p.active >= p.classes.Count) p.active = 0;

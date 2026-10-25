@@ -406,6 +406,19 @@ namespace Farrowgate
                 Frames(3);
                 Shot("06_menu_achievements");
                 g.ClosePanel();
+                // the reawakening reveal, on a borrowed copy of the powers that is put back after
+                var heldPowers = g.P.powers;
+                g.P.powers = PowerState.FromJson(heldPowers.ToJson());
+                g.P.powers.awakened = true;
+                g.P.powers.outcome = "dual";
+                g.P.powers.classes.Clear();
+                g.P.powers.classes.AddRange(new[] { "knight", "mage" });
+                g.OpenPanelObject(new AwakeningPanel(new List<string> { "mage" }));
+                Frames(90);
+                Shot("06_reawakening");
+                g.ClosePanel();
+                g.P.powers = heldPowers;
+                Frames(2);
             }
             g.OpenDialogue(home.dee);
             Frames(4);

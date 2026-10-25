@@ -696,6 +696,18 @@ namespace Farrowgate
                 OpenPanelObject(new AwakeningPanel());
                 return;
             }
+            if (Powers.NextReawakenLevel <= P.level)
+            {
+                // rolled and saved here, like the awakening; most rolls change nothing but the counter
+                var gained = Powers.CheckReawaken(new Rng(Rnd.Int(int.MaxValue)));
+                if (gained.Count > 0)
+                {
+                    Music.Sting("awaken");
+                    SaveGame();
+                    OpenPanelObject(new AwakeningPanel(gained));
+                    return;
+                }
+            }
             if (P.powers.pendingElement.Count > 0)
             {
                 OpenPanelObject(new ElementPanel(P.powers.pendingElement[0]));

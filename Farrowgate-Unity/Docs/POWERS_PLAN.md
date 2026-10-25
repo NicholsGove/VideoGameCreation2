@@ -17,7 +17,32 @@
 | Data | `Content/data/*.json` | The project's data convention is JSON, not ScriptableObjects. Everything is in `powers.json`. |
 | UI | `Core/Ui/*`, `Gui.cs` | Same panels, fonts, palette and paper boxes as the ability cards. |
 
-## The probability table (a discrepancy, kept as given)
+## The odds in play (chosen 25 October 2026)
+
+The game now uses the **ordered** mode (`powers.json` → `awakening.mode`):
+
+| Awakening at level 5 | Chance |
+|---|---|
+| All Class | 0.001%, rolled first |
+| Dual Class | 1% of the rest |
+| Knight, Mage or Summoner | the remaining ~99%, split equally (about 33% each) |
+
+**Reawakening** (`powers.json` → `reawakening`):
+* **When:** an awakened player with one or two classes rolls again at every 5th level after the
+  awakening (10, 15, 20, ...).
+* **Odds:** All Class is tried first at 0.001%, then Dual Class at 1%. Dual only applies to a
+  single class; a Dual Class can still reawaken into All.
+* **Dual** adds one random missing class. **All** adds every missing class.
+* **What is kept:** mastery, elements, relics, paths and the class in use. A new Knight or Mage
+  is asked for its element. A trait inherited from a class the player now really has is freed.
+* **Shown with** the awakening's reveal ("Reawakened: Dual Class", the new class tagged NEW) and
+  the awakening sting.
+* **Saved:** the roll is saved at once, with the last level rolled for (`reawaken_level`), so
+  reloading never rolls a level twice. A save from before this starts counting at its current
+  level.
+* **Tests:** `Powers.forceReawaken` makes every reawakening roll one outcome.
+
+## The earlier probability table (kept as mode "weights")
 
 | Awakening | Weight in `powers.json` |
 |---|---|

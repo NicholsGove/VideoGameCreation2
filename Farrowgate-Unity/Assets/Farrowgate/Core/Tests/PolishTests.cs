@@ -110,6 +110,13 @@ namespace Farrowgate
             g.Powers.Awaken("knight", new Rng(1));
             foreach (var c in new List<string>(g.P.powers.pendingElement)) g.Powers.ChooseElement(c, "fire");
             r.ClosePanels();
+            // once awakened every tab still opens, with each class's branch named
+            foreach (var tab in JournalPanel.Tabs) JournalPanel.Section(g, tab);
+            Rig.Check(JournalPanel.Section(g, "Classes").Exists(e => e.title.EndsWith(": a branch") && !e.title.Contains("_")), "the Knight's power branch is listed by its name");
+            var ra = new Rig(files, 4) { awakening = true };
+            ra.NewGame("Every");
+            ra.g.Powers.Awaken("all", new Rng(2));
+            foreach (var tab in JournalPanel.Tabs) Rig.Check(JournalPanel.Section(ra.g, tab).Count > 0, "All Class: the " + tab + " section opens");
             var hidden = JournalPanel.Section(g, "Hidden");
             Rig.Check(hidden.Exists(e => e.title == "The Oath of Light" && e.state == "Active"), "a Knight sees the Knight's hidden trial");
             Rig.Check(hidden.Exists(e => e.title == "A hidden trial" && e.state == "Locked"), "and only a rumour of the others");

@@ -23,7 +23,111 @@ namespace Farrowgate
             Add("powers: evolution needs kills and a material; the dragon needs its quest", Evolution);
             Add("powers: Dual and All Class switch classes without ever touching a cooldown", Switching);
             Add("powers: a keeper killed with powers still dies properly and opens the exit", BossWithPowers);
+            Add("powers: reawakening rolls at every fifth level, adds classes and keeps everything earned", ReawakenRules);
+            Add("powers: a reawakening comes in play, is shown, saved, and a reload never rolls it again", ReawakenInPlay);
             return t;
+        }
+
+        static void ReawakenRules(IFiles files)
+        {
+            var r = Awakened(files, 41, "knight", "water");
+            var g = r.g;
+            var S = g.P.powers;
+            var D = g.Data.powers;
+            Rig.Check(D.reawakenEvery == 5 && D.reawakenRare.Count == 2 && D.reawakenRare[0].Key == "all", "the reawakening settings are in the data");
+            Rig.Check(S.reawakenLevel == g.P.level, "counting starts at the awakening");
+            Rig.Check(g.Powers.NextReawakenLevel == (g.P.level / 5 + 1) * 5, "the next roll is at the next fifth level (" + g.Powers.NextReawakenLevel + ")");
+            // the odds: All first at its own chance, then Dual from what is left
+            var ch = g.Powers.ReawakenChances();
+            Rig.Check(ch.Count == 2 && ch[0].Key == "all" && Math.Abs(ch[0].Value - 0.00001) < 1e-12 && Math.Abs(ch[1].Value - (1 - 0.00001) * 0.01) < 1e-12, "a single class can reawaken as All (0.001%) or Dual (1%)");
+            var rng = new Rng(8);
+            int dual = 0, all = 0, n = 100000;
+            for (int i = 0; i < n; i++)
+            {
+                string o = g.Powers.RollReawaken(rng);
+                if (o == "dual") dual++;
+                else if (o == "all") all++;
+            }
+            Rig.Check(dual > 800 && dual < 1200 && all < 10, "about one roll in a hundred is Dual (" + dual + "), almost none All (" + all + ")");
+            // a level that skips past several fifth levels rolls for each, and never again
+            g.Powers.forceReawaken = "none";
+            g.P.level = 23;
+            Rig.Check(g.Powers.CheckReawaken(new Rng(1)).Count == 0 && S.reawakenLevel == 20 && S.classes.Count == 1, "nothing came up: only the counter moved, to 20");
+            Rig.Check(g.Powers.NextReawakenLevel == 25, "the next roll is at 25");
+            // Dual keeps the Knight, its element, mastery and the class in use, and adds one more
+            S.mastery["knight"] = 7;
+            g.Powers.forceReawaken = "dual";
+            g.P.level = 25;
+            var gained = g.Powers.CheckReawaken(new Rng(2));
+            Rig.Check(gained.Count == 1 && gained[0] != "knight" && S.classes.Count == 2 && S.classes[0] == "knight", "Dual adds one class to the Knight (" + string.Join(",", S.classes) + ")");
+            Rig.Check(S.outcome == "dual" && S.reawakenings == 1, "the player is now Dual Class");
+            Rig.Check(S.Element("knight") == "water" && S.Mastery("knight") == 7 && S.active == 0, "the Knight's element, mastery and the class in use are kept");
+            Rig.Check(S.Mastery(gained[0]) == 1, "the new class starts at mastery 1");
+            Rig.Check(g.Powers.ReawakenChances().Count == 1 && g.Powers.ReawakenChances()[0].Key == "all", "a Dual can only reawaken as All");
+            Rig.Check(g.Powers.Reawaken("dual", new Rng(3)).Count == 0 && S.classes.Count == 2, "Dual cannot be rolled twice");
+            // All fills in the last class; after that nothing is rolled
+            g.Powers.forceReawaken = "all";
+            g.P.level = 30;
+            gained = g.Powers.CheckReawaken(new Rng(4));
+            Rig.Check(gained.Count == 1 && S.classes.Count == 3 && new HashSet<string>(S.classes).Count == 3 && S.outcome == "all", "All fills in the last class, no class twice");
+            Rig.Check(g.Powers.NextReawakenLevel == int.MaxValue, "All Class never rolls again");
+            // a single class can go straight to All
+            var r2 = Awakened(files, 42, "summoner");
+            r2.g.Powers.forceReawaken = "all";
+            r2.g.P.level = 10;
+            var g2 = r2.g.Powers.CheckReawaken(new Rng(5));
+            Rig.Check(g2.Count == 2 && r2.g.P.powers.classes.Count == 3 && r2.g.P.powers.classes[0] == "summoner", "a single class can reawaken straight into All Class");
+            // a trait borrowed from a class the player now has is given back
+            var r3 = Awakened(files, 43, "knight", "fire");
+            string trait = "";
+            foreach (var kv in r3.g.Data.powers.inheritance) if (kv.Value.from == "mage") trait = kv.Key;
+            if (trait != "")
+            {
+                r3.g.P.powers.inherit = trait;
+                r3.g.Powers.forceReawaken = "all";
+                r3.g.P.level = 10;
+                r3.g.Powers.CheckReawaken(new Rng(6));
+                Rig.Check(r3.g.P.powers.inherit == "", "a Mage trait borrowed by a Knight is freed once the Knight is truly a Mage");
+            }
+            // an older save, awakened before reawakening existed, starts counting at its level
+            var old = g.P.ToJson();
+            ((JObj)old["powers"]).Remove("reawaken_level");
+            var p = PlayerState.FromJson(old);
+            Rig.Check(p.powers.reawakenLevel == 0, "an older save has no counter yet");
+            // the data is checked
+            var problems = new List<string>();
+            D.reawakenRare.Reverse();
+            D.Validate(problems);
+            Rig.Check(problems.Exists(x => x.Contains("reawakenings must be listed rarest first")), "reawakenings out of order are reported");
+            D.reawakenRare.Reverse();
+        }
+
+        static void ReawakenInPlay(IFiles files)
+        {
+            var r = Awakened(files, 44, "mage", "fire");
+            var g = r.g;
+            r.ClosePanels();
+            g.P.powers.reawakenLevel = 5;      // as if awakened at level 5, the real awakening level
+            g.Powers.forceReawaken = "dual";
+            g.P.level = 10;
+            g.Changed();
+            r.Frames(10);
+            Rig.Check(g.P.powers.classes.Count == 2 && g.P.powers.outcome == "dual", "reaching level 10 reawakens (forced Dual here)");
+            Rig.Check(g.Panel is AwakeningPanel, "the reawakening is shown");
+            Rig.Check(g.Music.StingId == "awaken", "with the awakening's music");
+            var classes = string.Join(",", g.P.powers.classes);
+            // the new class's element, if it has elements, is asked for after the reveal
+            for (int i = 0; i < 4; i++) { r.ClosePanels(); r.Frames(5); }
+            foreach (var c in new List<string>(g.P.powers.pendingElement)) g.Powers.ChooseElement(c, "water");
+            g.SaveGame();
+            for (int k = 0; k < 3; k++)
+            {
+                var r2 = new Rig(files, 300 + k, r.host);
+                Rig.Check(r2.g.LoadGame(), "loads");
+                Rig.Check(string.Join(",", r2.g.P.powers.classes) == classes && r2.g.P.powers.reawakenLevel == 10 && r2.g.P.powers.reawakenings == 1, "a reload keeps the reawakening and its counter");
+                r2.Frames(10);
+                Rig.Check(string.Join(",", r2.g.P.powers.classes) == classes, "and does not roll level 10 again");
+            }
         }
 
         static Rig Awakened(IFiles files, long seed, string outcome, params string[] elements)
@@ -73,6 +177,8 @@ namespace Farrowgate
             var r = new Rig(files, 1);
             var D = r.g.Data.powers;
             Rig.Check(r.g.Data.problems.Count == 0, "the power data is clean: " + string.Join("; ", r.g.Data.problems));
+            Rig.Check(D.awakenMode == "ordered", "the game ships the ordered odds");
+            D.awakenMode = "weights";          // this test is about the weights table, still kept
             var odds = D.Chances();
             double total = 0;
             foreach (var kv in odds) total += kv.Value;

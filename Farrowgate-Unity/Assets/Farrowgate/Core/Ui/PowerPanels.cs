@@ -39,16 +39,21 @@ namespace Farrowgate
 
     /// The awakening. The roll is made the moment this opens, and saved, so
     /// closing the game here cannot change it; what follows is the reveal.
+    /// Given the classes a reawakening added, it shows that instead.
     public sealed class AwakeningPanel : Panel
     {
         float t;
         string outcome;
+        readonly List<string> gained;
 
-        public AwakeningPanel()
+        public AwakeningPanel(List<string> gained = null)
         {
             name = "awakening";
             closable = false;
+            this.gained = gained;
         }
+
+        bool Re => gained != null && gained.Count > 0;
 
         void Ensure()
         {
@@ -76,18 +81,30 @@ namespace Farrowgate
             int n = S.classes.Count;
             int cardW = 110;
             int innerW = n * cardW + (n - 1) * 6;
-            var c = Open(ui, w, h, Math.Max(280, innerW + 20), 40 + 120 + 4 + Gui.ButtonH, "The gate wakes something in you");
+            var c = Open(ui, w, h, Math.Max(280, innerW + 20), 40 + 120 + 4 + Gui.ButtonH, Re ? "Something wakes in you again" : "The gate wakes something in you");
             var r = ui.r;
             // the banner: the outcome's name, shining if it is rare
             var band = new RectF(c.x, c.y, c.w, 18);
             r.Rect(band, rare ? Rgba.Hex("6a3a8a") : Rgba.Hex("3a4a5e"));
             if (rare) PowerUi.Shine(r, band, ui.Clock, outcome == "all" ? 1.2f : 0.7f);
-            string head = g.Powers.OutcomeName(outcome).ToUpperInvariant();
+            string head = (Re ? "REAWAKENED: " : "") + g.Powers.OutcomeName(outcome).ToUpperInvariant();
             r.TextCentered(head, band.x + band.w * 0.5f, band.y + 1, Ink.Gold, true, ui.Head);
-            var odds = D.Chances();
-            double p = odds.TryGetValue(outcome, out var pp) ? pp * 100.0 : 0;
+            double p;
+            if (Re)
+            {
+                // the reveal names the chance of the roll that came up
+                p = 0;
+                foreach (var kv in D.reawakenRare)
+                    if (kv.Key == outcome) p = kv.Value * 100.0;
+            }
+            else
+            {
+                var odds = D.Chances();
+                p = odds.TryGetValue(outcome, out var pp) ? pp * 100.0 : 0;
+            }
             string odd = p >= 1 ? p.ToString("0.###") + "%" : p.ToString("0.#######") + "%";
-            r.TextCentered("One in " + (p > 0 ? Math.Round(100.0 / p).ToString("N0") : "?") + " awaken like this  (" + odd + ")", band.x + band.w * 0.5f, c.y + 22, Ink.Muted, false);
+            string one = "One in " + (p > 0 ? Math.Round(100.0 / p).ToString("N0") : "?");
+            r.TextCentered(Re ? one + " reawaken like this  (" + odd + ")" : one + " awaken like this  (" + odd + ")", band.x + band.w * 0.5f, c.y + 22, Ink.Muted, false);
             // a card per class, revealed one after another
             float x0 = MathF.Round(c.x + (c.w - innerW) * 0.5f);
             for (int i = 0; i < n; i++)
@@ -102,6 +119,12 @@ namespace Farrowgate
                 PowerUi.ClassMark(ui, g, cd, MathF.Round(cx - 11), rc.y + 6);
                 r.TextCentered(cd.name, cx, rc.y + 31, Ink.Text, false, ui.Head);
                 r.TextCentered(cd.title, cx, rc.y + 46, Ink.Accent, false);
+                if (Re && gained.Contains(cd.id))
+                {
+                    var tag = new RectF(rc.Right - 24, rc.y + 3, 21, 9);
+                    r.Rect(tag, cd.color);
+                    r.TextCentered("NEW", tag.x + tag.w * 0.5f, tag.y, Rgba.Hex("1a1420"), false);
+                }
                 ui.r.SetClip(new RectF(rc.x + 4, rc.y + 58, rc.w - 8, rc.h - 60));
                 ui.Para(cd.desc, rc.x + 6, rc.y + 58, cardW - 12, Ink.Text);
                 ui.r.ClearClip();

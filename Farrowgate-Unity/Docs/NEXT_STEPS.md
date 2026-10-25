@@ -16,7 +16,8 @@
   situation (with cues), achievements and controller aim assist. See `MENUS_MUSIC_AIM.md`. 120 unit tests pass.
 
 ## Next
-0. Decide the awakening odds (see `MASTER_PLAN.md`).
+0. Done 25 October: the odds are the ordered ones (All 0.001%, Dual 1%), and reawakenings
+   were added (see `POWERS_PLAN.md`).
 1. Playtest the powers: the awakening at level 5, each class, companions, the shrines on floors 9 to 20.
 2. Balance power damage and cooldowns (`Content/data/powers.json`), plus everything else.
 3. Playtest a secret dungeon from floor 5 onwards: the hidden door, the waves, the guardian, and the relic tab in the class panel.

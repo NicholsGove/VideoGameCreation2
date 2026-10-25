@@ -1,7 +1,7 @@
 {
  "awakening": {
   "level": 5,
-  "mode": "weights",
+  "mode": "ordered",
   "weights": {
    "knight": 49.4995,
    "mage": 49.4995,
@@ -26,7 +26,21 @@
   },
   "force": "",
   "modes_note": "mode 'weights': one pick among 'weights' (the shipped odds). mode 'ordered': 'rare' outcomes are tried rarest first with their own chance (All 0.001%, then Dual 1%), then a standard class is picked by 'standard'. 'force' makes every roll give one outcome, for testing only.",
-  "note": "Weights, not percentages: each chance is its weight over the total. See Docs/POWERS_PLAN.md for why this table totals 100.0005."
+  "note": "Chosen 25 October 2026: the ordered mode, All 0.001% then Dual 1%, then Knight, Mage or Summoner equally. 'weights' is the old table (Summoner 1%, Dual 0.001%, All 0.0005%), kept for reference."
+ },
+ "reawakening": {
+  "every": 5,
+  "rare": [
+   [
+    "all",
+    1e-05
+   ],
+   [
+    "dual",
+    0.01
+   ]
+  ],
+  "note": "An awakened player with one or two classes rolls again at every 5th level after the awakening (10, 15, 20 ...). All 0.001% is tried first, then Dual 1% (a single class only). Dual adds one random missing class, All adds every missing one; all that was earned is kept."
  },
  "classes": {
   "knight": {

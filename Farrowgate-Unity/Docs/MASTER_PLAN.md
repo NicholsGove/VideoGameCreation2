@@ -132,6 +132,8 @@ test) and a fixed bug list before the next one starts. Results are reported only
 
 ## Decision needed from the user
 
+**Decided 25 October 2026: the ordered values, plus reawakenings (see `POWERS_PLAN.md`).**
+
 The awakening odds:
 * keep the shipped values (Summoner 1%, Dual 0.001%, All 0.0005%), or
 * switch to this prompt's values (Dual about 1%, All about 0.001%, rolled rarest first).
