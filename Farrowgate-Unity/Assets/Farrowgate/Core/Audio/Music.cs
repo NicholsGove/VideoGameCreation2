@@ -206,6 +206,8 @@ namespace Farrowgate
             eliteT = Math.Max(0f, eliteT - dt);
             // a fight does not follow the player through a gate
             if (g.Map != lastMap) { lastMap = g.Map; combatT = eliteT = 0f; }
+            // the studio's logo has its own chime, and quiet around it
+            if (g.Panel != null && g.Panel.name == "splash") return "";
             if (g.Map == null || !g.Started) return "title";
             var pl = g.Local;
             if (pl != null && pl.dead) return "";

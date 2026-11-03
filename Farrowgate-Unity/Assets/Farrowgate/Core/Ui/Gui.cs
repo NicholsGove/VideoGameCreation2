@@ -240,6 +240,15 @@ namespace Farrowgate
         /// Whether an action was pressed this frame (for menus with their own shortcuts).
         public bool Pressed(Act a) => !muted && inp != null && inp.Pressed(a);
 
+        /// Any key, button or click this frame (for screens that any press skips).
+        public bool AnyPressed()
+        {
+            if (muted || inp == null) return false;
+            if (inp.lastKey != "") return true;
+            for (int i = 0; i < inp.pressed.Length; i++) if (inp.pressed[i]) return true;
+            return false;
+        }
+
         // ------------------------------------------------------------ text
 
         public void Label(string text, float x, float y) { r.Text(text, x, y, Ink.Text, false); }

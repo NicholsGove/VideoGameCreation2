@@ -133,6 +133,37 @@ namespace Farrowgate
             g.SfxEnabled = false;
             if (Shots)
             {
+                // the studio's logo as it writes its name, and the title at each time of day
+                g.ShowBoot();
+                var splash = (SplashPanel)g.Panel;
+                splash.t = 2.6f;
+                Frames(2);
+                Shot("00_splash");
+                splash.Finish();
+                var keepNow = TitlePanel.Now;
+                foreach (var hour in new[] { 6, 12, 18, 23 })
+                {
+                    TitlePanel.Now = () => new DateTime(2026, 6, 1, hour, 0, 0);
+                    g.ShowTitle();
+                    Frames(70);
+                    Shot("01_title_" + hour.ToString("00"));
+                }
+                TitlePanel.Now = keepNow;
+                g.ShowStory(false);
+                var story = (StoryPanel)g.Panel;
+                for (int i = 0; i < story.Pages; i++)
+                {
+                    story.page = i;
+                    story.pageT = 3f;
+                    Frames(2);
+                    Shot("01_story_" + (i + 1));
+                }
+                story.Finish();
+                g.Settings.storySeen = false;      // the play-through below meets it as a first-timer
+                g.OpenFromTitle(new CreditsPanel());
+                Frames(3);
+                Shot("01_credits");
+                g.ClosePanel();
                 g.ShowTitle();
                 Frames(20);
                 Shot("01_title");
@@ -146,7 +177,11 @@ namespace Farrowgate
             g.ShowTitle();
             Frames(5);
             Check(g.Panel != null && g.Panel.name == "title", "title screen opens");
-            Check(Click("New game") && g.Panel != null && g.Panel.name == "creator", "clicking New game opens the character creator");
+            Check(Click("New game") && g.Panel != null && g.Panel.name == "story", "clicking New game tells the story first");
+            Frames(2);
+            Press(Act.UiCancel);
+            Frames(2);
+            Check(g.Panel != null && g.Panel.name == "creator", "skipping the story opens the character creator");
             var creator = (CreatorPanel)g.Panel;
             int hair0 = creator.Current.hair;
             creator.StepOption("hair", 1);
@@ -282,6 +317,11 @@ namespace Farrowgate
             g.ShowTitle();
             Frames(3);
             Check(g.Gui.Buttons.ContainsKey("Continue"), "the title offers Continue when there is a save");
+            if (Shots)
+            {
+                Frames(70);
+                Shot("01_title_save");
+            }
             Check(Click("Continue") && g.Panel == null && g.Map is Home && g.P.name == "Input Tester", "Continue loads the save");
             Frames(3);
 

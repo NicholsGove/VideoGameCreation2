@@ -171,6 +171,7 @@ namespace Farrowgate
             all.AddRange(SaveSoakTests.All());
             all.AddRange(ControllerTests.All());
             all.AddRange(MenuAudioTests.All());
+            all.AddRange(IntroTests.All());
             return all;
         }
     }

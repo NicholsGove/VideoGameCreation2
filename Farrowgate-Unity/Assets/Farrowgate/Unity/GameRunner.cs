@@ -53,7 +53,9 @@ namespace Farrowgate.Platform
                 input = new InputReader();
                 input.settings = Game.Settings;
                 Cursor.visible = false;
-                Game.ShowTitle();
+                // the studio's logo on every launch; a checking run goes straight to the title
+                if (AutoRun.MemorySave) Game.ShowTitle();
+                else Game.ShowBoot();
                 AutoRun.Start(this);
             }
             catch (Exception e)

@@ -15,6 +15,12 @@
 - 24 October: added a new pause menu, a Controls screen with device pictures, tabbed settings, music for every
   situation (with cues), achievements and controller aim assist. See `MENUS_MUSIC_AIM.md`. 120 unit tests pass.
 
+- 3 November: the Aether Studios logo plays on every launch (any key skips it). The story (5 slides) is told once before
+  the first new game on a computer (`story_seen` in settings.json) and can be replayed from the title. The title follows
+  the clock (morning, day, sunset, night), the arch glows, a save's character stands by it with a card, and the menu has
+  Story, Settings, Controls and Credits. The code is in `Core/Ui/Intro.cs` and `TitlePanel` in `Core/Ui/Screens.cs`;
+  the tests are in `IntroTests.cs`. 129 tests pass.
+
 ## Next
 0. Done 25 October: the odds are the ordered ones (All 0.001%, Dual 1%), and reawakenings
    were added (see `POWERS_PLAN.md`).

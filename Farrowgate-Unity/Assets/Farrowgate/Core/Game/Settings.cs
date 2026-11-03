@@ -32,6 +32,7 @@ namespace Farrowgate
         public bool sprintToggle;                                    // press Sprint once to run, again to walk
         public bool statusLabels;                                    // a letter on every status, not only its colour
         public bool vibration = true;                                // controller rumble
+        public bool storySeen;                                       // the story has been told once on this computer
         /// Keyboard keys by action name (the platform's key names, e.g. "V"). Missing: the default.
         public readonly Dictionary<string, string> binds = new Dictionary<string, string>();
         public int Version;                                          // bumps on every change (the input layer watches it)
@@ -155,7 +156,7 @@ namespace Farrowgate
                 { "fullscreen", fullscreen }, { "window_size", windowSize }, { "vsync", vsync }, { "fps_cap", fpsCap }, { "pixel_scale", pixelScale },
                 { "aim_assist", aimAssist }, { "aim_slowdown", (double)aimSlowdown }, { "stick_deadzone", (double)stickDeadzone },
                 { "shake", (double)shake }, { "reduce_flashing", reduceFlashing }, { "numbers", numbers }, { "sprint_toggle", sprintToggle },
-                { "status_labels", statusLabels }, { "vibration", vibration }, { "binds", b },
+                { "status_labels", statusLabels }, { "vibration", vibration }, { "story_seen", storySeen }, { "binds", b },
             };
         }
 
@@ -193,6 +194,7 @@ namespace Farrowgate
                 s.sprintToggle = o.Bool("sprint_toggle");
                 s.statusLabels = o.Bool("status_labels");
                 s.vibration = !o.Has("vibration") || o.Bool("vibration");
+                s.storySeen = o.Bool("story_seen");
                 var b = o.Obj("binds");
                 if (b != null)
                     foreach (var kv in b)

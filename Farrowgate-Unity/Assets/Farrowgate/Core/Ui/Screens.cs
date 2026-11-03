@@ -1,17 +1,33 @@
 // The two full screens: the title, and the character creator (which is
-// also the mirror at home).
+// also the mirror at home). The logo and the story are in Intro.cs.
 using System;
 using System.Collections.Generic;
 
 namespace Farrowgate
 {
-    /// Title screen: the farm on a quiet morning, with the gate standing in
-    /// the middle of it. Built from the same tiles, props and characters as
-    /// the game.
+    /// Title screen: the farm around the Old Arch, alive at the time of day it
+    /// is for the player (morning light, drifting clouds and birds, a sunset,
+    /// or a night of lanterns and fireflies), the arch glowing, and the
+    /// player's own character standing by it when there is a save. Built from
+    /// the same tiles, props and characters as the game.
     public sealed class TitlePanel : Panel
     {
         const int T = 16;
         static readonly int[] GrassPick = { 0, 0, 0, 1, 1, 2, 3, 4, 5, 2 };
+
+        /// The clock the scene follows (tests and screenshots set their own).
+        public static Func<DateTime> Now = () => DateTime.Now;
+
+        public enum Phase { Morning, Day, Sunset, Night }
+
+        public static Phase PhaseAt(DateTime t)
+        {
+            int h = t.Hour;
+            if (h >= 5 && h < 8) return Phase.Morning;
+            if (h >= 8 && h < 17) return Phase.Day;
+            if (h >= 17 && h < 20) return Phase.Sunset;
+            return Phase.Night;
+        }
 
         struct Item
         {
@@ -23,10 +39,28 @@ namespace Farrowgate
             public CharAnim who;
         }
 
+        /// What the title knows about the save, read without loading the game.
+        public sealed class SaveCard
+        {
+            public string name = "", cls = "";
+            public int level = 1, day = 1, floor;
+            public Look look;
+            public Dictionary<string, string> armor;
+        }
+
         readonly List<Item> items = new List<Item>();
         readonly HashSet<long> paths = new HashSet<long>();
+        readonly Vec2[] fireflies = IntroArt.Scatter(22, 5, 1f, 1f);
+        readonly Vec2[] clouds = IntroArt.Scatter(5, 9, 1f, 1f);
+        readonly Vec2[] leaves = IntroArt.Scatter(9, 13, 1f, 1f);
+        readonly List<Vec2> lanterns = new List<Vec2>();
         int builtW = -1, builtH = -1;
         CharAnim[] people;
+        CharAnim hero;
+        Vec2 heroAt, gateAt, fireAt;
+        public float t;                 // seconds since it opened (the logo and menu animate in)
+        bool cardRead;
+        public SaveCard card;
 
         public TitlePanel()
         {
@@ -36,14 +70,49 @@ namespace Farrowgate
 
         static long Key(int x, int y) => ((long)x << 20) ^ (long)(y & 0xfffff);
 
+        /// Name, level, class and looks from the save, or null (no save, or one
+        /// that cannot be read: the title still works, just without the card).
+        public static SaveCard ReadCard(Game g)
+        {
+            try
+            {
+                if (!g.Host.HasSave()) return null;
+                // the newest good save, as Continue would find it
+                JObj d = null;
+                for (int slot = 0; slot <= SaveFile.Backups && d == null; slot++)
+                {
+                    string text = slot == 0 ? g.Host.LoadSave() : g.Host.LoadBackup(slot);
+                    if (!string.IsNullOrEmpty(text)) d = SaveFile.Unwrap(text, out _);
+                }
+                if (d == null) return null;
+                d = Save.Migrate(d);
+                var p = PlayerState.FromJson(d.Obj("p"));
+                var w = d.Obj("w");
+                var c = new SaveCard { name = p.name, level = p.level, look = g.Art.FixLook(p.appearance), armor = p.armor, floor = p.highestFloor };
+                if (w != null) c.day = Math.Max(1, w.Int("day", 1));
+                var S = p.powers;
+                if (S.awakened && S.classes.Count > 0)
+                    c.cls = S.classes.Count > 1 ? (S.classes.Count >= 3 ? "All Class" : "Dual Class")
+                        : g.Data.powers.classes.TryGetValue(S.classes[0], out var cd) ? cd.name : "";
+                return c;
+            }
+            catch (Exception e)
+            {
+                g.Host.Log("title: the save could not be read for its card: " + e.Message);
+                return null;
+            }
+        }
+
         void BuildScene(int w, int h)
         {
             builtW = w;
             builtH = h;
             items.Clear();
             paths.Clear();
+            lanterns.Clear();
             int cx = w / T / 2, cy = h / T / 2 + 1;
             var mid = new Vec2(cx * T + 8, cy * T + 8);
+            gateAt = mid;
             for (int y = cy + 1; y < h / T + 2; y++) paths.Add(Key(cx, y));
             for (int x = cx - 1; x < cx + 2; x++)
             {
@@ -57,8 +126,13 @@ namespace Farrowgate
                 ("well", 96, 62), ("lantern", -30, 26), ("lantern", 30, 26), ("scarecrow", 160, 84), ("bush", -70, 70),
                 ("bush", 64, 20), ("barrel", -108, 44), ("htree_0", -230, 110), ("htree_1", 236, 120), ("signpost", 26, 84),
             };
-            foreach (var d in placed) items.Add(new Item { prop = d.Item1, pos = mid + new Vec2(d.Item2, d.Item3), frames = 1 });
-            items.Add(new Item { prop = "campfire", pos = mid + new Vec2(-70, 100), frames = 4, fps = 8f });
+            foreach (var d in placed)
+            {
+                items.Add(new Item { prop = d.Item1, pos = mid + new Vec2(d.Item2, d.Item3), frames = 1 });
+                if (d.Item1 == "lantern") lanterns.Add(mid + new Vec2(d.Item2, d.Item3 - 12));
+            }
+            fireAt = mid + new Vec2(-70, 100);
+            items.Add(new Item { prop = "campfire", pos = fireAt, frames = 4, fps = 8f });
 
             if (people == null)
             {
@@ -71,6 +145,14 @@ namespace Farrowgate
             }
             items.Add(new Item { who = people[0], pos = mid + new Vec2(-98, 98) });
             items.Add(new Item { who = people[1], pos = mid + new Vec2(70, 46) });
+            if (card != null)
+            {
+                // the player's own character, by the arch, ready to go down
+                hero = new CharAnim(g.Art) { look = card.look, armor = card.armor };
+                hero.Face(Vec2.Down);
+                heroAt = mid + new Vec2(0, 34);
+                items.Add(new Item { who = hero, pos = heroAt });
+            }
             for (int i = 0; i < items.Count; i++)
             {
                 var it = items[i];
@@ -82,10 +164,21 @@ namespace Farrowgate
 
         public override void Build(Gui ui, int w, int h)
         {
+            if (!cardRead)
+            {
+                cardRead = true;
+                card = ReadCard(g);
+                builtW = -1;
+            }
             if (w != builtW || h != builtH) BuildScene(w, h);
             float dt = Delta();
+            t += dt;
             var r = ui.r;
             var art = g.Art;
+            var now = Now();
+            var phase = PhaseAt(now);
+            bool night = phase == Phase.Night;
+            float clock = g.UiClock;
             int cx = w / T / 2, cy = h / T / 2 + 1;
             var mid = new Vec2(cx * T + 8, cy * T + 8);
 
@@ -105,6 +198,10 @@ namespace Farrowgate
             var flowers = new[] { new Vec2(-50, 30), new Vec2(40, 60), new Vec2(-120, 90), new Vec2(130, 40), new Vec2(70, 100), new Vec2(-170, 70), new Vec2(180, 100), new Vec2(-20, 110) };
             foreach (var f in flowers) r.Prop("flower_" + ((int)Math.Abs(f.x) % 3), mid.x + f.x, mid.y + f.y);
 
+            // the light of the arch, under everything that stands
+            float pulse = 0.75f + 0.25f * MathF.Sin(clock * 2.2f);
+            IntroArt.Glow(r, gateAt.x, gateAt.y - 14, night ? 70f : 52f, IntroArt.AetherGlow, pulse * (night ? 1f : 0.65f));
+
             foreach (var it in items)
             {
                 if (it.who != null)
@@ -115,34 +212,152 @@ namespace Farrowgate
                 }
                 else
                 {
-                    int frame = it.frames > 1 ? (int)(g.UiClock * it.fps) % it.frames : 0;
+                    int frame = it.frames > 1 ? (int)(clock * it.fps) % it.frames : 0;
                     r.Prop(it.prop, it.pos.x, it.pos.y, frame);
                 }
             }
+
+            // cloud shadows sliding over the fields by day
+            if (!night)
+                for (int i = 0; i < clouds.Length; i++)
+                {
+                    float x = Mth.Fmod(clouds[i].x * (w + 200) + clock * (6f + i * 1.5f), w + 200) - 100;
+                    float cyy = 30 + clouds[i].y * (h - 60);
+                    r.Disc(x, cyy, 60 + i * 9, 26 + i * 4, new Rgba(0.09f, 0.07f, 0.16f, 0.07f));
+                    r.Disc(x + 34, cyy + 6, 40, 20, new Rgba(0.09f, 0.07f, 0.16f, 0.06f));
+                }
+
+            // the time of day over the whole scene
+            switch (phase)
+            {
+                case Phase.Morning: r.Rect(0, 0, w, h, new Rgba(1f, 0.84f, 0.6f, 0.12f)); break;
+                case Phase.Sunset: r.Rect(0, 0, w, h, new Rgba(0.92f, 0.42f, 0.22f, 0.24f)); break;
+                case Phase.Night: r.Rect(0, 0, w, h, new Rgba(0.04f, 0.06f, 0.2f, 0.56f)); break;
+            }
+            if (night || phase == Phase.Sunset)
+            {
+                // lanterns, the campfire and the arch shine through the dark
+                float k = night ? 1f : 0.5f;
+                foreach (var l in lanterns) IntroArt.Glow(r, l.x, l.y, 26f, Rgba.Hex("ffc46a"), k * (0.85f + 0.15f * MathF.Sin(clock * 7f + l.x)));
+                IntroArt.Glow(r, fireAt.x, fireAt.y - 6, 34f, Rgba.Hex("ff9a40"), k * (0.8f + 0.2f * MathF.Sin(clock * 11f)));
+                IntroArt.Glow(r, gateAt.x, gateAt.y - 14, 40f, IntroArt.AetherGlow, k * pulse * 0.8f);
+            }
+            // sparks rising out of the arch
+            for (int i = 0; i < 14; i++)
+            {
+                float k = Mth.Fmod(clock * 0.28f + i * 0.071f, 1f);
+                float sx = gateAt.x - 14 + (i * 23 % 28) + MathF.Sin(k * 9f + i) * 2f;
+                r.Rect(MathF.Round(sx), MathF.Round(gateAt.y - 8 - k * 60f), 1, 1, IntroArt.AetherLight.WithA((1f - k) * (night ? 1f : 0.8f)));
+            }
+            if (night)
+                for (int i = 0; i < fireflies.Length; i++)
+                {
+                    float fx = fireflies[i].x * w + MathF.Sin(clock * 0.6f + i) * 10f;
+                    float fy = 70 + fireflies[i].y * (h - 90) + MathF.Cos(clock * 0.8f + i * 2f) * 6f;
+                    float on = Mth.Clamp(MathF.Sin(clock * 2.4f + i * 1.9f) * 1.5f, 0f, 1f);
+                    if (on > 0.05f) r.Rect(MathF.Round(fx), MathF.Round(fy), 1, 1, Rgba.Hex("e8f080").WithA(on));
+                }
+            else
+            {
+                // birds crossing, wings up and down
+                for (int i = 0; i < 3; i++)
+                {
+                    float bx = Mth.Fmod(clock * (22f + i * 5f) + i * 170f, w + 120) - 60;
+                    float by = 74 + i * 11 + MathF.Sin(clock * 0.8f + i) * 4f;
+                    bool up = ((int)(clock * 6f) + i) % 2 == 0;
+                    var bc = new Rgba(0.18f, 0.14f, 0.2f, 0.9f);
+                    r.Rect(MathF.Round(bx), MathF.Round(by), 1, 1, bc);
+                    r.Rect(MathF.Round(bx - 2), MathF.Round(by + (up ? -1 : 1)), 2, 1, bc);
+                    r.Rect(MathF.Round(bx + 1), MathF.Round(by + (up ? -1 : 1)), 2, 1, bc);
+                }
+                // leaves let go of the trees and drift down
+                for (int i = 0; i < leaves.Length; i++)
+                {
+                    float k = Mth.Fmod(clock * 0.09f + leaves[i].y, 1f);
+                    float lx = leaves[i].x * w + k * 40f + MathF.Sin(k * 14f + i) * 5f;
+                    float ly = 40 + k * (h - 60);
+                    var lc = phase == Phase.Sunset || i % 3 == 0 ? Rgba.Hex("c9763a") : Rgba.Hex("7aa040");
+                    r.Rect(MathF.Round(lx), MathF.Round(ly), 2, 1, lc.WithA(Mth.Clamp((1f - k) * 3f, 0f, 1f)));
+                }
+            }
+
             // a soft darkening toward the top so the title reads
             for (int i = 0; i < 6; i++) r.Rect(0, i * 12, w, 12, new Rgba(0.09f, 0.07f, 0.11f, 0.30f - i * 0.05f));
 
+            // the logo drops in and catches the light
             var logo = art.Piece("logo");
-            r.Ui("logo", MathF.Round((w - logo.w) * 0.5f), 18);
-            r.TextCentered("Tend your land. Step through the gate. Bring something home.", w * 0.5f, 18 + logo.h + 4, Ink.Cream);
-
-            bool hasSave = g.Host.HasSave();
-            int n = hasSave ? 3 : 2;
-            int ph = 18 + n * Gui.ButtonH + (n - 1) * 3;
-            float px = MathF.Round((w - 110) * 0.5f), py = MathF.Round(h - 54 - ph * 0.5f);
-            r.Box("panel", new RectF(px, py, 110, ph));
-            float y = py + 9;
-            Action act = null;
-            if (hasSave)
+            float drop = IntroArt.Ease(t / 0.8f);
+            float ly0 = MathF.Round(-logo.h + (18 + logo.h) * drop);
+            float lx0 = MathF.Round((w - logo.w) * 0.5f);
+            r.Ui("logo", lx0, ly0);
+            float sweep = Mth.Fmod(t - 0.9f, 6f);
+            if (t > 0.9f && sweep < 0.7f)
             {
-                if (ui.Button(new RectF(px + 10, y, 90, Gui.ButtonH), "Continue")) act = g.ContinueGame;
-                y += Gui.ButtonH + 3;
+                float sx = lx0 + sweep / 0.7f * (logo.w + 30) - 15;
+                r.SetClip(new RectF(lx0, ly0, logo.w, logo.h));
+                r.Rect(MathF.Round(sx), ly0, 4, logo.h, new Rgba(1f, 1f, 0.9f, 0.35f));
+                r.Rect(MathF.Round(sx + 6), ly0, 2, logo.h, new Rgba(1f, 1f, 0.9f, 0.22f));
+                r.ClearClip();
             }
-            if (ui.Button(new RectF(px + 10, y, 90, Gui.ButtonH), "New game")) act = g.ShowCreator;
-            y += Gui.ButtonH + 3;
-            if (ui.Button(new RectF(px + 10, y, 90, Gui.ButtonH), "Quit")) act = g.Host.Quit;
-            r.TextCentered("Vertical slice 0.3 (Unity)   Keyboard and mouse, or gamepad", w * 0.5f, h - 13, Ink.Cream);
+            float tag = Mth.Clamp((t - 0.6f) / 0.6f, 0f, 1f);
+            r.TextCentered("Tend your land. Step through the gate. Bring something home.", w * 0.5f, 18 + logo.h + 4, Ink.Cream.WithA(tag));
+
+            // the player's card over their head
+            if (card != null && hero != null)
+            {
+                string line = card.name + "   Lv " + card.level + (card.cls != "" ? "   " + card.cls : "");
+                float cw = ui.Small.Width(line) + 10;
+                var plate = new RectF(MathF.Round(heroAt.x - cw * 0.5f), MathF.Round(heroAt.y - 44), cw, 12);
+                r.Rect(plate, new Rgba(0.09f, 0.07f, 0.11f, 0.7f));
+                r.TextCentered(line, heroAt.x, plate.y + 2, Ink.Gold, false);
+            }
+
+            // the menu, sliding in from the left
+            bool hasSave = card != null || g.Host.HasSave();
+            var labels = new List<string>();
+            if (hasSave) labels.Add("Continue");
+            labels.AddRange(new[] { "New game", "Story", "Settings", "Controls", "Credits", "Quit" });
+            int pw = 104, ph = 14 + labels.Count * Gui.ButtonH + (labels.Count - 1) * 2;
+            float slide = IntroArt.Ease((t - 0.3f) / 0.6f);
+            float px = MathF.Round(-pw + (14 + pw) * slide), py = MathF.Round(h - ph - 26);
+            r.Box("panel", new RectF(px, py, pw, ph));
+            float y = py + 7;
+            Action act = null;
+            foreach (var l in labels)
+            {
+                if (ui.Button(new RectF(px + 8, y, pw - 16, Gui.ButtonH), l)) act = Do(l);
+                y += Gui.ButtonH + 2;
+            }
+            // what the save holds
+            if (card != null)
+            {
+                var info = new RectF(w - 128, py, 114, 46);
+                float k = IntroArt.Ease((t - 0.45f) / 0.6f);
+                info.x = MathF.Round(w + 4 - (w + 4 - info.x) * k);
+                r.Box("panel", info);
+                r.Text(card.name, info.x + 8, info.y + 6, Ink.Text, false, ui.Head);
+                r.Text("Level " + card.level + (card.cls != "" ? ", " + card.cls : ""), info.x + 8, info.y + 20, Ink.Text, false);
+                r.Text("Day " + card.day + (card.floor > 0 ? ", deepest floor " + card.floor : ""), info.x + 8, info.y + 30, Ink.Muted, false);
+            }
+            r.Text("Vertical slice 0.4 (Unity)", 6, h - 12, Ink.Cream);
+            string studio = "Aether Studios";
+            r.Text(studio, w - 6 - ui.Small.Width(studio), h - 12, Ink.Cream);
             if (act != null) act();
+        }
+
+        Action Do(string label)
+        {
+            switch (label)
+            {
+                case "Continue": return g.ContinueGame;
+                case "New game": return g.BeginNewGame;
+                case "Story": return () => g.ShowStory(false);
+                case "Settings": return () => g.OpenFromTitle(new SettingsPanel());
+                case "Controls": return () => g.OpenFromTitle(new ControlsPanel());
+                case "Credits": return () => g.OpenFromTitle(new CreditsPanel());
+                case "Quit": return g.Host.Quit;
+            }
+            return null;
         }
     }
 

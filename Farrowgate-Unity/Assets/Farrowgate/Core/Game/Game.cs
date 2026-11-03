@@ -508,6 +508,8 @@ namespace Farrowgate
                 case Act.Command: return pad ? "LT+Down" : "J";
                 case Act.Fusion: return pad ? "LT+Up" : "U";
                 case Act.Form: return pad ? "LT+Left" : "O";
+                case Act.UiAccept: return pad ? "A" : "Enter";
+                case Act.UiCancel: return pad ? "B" : "Esc";
             }
             return a.ToString();
         }
@@ -627,6 +629,7 @@ namespace Farrowgate
             Gui.Reset();
             worldPaused = true;
             ReturnToPause = false;
+            ReturnToTitle = false;
         }
 
         public void ClosePanel()
@@ -634,7 +637,9 @@ namespace Farrowgate
             Gui.CloseKeyboard();
             var was = Panel;
             bool back = ReturnToPause && was != null && was.name != "pause" && Map != null && !Busy;
+            bool toTitle = ReturnToTitle && was != null && was.name != "title" && Map == null;
             ReturnToPause = false;
+            ReturnToTitle = false;
             Panel = null;
             was?.OnClosed();
             worldPaused = Busy && pausedByFlow;
@@ -643,6 +648,11 @@ namespace Farrowgate
             Changed();
             // a page of the pause menu goes back to the menu
             if (back && Panel == null) OpenPause(pauseFocus);
+            if (toTitle && Panel == null)
+            {
+                ShowTitle();
+                if (Panel is TitlePanel tp) tp.t = 5f;      // back from a page: no second entrance
+            }
         }
 
         bool pausedByFlow;
@@ -851,6 +861,45 @@ namespace Farrowgate
         }
 
         public void ShowCreator() { OpenPanelObject(new CreatorPanel(false)); }
+
+        /// The game starting up: the studio's logo, then the title.
+        public void ShowBoot()
+        {
+            ShowTitle();
+            OpenPanelObject(new SplashPanel(ShowTitle));
+        }
+
+        /// New game: the story first, the first time on this computer, then the creator.
+        public void BeginNewGame()
+        {
+            if (Settings.storySeen) ShowCreator();
+            else ShowStory(true);
+        }
+
+        /// The story. Told before a new game (and remembered as seen), or again
+        /// from the title, which it goes back to.
+        public void ShowStory(bool thenCreator)
+        {
+            OpenPanelObject(new StoryPanel(() =>
+            {
+                if (!Settings.storySeen)
+                {
+                    Settings.storySeen = true;
+                    SaveSettings();
+                }
+                if (thenCreator) ShowCreator();
+                else ShowTitle();
+            }));
+        }
+
+        /// A page opened from the title (settings, controls, credits) goes back to it.
+        public bool ReturnToTitle;
+
+        public void OpenFromTitle(Panel p)
+        {
+            OpenPanelObject(p);
+            ReturnToTitle = true;
+        }
 
         public void StartNewGame(string playerName, Look look)
         {

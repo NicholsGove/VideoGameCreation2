@@ -37,6 +37,8 @@ namespace Farrowgate
             s["ui_back"] = Concat(Tone(620f, 0.03f, 0.18f), Tone(440f, 0.05f, 0.18f));
             s["ui_error"] = Concat(Tone(190f, 0.06f, 0.25f, 0f, 1), Silence(0.02f), Tone(160f, 0.08f, 0.25f, 0f, 1));
             s["ui_open"] = Concat(Tone(520f, 0.03f, 0.16f), Tone(780f, 0.05f, 0.16f));
+            // the Aether Studios crystal: a bright fifth over a low bell
+            s["chime"] = Mix(Mix(Tone(1318.5f, 1.6f, 0.22f), Tone(1975.5f, 1.4f, 0.12f)), Mix(Tone(659.3f, 1.8f, 0.2f), Concat(Silence(0.12f), Tone(2637f, 1.0f, 0.06f))));
             s["roll"] = Noise(0.16f, 0.3f, 0.2f);
             s["swing"] = Noise(0.09f, 0.3f, 0.45f);
             s["roar"] = Mix(Tone(70f, 0.8f, 0.8f, -25f, 1), Noise(0.8f, 0.4f, 0.08f));
