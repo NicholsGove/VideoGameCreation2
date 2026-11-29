@@ -1878,6 +1878,40 @@
   "value": 900,
   "rarity": "mythic"
  },
+ "fishing_rod": {
+  "name": "Fishing rod",
+  "type": "tool",
+  "value": 0,
+  "desc": "Ash and horsehair. Cast it off the jetty at the town pond."
+ },
+ "fish_perch": {
+  "name": "Perch",
+  "type": "produce",
+  "value": 10,
+  "heal": 10,
+  "desc": "Striped and spiny. Bites all day."
+ },
+ "fish_reedfin": {
+  "name": "Reedfin",
+  "type": "produce",
+  "value": 14,
+  "heal": 10,
+  "desc": "A slim fish that lives among the reeds. Bites in daylight."
+ },
+ "fish_carp": {
+  "name": "Golden carp",
+  "type": "produce",
+  "value": 26,
+  "heal": 16,
+  "desc": "Fat and slow. Comes up at dawn and dusk."
+ },
+ "fish_eel": {
+  "name": "Night eel",
+  "type": "produce",
+  "value": 34,
+  "heal": 18,
+  "desc": "Only feeds after dark. Worth the wait."
+ },
  "rare_metal": {
   "name": "Rare Metal",
   "type": "material",

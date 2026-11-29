@@ -101,6 +101,7 @@ namespace Farrowgate
         public List<Building> buildings = new List<Building>();
         public Dictionary<string, int> storage = new Dictionary<string, int>();
         public Dictionary<string, NpcState> npc = new Dictionary<string, NpcState>();
+        public TownState town = new TownState();
     }
 
 
@@ -144,6 +145,7 @@ namespace Farrowgate
             {
                 { "day", w.day }, { "time", (double)w.time }, { "flags", flags }, { "farm", farm }, { "buildings", b },
                 { "storage", Counts(w.storage) }, { "npc", npc }, { "next_raid", w.nextRaidDay }, { "last_raid", w.lastRaidDay },
+                { "town", w.town.ToJson() },
             };
         }
 
@@ -180,6 +182,7 @@ namespace Farrowgate
                     var n = (JObj)kv.Value;
                     w.npc[kv.Key] = new NpcState { points = n.Int("points"), talkedDay = n.Int("talked_day"), quest = n.Int("quest"), step = Math.Max(0, n.Int("step")), stepActive = n.Bool("step_active") };
                 }
+            w.town = TownState.FromJson(o.Obj("town"));
             return w;
         }
 

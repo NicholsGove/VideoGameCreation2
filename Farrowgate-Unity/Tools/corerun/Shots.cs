@@ -17,6 +17,8 @@ static class Shots
         public string name, kind, arrive;
         public float hour;
         public Func<MapBase, Vec2?> where;
+        public Action<Game> then, last;        // after arriving (open a counter); just before the picture is taken
+        public int day;
     }
 
     static string F(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);
@@ -53,10 +55,31 @@ static class Shots
             new Shot { name = "w10_town_adventure", kind = "town", arrive = "south_gate", hour = 10, where = m => m.TileCenter(Town.MidX, 9) },
             new Shot { name = "w11_town_agri", kind = "town", arrive = "south_gate", hour = 8, where = m => m.TileCenter(20, 47) },
             new Shot { name = "w12_town_night", kind = "town", arrive = "south_gate", hour = 23, where = m => T(m).fountainAt + new Vec2(0, 70) },
+            // Phase 3: the counters
+            new Shot { name = "s01_pond_jetty", kind = "town", arrive = "south_gate", hour = 7, where = m => m.TileCenter(Town.Jetty) + new Vec2(0, -4) },
+            new Shot { name = "s02_counter_smith", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).buildings["blacksmith"].DoorAt + new Vec2(0, 8),
+                then = gm => Services.Open(gm, "blacksmith", "The Anvil and Ember") },
+            new Shot { name = "s03_shop_gunsmith", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).buildings["gunsmith"].DoorAt + new Vec2(0, 8),
+                then = gm => { gm.P.highestFloor = 3; gm.P.tallies = 900; gm.Counter = "gunsmith"; gm.OpenPanelObject(new ShopPanel("gunsmith", "shop")); } },
+            new Shot { name = "s04_guild_board", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).buildings["guild"].DoorAt + new Vec2(0, 8),
+                then = gm => { var o = Contracts.Offers(gm, "guild"); Contracts.Take(gm, o[0]); gm.OpenPanelObject(new ContractsPanel("guild")); } },
+            new Shot { name = "s05_bank", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).buildings["bank"].DoorAt + new Vec2(0, 8),
+                then = gm => { Services.Deposit(gm, 400); gm.OpenPanelObject(new BankPanel()); } },
+            new Shot { name = "s06_fishing", kind = "town", arrive = "south_gate", hour = 18, where = m => m.TileCenter(Town.Jetty),
+                then = gm => { gm.P.AddItem("fishing_rod"); gm.OpenPanelObject(new FishingPanel()); },
+                last = gm => { if (gm.Panel is FishingPanel fp) { fp.waitFor = 2f; fp.state = "bite"; fp.marker = 0.47f; fp.t = 0.2f; } } },
+            new Shot { name = "s07_pedlar", kind = "town", arrive = "south_gate", hour = 13, day = 6, where = m => m.TileCenter(33, 26) + new Vec2(0, 6) },
+            new Shot { name = "s08_training_yard", kind = "town", arrive = "south_gate", hour = 10, where = m => m.TileCenter(18, 14) },
+            new Shot { name = "s09_library", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).buildings["library"].DoorAt + new Vec2(0, 8),
+                then = gm => gm.OpenPanelObject(new LibraryPanel()) },
+            new Shot { name = "s10_tavern", kind = "town", arrive = "south_gate", hour = 20, where = m => T(m).buildings["tavern"].DoorAt + new Vec2(0, 8),
+                then = gm => Services.Open(gm, "tavern", "The Gilded Furrow, Tavern and Inn") },
         };
         var frame = new Frame(g.Art);
         foreach (var s in list)
         {
+            if (g.Panel != null) g.ClosePanel();
+            if (s.day > 0) g.W.day = s.day;
             g.W.time = s.hour;
             g.WalkTo(s.kind, s.arrive);
             for (int i = 0; i < 300 && g.Busy; i++) Frames(1);
@@ -66,7 +89,9 @@ static class Shots
                 if (p.HasValue) g.Map.player.pos = p.Value;
             }
             g.W.time = s.hour;
+            s.then?.Invoke(g);
             Frames(30);
+            if (s.last != null) { s.last(g); Frames(1); }
             g.BuildFrame(frame, 480, 270);
             Write(g, frame, Path.Combine(outDir, s.name + ".json"), outDir);
             Console.WriteLine("shot " + s.name + (g.ProblemCount > 0 ? "  problem: " + g.LastProblem : ""));

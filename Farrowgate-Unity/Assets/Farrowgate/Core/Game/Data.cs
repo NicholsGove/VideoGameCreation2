@@ -132,6 +132,7 @@ namespace Farrowgate
     {
         public string item, weapon;
         public int n = 1, price;
+        public int floor;           // stocked once the keeper of this floor is beaten (0: from the start)
     }
 
     /// The cost of one upgrade: tallies, a trust level and materials.
@@ -148,6 +149,23 @@ namespace Farrowgate
         public List<UpgradeCost> damage = new List<UpgradeCost>();
         public UpgradeCost barrel, magazine;
         public List<float> trustDiscount = new List<float>();
+        public bool gearUpgrades;               // melee weapons and armour, step by step
+        public bool sells = true;               // false: the shop buys nothing from you
+        public bool sellGear;                   // buys gear from your pack
+        public bool wanted;                     // the market: one produce a day is wanted at a premium
+        public List<string> sellTypes = new List<string>(), sellIds = new List<string>();     // what it buys; both empty: everything
+        public Dictionary<string, float> sellMult = new Dictionary<string, float>();         // item type -> what it pays over the value
+
+        public bool HasUpgrades => damage.Count > 0 || barrel != null || magazine != null || gearUpgrades;
+        public bool HasGunUpgrades => damage.Count > 0 || barrel != null || magazine != null;
+
+        /// Whether this shop buys an item at all.
+        public bool Buys(string id, string type)
+        {
+            if (!sells) return false;
+            if (sellTypes.Count == 0 && sellIds.Count == 0) return true;
+            return sellTypes.Contains(type) || sellIds.Contains(id);
+        }
     }
 
     public sealed class ScheduleSlot
@@ -215,6 +233,7 @@ namespace Farrowgate
         public Elements elements = new Elements();
         public BoonData boons = new BoonData();
         public Dictionary<string, EnchantDef> enchants = new Dictionary<string, EnchantDef>();
+        public ServiceData services = new ServiceData();
         public FarmRaidDef farmRaid = new FarmRaidDef();
         public MusicDef music = MusicDef.Default();
         public readonly Dictionary<string, SetDef> sets = new Dictionary<string, SetDef>();
@@ -341,16 +360,27 @@ namespace Farrowgate
             {
                 var o = (JObj)kv.Value;
                 var s = new ShopDef { title = o.Str("title") };
-                foreach (var b in o.Arr("buy"))
+                foreach (var b in o.ArrOrNew("buy"))
                 {
                     var bo = (JObj)b;
-                    s.buy.Add(new ShopEntry { item = bo.Str("item"), weapon = bo.Str("weapon"), n = bo.Int("n", 1), price = bo.Int("price") });
+                    s.buy.Add(new ShopEntry { item = bo.Str("item"), weapon = bo.Str("weapon"), n = bo.Int("n", 1), price = bo.Int("price"), floor = bo.Int("floor") });
                 }
                 var up = o.Obj("upgrades");
-                foreach (var d in up.Arr("damage")) s.damage.Add(Cost((JObj)d));
-                s.barrel = Cost(up.Obj("barrel"));
-                s.magazine = Cost(up.Obj("magazine"));
-                foreach (var d in o.Arr("trust_discount")) s.trustDiscount.Add((float)(double)d);
+                if (up != null)
+                {
+                    foreach (var d in up.ArrOrNew("damage")) s.damage.Add(Cost((JObj)d));
+                    if (up.Obj("barrel") != null) s.barrel = Cost(up.Obj("barrel"));
+                    if (up.Obj("magazine") != null) s.magazine = Cost(up.Obj("magazine"));
+                }
+                foreach (var d in o.ArrOrNew("trust_discount")) s.trustDiscount.Add((float)(double)d);
+                s.gearUpgrades = o.Bool("gear_upgrades");
+                s.sells = o.Bool("sells", true);
+                s.sellGear = o.Bool("sell_gear", !o.Has("sell_types") && !o.Has("sell_ids"));
+                s.wanted = o.Bool("wanted");
+                foreach (var t in o.ArrOrNew("sell_types")) s.sellTypes.Add((string)t);
+                foreach (var t in o.ArrOrNew("sell_ids")) s.sellIds.Add((string)t);
+                var sm = o.Obj("sell_mult");
+                if (sm != null) foreach (var m in sm) s.sellMult[m.Key] = sm.Float(m.Key, 1f);
                 shop[kv.Key] = s;
             }
             var np = Json.ParseObj(files.Text("data/npcs.json"));
@@ -497,6 +527,7 @@ namespace Farrowgate
             if (files.Exists("data/boons.json")) boons = BoonData.FromJson(Json.ParseObj(files.Text("data/boons.json")), problems);
             if (files.Exists("data/enchants.json")) enchants = Enchants.FromJson(Json.ParseObj(files.Text("data/enchants.json")), problems);
             if (files.Exists("data/farm_events.json")) farmRaid = FarmRaidDef.FromJson(Json.ParseObj(files.Text("data/farm_events.json")));
+            if (files.Exists("data/services.json")) services = ServiceData.FromJson(Json.ParseObj(files.Text("data/services.json")), problems);
             if (files.Exists("data/music.json")) music = MusicDef.FromJson(Json.ParseObj(files.Text("data/music.json")));
         }
 

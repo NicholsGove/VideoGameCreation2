@@ -1,0 +1,714 @@
+{
+ "_about": "What each building in Farrowgate does when its door is used. 'open' is the hours [from, to) on the day clock; [0, 24] never closes. Shops name their stock in shop.json. Read by Core/Game/Services.cs.",
+ "services": {
+  "general_store": {
+   "keeper": "Hob Fenwick",
+   "kind": "counter",
+   "open": [
+    7,
+    20
+   ],
+   "shop": "general",
+   "line": "Seeds, bandages, shells and rope. If it's useful and it fits on a shelf, I have it."
+  },
+  "market_hall": {
+   "keeper": "Ada Merrow",
+   "kind": "counter",
+   "open": [
+    6,
+    18
+   ],
+   "shop": "market",
+   "line": "Fresh from the fields is what sells. We pay more for produce than the store does, and more again for what the town is short of today."
+  },
+  "bank": {
+   "keeper": "Clerk Isolde Vane",
+   "kind": "bank",
+   "open": [
+    9,
+    17
+   ],
+   "line": "Money left with us earns interest every morning: two in the hundred, up to forty tallies a day."
+  },
+  "town_hall": {
+   "keeper": "Deputy Mayor Garrick",
+   "kind": "notices",
+   "open": [
+    8,
+    18
+   ],
+   "line": "The notice board lists every trade in town and its hours. The mayor's plans for the town are kept here too."
+  },
+  "guild": {
+   "keeper": "Guildmaster Rowan Hale",
+   "kind": "contracts",
+   "board": "guild",
+   "open": [
+    7,
+    22
+   ],
+   "line": "Contracts are posted at the start of each week. Take two at a time, bring proof, get paid. Finish enough and your rank goes up."
+  },
+  "bounty": {
+   "keeper": "Warden Kesh",
+   "kind": "contracts",
+   "board": "bounty",
+   "open": [
+    8,
+    20
+   ],
+   "line": "Bounties are for the big ones: the keepers of the floors and the brutes that guard their halls. Paid in full on proof."
+  },
+  "library": {
+   "keeper": "Archivist Pell Hallam",
+   "kind": "library",
+   "open": [
+    8,
+    19
+   ],
+   "line": "Read anything you like. A first reading of a book teaches something; the second is just for pleasure."
+  },
+  "academy": {
+   "keeper": "Magister Ilse Varr",
+   "kind": "academy",
+   "open": [
+    8,
+    18
+   ],
+   "line": "One lesson a day, priced by how far along you are. A lesson is worth a quarter of what it takes to reach your next level."
+  },
+  "alchemist": {
+   "keeper": "Mother Sorrel",
+   "kind": "counter",
+   "open": [
+    8,
+    20
+   ],
+   "shop": "alchemist",
+   "station": "alchemy",
+   "line": "Herbs, caps and resin in; tonics and salves out. Use my bench if you have the makings."
+  },
+  "blacksmith": {
+   "keeper": "Bram Anvilson",
+   "kind": "counter",
+   "open": [
+    7,
+    19
+   ],
+   "shop": "blacksmith",
+   "station": "forge",
+   "station_fee": 20,
+   "line": "Blades and armour, and the forge is yours for twenty tallies a piece if you bring the metal."
+  },
+  "gunsmith": {
+   "keeper": "Nessa Brannoch",
+   "kind": "counter",
+   "open": [
+    8,
+    19
+   ],
+   "shop": "gunsmith",
+   "line": "Dee does good work on a farm budget. I can take an action further than she can."
+  },
+  "carpenter": {
+   "keeper": "Gwen Oakhart",
+   "kind": "counter",
+   "open": [
+    7,
+    18
+   ],
+   "shop": "carpenter",
+   "line": "Timber, stone and fibre by the bundle, for whatever you're building out on your land."
+  },
+  "tailor": {
+   "keeper": "Mistress Thimble",
+   "kind": "counter",
+   "open": [
+    8,
+    19
+   ],
+   "shop": "tailor",
+   "line": "Work clothes, leathers and hide. Bring me hide and I'll buy it."
+  },
+  "enchanter": {
+   "keeper": "Lirael of the Rune",
+   "kind": "enchanter",
+   "open": [
+    10,
+    22
+   ],
+   "fee": 30,
+   "line": "Your table at home costs you nothing but the makings. Mine costs thirty tallies on top, for the trouble."
+  },
+  "jeweller": {
+   "keeper": "Corwen Ashby",
+   "kind": "counter",
+   "open": [
+    9,
+    18
+   ],
+   "shop": "jeweller",
+   "line": "Charms and keepsakes. The finer pieces come in as word of what you've beaten gets around."
+  },
+  "tavern": {
+   "keeper": "Mags Furrow",
+   "kind": "inn",
+   "open": [
+    0,
+    24
+   ],
+   "room": 20,
+   "meal": 10,
+   "line": "A room for the night is twenty, a hot meal ten, and the talk is free."
+  },
+  "clinic": {
+   "keeper": "Dr. Elspeth Moore",
+   "kind": "clinic",
+   "open": [
+    0,
+    24
+   ],
+   "shop": "clinic",
+   "fee": 50,
+   "line": "Treatment costs a tally for every three points of health you're missing. Curses I can lift too, at the usual price and fifty for my time."
+  },
+  "post_office": {
+   "keeper": "Postmaster Quill",
+   "kind": "post",
+   "open": [
+    8,
+    18
+   ],
+   "fee": 3,
+   "line": "Parcels go home to your farm's storage on the evening cart: three tallies a parcel, whatever is in it."
+  },
+  "fishing_hut": {
+   "keeper": "Old Finn",
+   "kind": "counter",
+   "open": [
+    5,
+    21
+   ],
+   "shop": "fishing",
+   "line": "Buy a rod, cast off the jetty at the pond, and bring me what bites. Different fish come up at different hours."
+  }
+ },
+ "rumours": [
+  "They say the Golden Gates haven't opened for a farmer in forty years.",
+  "Brannoch's girl can tune a carbine so it hits what you meant and not what you looked at.",
+  "The Guild posts new work on the first day of every week. Get in early.",
+  "Fish bite best at dawn and dusk. Old Finn swears the night fish are worth the most.",
+  "Money in the bank grows every morning. Money in your pocket doesn't.",
+  "The Bounty Office pays well for the keepers of the floors, even ones you've beaten before.",
+  "The Academy will teach anyone who can pay, once a day. Steady way to grow.",
+  "Ada at the market hall pays extra for whatever the town's short of that day. Check before you sell at the store.",
+  "The jeweller only puts the good charms out once he hears you've been deep in the Cuttings.",
+  "The post cart runs every evening. Send what you don't need to carry home."
+ ],
+ "books": [
+  {
+   "id": "book_founding",
+   "title": "The Founding of Farrowgate",
+   "xp": 20,
+   "text": "Farrowgate began as a toll house on the Farrow Road, where the drovers paid to cross the stream. The wall came later, after the first winter the Cuttings spread. The five districts grew around the square the way water fills a hollow: the smiths by the north road where the ore came in, the market by the gate, the houses where the ground was dry."
+  },
+  {
+   "id": "book_cuttings",
+   "title": "A Field Guide to the Cuttings",
+   "xp": 30,
+   "text": "The Cuttings regrow. Whatever is beaten on a floor is back by the time you return, and the deeper floors are worse. Each floor has a keeper; beat it and the way down opens. Bank what you carry at an anchor stake, or half of it stays where you fall."
+  },
+  {
+   "id": "book_gates",
+   "title": "On the Golden Gates",
+   "xp": 25,
+   "text": "North of Farrowgate, past the forest, the Grand Capital keeps its Golden Gates shut to all but those who have proved themselves. The gate wardens set the test; no two accounts of it agree, except that nobody walks in on reputation alone."
+  },
+  {
+   "id": "book_classes",
+   "title": "Knights, Mages and Summoners",
+   "xp": 30,
+   "text": "Most who walk the Cuttings long enough awaken to one of the three arts. A rare few awaken to two, and the books record a handful who held all three. The Academy teaches that the art chooses the person, not the other way about."
+  },
+  {
+   "id": "book_soil",
+   "title": "Soil, Seed and Season",
+   "xp": 15,
+   "text": "Water every day and a crop grows a day. Sunwheat and tallowbean fetch the most at market, potatoes keep a body fed, and stitchleaf binds a wound. The market hall pays above the store's price for produce."
+  },
+  {
+   "id": "book_fishing",
+   "title": "Finn's Notes on the Pond",
+   "xp": 15,
+   "text": "Reeds and perch in the day. Carp at dawn and dusk, when the light lies low on the water. Eels after dark. Wait for the float to dip, then strike while the marker is in the green: early or late and the fish is gone."
+  }
+ ],
+ "contracts": {
+  "guild": {
+   "title": "Guild contracts",
+   "per_week": 3,
+   "max_active": 2,
+   "ranks": [
+    [
+     0,
+     "Unranked"
+    ],
+    [
+     3,
+     "Copper"
+    ],
+    [
+     8,
+     "Iron"
+    ],
+    [
+     15,
+     "Silver"
+    ],
+    [
+     25,
+     "Gold"
+    ]
+   ],
+   "pool": [
+    {
+     "enemy": "husk_shambler",
+     "n": [
+      10,
+      18
+     ],
+     "pay": 6,
+     "floor": 0
+    },
+    {
+     "enemy": "husk_spitter",
+     "n": [
+      8,
+      14
+     ],
+     "pay": 7,
+     "floor": 0
+    },
+    {
+     "enemy": "burrow_hog",
+     "n": [
+      6,
+      12
+     ],
+     "pay": 8,
+     "floor": 0
+    },
+    {
+     "enemy": "crow_flock",
+     "n": [
+      8,
+      14
+     ],
+     "pay": 6,
+     "floor": 0
+    },
+    {
+     "enemy": "bloater",
+     "n": [
+      6,
+      10
+     ],
+     "pay": 8,
+     "floor": 1
+    },
+    {
+     "enemy": "graft_husk",
+     "n": [
+      10,
+      16
+     ],
+     "pay": 6,
+     "floor": 4
+    },
+    {
+     "enemy": "grafted_wretch",
+     "n": [
+      6,
+      12
+     ],
+     "pay": 11,
+     "floor": 4
+    },
+    {
+     "enemy": "hedge_mender",
+     "n": [
+      5,
+      9
+     ],
+     "pay": 13,
+     "floor": 4
+    },
+    {
+     "enemy": "yard_raider",
+     "n": [
+      8,
+      14
+     ],
+     "pay": 12,
+     "floor": 8
+    },
+    {
+     "enemy": "raider_gunner",
+     "n": [
+      6,
+      12
+     ],
+     "pay": 13,
+     "floor": 8
+    },
+    {
+     "enemy": "scrap_brute",
+     "n": [
+      3,
+      6
+     ],
+     "pay": 28,
+     "floor": 8
+    },
+    {
+     "enemy": "rivet_turret",
+     "n": [
+      5,
+      9
+     ],
+     "pay": 15,
+     "floor": 8
+    },
+    {
+     "enemy": "cave_lurker",
+     "n": [
+      6,
+      10
+     ],
+     "pay": 15,
+     "floor": 12
+    },
+    {
+     "enemy": "flicker",
+     "n": [
+      6,
+      10
+     ],
+     "pay": 15,
+     "floor": 12
+    },
+    {
+     "enemy": "brood_mother",
+     "n": [
+      3,
+      6
+     ],
+     "pay": 24,
+     "floor": 12
+    },
+    {
+     "enemy": "stone_warden",
+     "n": [
+      4,
+      7
+     ],
+     "pay": 22,
+     "floor": 16
+    },
+    {
+     "enemy": "gate_caster",
+     "n": [
+      5,
+      9
+     ],
+     "pay": 19,
+     "floor": 16
+    }
+   ]
+  },
+  "bounty": {
+   "title": "Bounties",
+   "per_week": 3,
+   "max_active": 2,
+   "ranks": [
+    [
+     0,
+     "Unknown"
+    ],
+    [
+     2,
+     "Noticed"
+    ],
+    [
+     6,
+     "Feared"
+    ],
+    [
+     12,
+     "Legend"
+    ]
+   ],
+   "pool": [
+    {
+     "kind": "mini",
+     "n": [
+      1,
+      1
+     ],
+     "pay": 140,
+     "floor": 0
+    },
+    {
+     "kind": "mini",
+     "n": [
+      2,
+      3
+     ],
+     "pay": 120,
+     "floor": 4
+    },
+    {
+     "kind": "boss",
+     "boss": "old_harrow",
+     "pay": 150,
+     "floor": 1
+    },
+    {
+     "kind": "boss",
+     "boss": "tallyman",
+     "pay": 200,
+     "floor": 2
+    },
+    {
+     "kind": "boss",
+     "boss": "brood_sow",
+     "pay": 250,
+     "floor": 3
+    },
+    {
+     "kind": "boss",
+     "boss": "weathervane",
+     "pay": 300,
+     "floor": 4
+    },
+    {
+     "kind": "boss",
+     "boss": "grafter",
+     "pay": 360,
+     "floor": 5
+    },
+    {
+     "kind": "boss",
+     "boss": "leech",
+     "pay": 400,
+     "floor": 6
+    },
+    {
+     "kind": "boss",
+     "boss": "bellringer",
+     "pay": 440,
+     "floor": 7
+    },
+    {
+     "kind": "boss",
+     "boss": "wickerwife",
+     "pay": 480,
+     "floor": 8
+    },
+    {
+     "kind": "boss",
+     "boss": "gantry",
+     "pay": 540,
+     "floor": 9
+    },
+    {
+     "kind": "boss",
+     "boss": "captain",
+     "pay": 580,
+     "floor": 10
+    },
+    {
+     "kind": "boss",
+     "boss": "furnace_choir",
+     "pay": 620,
+     "floor": 11
+    },
+    {
+     "kind": "boss",
+     "boss": "switchback",
+     "pay": 660,
+     "floor": 12
+    },
+    {
+     "kind": "boss",
+     "boss": "tessel",
+     "pay": 720,
+     "floor": 13
+    },
+    {
+     "kind": "boss",
+     "boss": "sporefather",
+     "pay": 760,
+     "floor": 14
+    },
+    {
+     "kind": "boss",
+     "boss": "echo",
+     "pay": 800,
+     "floor": 15
+    },
+    {
+     "kind": "boss",
+     "boss": "rootwyrm",
+     "pay": 860,
+     "floor": 16
+    }
+   ]
+  }
+ },
+ "fishing": {
+  "rod": "fishing_rod",
+  "fish": [
+   {
+    "id": "fish_perch",
+    "hours": [
+     6,
+     20
+    ],
+    "weight": 5
+   },
+   {
+    "id": "fish_reedfin",
+    "hours": [
+     6,
+     20
+    ],
+    "weight": 4
+   },
+   {
+    "id": "fish_carp",
+    "hours": [
+     5,
+     8
+    ],
+    "weight": 4
+   },
+   {
+    "id": "fish_carp",
+    "hours": [
+     17,
+     21
+    ],
+    "weight": 4
+   },
+   {
+    "id": "fish_eel",
+    "hours": [
+     20,
+     30
+    ],
+    "weight": 4
+   },
+   {
+    "id": "fish_perch",
+    "hours": [
+     20,
+     30
+    ],
+    "weight": 1
+   }
+  ]
+ },
+ "merchant": {
+  "name": "Sabine the Pedlar",
+  "every": 3,
+  "count": 5,
+  "markup": 1.4,
+  "pool": [
+   {
+    "weapon": "pistol_marksman",
+    "floor": 1
+   },
+   {
+    "weapon": "revolver_drover",
+    "floor": 1
+   },
+   {
+    "weapon": "smg_stutter",
+    "floor": 2
+   },
+   {
+    "weapon": "shotgun_double",
+    "floor": 3
+   },
+   {
+    "weapon": "crossbow_pin",
+    "floor": 3
+   },
+   {
+    "weapon": "revolver_long",
+    "floor": 5
+   },
+   {
+    "weapon": "smg_sweeper",
+    "floor": 6
+   },
+   {
+    "weapon": "rifle_muster",
+    "floor": 7
+   },
+   {
+    "weapon": "sniper_longwatch",
+    "floor": 8
+   },
+   {
+    "weapon": "shotgun_auto",
+    "floor": 9
+   },
+   {
+    "weapon": "mg_belt",
+    "floor": 10
+   },
+   {
+    "weapon": "energy_lamp",
+    "floor": 12
+   },
+   {
+    "item": "charm_hares_foot",
+    "floor": 2
+   },
+   {
+    "item": "charm_rootglass",
+    "floor": 4
+   },
+   {
+    "item": "charm_storm_cup",
+    "floor": 6
+   },
+   {
+    "item": "rare_metal",
+    "n": 2,
+    "price": 90,
+    "floor": 4
+   },
+   {
+    "item": "rootglass",
+    "n": 1,
+    "price": 160,
+    "floor": 8
+   },
+   {
+    "item": "tonic_vigor",
+    "n": 2,
+    "price": 60,
+    "floor": 0
+   },
+   {
+    "item": "medkit",
+    "n": 3,
+    "price": 60,
+    "floor": 0
+   }
+  ]
+ }
+}

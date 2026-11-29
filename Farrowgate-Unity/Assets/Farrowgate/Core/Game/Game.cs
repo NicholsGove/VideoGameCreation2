@@ -65,6 +65,8 @@ namespace Farrowgate
         public string MapKind = "";
         /// On the farm itself (building, farming tools, the workrooms).
         public bool AtFarm => Map is Home;
+        /// The Farrowgate counter the player is being served at ("" anywhere else): set when its door is used, cleared when its panels close.
+        public string Counter = "";
         public int PartySize = 1;                  // scaling hook for co-op; always 1 for now
         public float Clock, UiClock;
         public int Version;                        // bumps whenever state the interface shows has changed
@@ -324,6 +326,7 @@ namespace Farrowgate
         {
             W.day++;
             W.time = DayStart;
+            Services.NewDay(this);
             foreach (var t in W.farm.Values)
             {
                 if (t.crop != "" && t.w) t.g++;
@@ -647,6 +650,7 @@ namespace Farrowgate
             ReturnToPause = false;
             ReturnToTitle = false;
             Panel = null;
+            Counter = "";
             was?.OnClosed();
             worldPaused = Busy && pausedByFlow;
             holdFire = true;
@@ -770,10 +774,10 @@ namespace Farrowgate
             }
         }
 
-        public void OpenShop(string npc, string mode)
+        public void OpenShop(string npc, string mode, ShopDef stock = null)
         {
             if (Busy) return;
-            OpenPanelObject(new ShopPanel(npc, mode));
+            OpenPanelObject(new ShopPanel(npc, mode, stock));
         }
 
         public void OpenDialogue(Npc npc)

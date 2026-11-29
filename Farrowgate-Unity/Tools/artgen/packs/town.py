@@ -875,8 +875,112 @@ def weapon_rack():
 _build_streets = build
 
 
+
+def jetty():
+    """Planks out over the pond, on four posts: the end of it is where a rod is cast."""
+    b = Buf(18, 26)
+    s = Buf(18, 26)
+    for x in (1, 14):                                       # posts, standing in the water
+        s.rect(x, 3, x + 2, 25, WOOD, 2)
+        s.rect(x, 22, x + 2, 25, WOOD, 1)
+    for y in range(2, 22, 3):                               # planks across the walkway
+        s.rect(1, y, 16, y + 1, WOOD, 3 + (y // 3) % 2)
+        s.px(2 + (y * 5) % 12, y, WOOD, 2)
+    s.outline(ramp_override=INK)
+    b.blit(s)
+    return b
+
+
+FISH_ICONS = {
+    'fishing_rod': ["...............k",
+                    "..............ka",
+                    ".............w.a",
+                    "............w..a",
+                    "...........w...a",
+                    "..........w....a",
+                    ".........W.....a",
+                    "........W......a",
+                    ".......W.......a",
+                    "......W........a",
+                    ".....xW........r",
+                    "....xbx........R",
+                    "...xbbx.........",
+                    "..xxx...........",
+                    ".xx.............",
+                    "xx..............",
+                    ],
+    'fish_perch': ["................",
+                   "................",
+                   "................",
+                   "......nN........",
+                   "....NNnNNN......",
+                   "..NNYNyNYNNN..nN",
+                   ".NcNYnYnYnYNNnNn",
+                   ".NNnYnYnYnYnNNNn",
+                   "..yyyyyyyyyyy.nN",
+                   "....yyyyyyy.....",
+                   ".......yy.......",
+                   "................",
+                   "................",
+                   "................",
+                   "................",
+                   "................"],
+    'fish_reedfin': ["................",
+                     "................",
+                     "................",
+                     "................",
+                     "................",
+                     "........vv......",
+                     "...UUUUUUUUUU.vU",
+                     ".UcUuuuuuuuuUUUv",
+                     ".UUuuuuuuuuuuUUv",
+                     "...aaaaaaaaaa.vU",
+                     ".......vv.......",
+                     "................",
+                     "................",
+                     "................",
+                     "................",
+                     "................"],
+    'fish_carp': ["................",
+                  "................",
+                  "................",
+                  ".......bb.......",
+                  ".....BBBBBB.....",
+                  "...BBgBgBgBBB...",
+                  "..BcBgBgBgBgBB.b",
+                  ".BBBBgBgBgBgBBBB",
+                  ".BBBBBgBgBgBBBBB",
+                  "..BBzzzzzzzzBB.b",
+                  "...zzzzzzzzzz...",
+                  ".....zzzzzz.....",
+                  ".......bb.......",
+                  "................",
+                  "................",
+                  "................"],
+    'fish_eel': ["................",
+                 "................",
+                 "................",
+                 "................",
+                 "...........ddd..",
+                 "..........dDDDd.",
+                 ".ddd.....dDd.dD.",
+                 "dcDDd...dDd...d.",
+                 "dDDDDd.dDd......",
+                 ".dDDDDDDd.......",
+                 "..ddDDDd........",
+                 "....ddd.........",
+                 "................",
+                 "................",
+                 "................",
+                 "................"],
+}
+
 def build(pack):
     _build_streets(pack)
     build_buildings(pack)
     pack.prop('target', [target().image(TOWN)], (9, 24))
+    pack.prop('jetty', [jetty().image(TOWN)], (9, 25))
+    from items import tpl
+    for n, rows in FISH_ICONS.items():
+        pack.icon(n, tpl(rows, pad=0))
     pack.prop('weapon_rack', [weapon_rack().image(TOWN)], (12, 22))

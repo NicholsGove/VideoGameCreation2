@@ -141,6 +141,58 @@
    }
   },
   {
+   "id": "alch_tonic",
+   "name": "Glowcap Tonic",
+   "station": "alchemy",
+   "inputs": {
+    "glowcap": 2,
+    "herb": 2
+   },
+   "output": {
+    "id": "tonic_vigor",
+    "n": 1
+   }
+  },
+  {
+   "id": "alch_salve",
+   "name": "Resin Salve x3",
+   "station": "alchemy",
+   "inputs": {
+    "resin": 2,
+    "herb": 1
+   },
+   "output": {
+    "id": "resin_salve",
+    "n": 3
+   }
+  },
+  {
+   "id": "alch_medkit",
+   "name": "Medkit",
+   "station": "alchemy",
+   "inputs": {
+    "herb": 4,
+    "fiber": 1
+   },
+   "output": {
+    "id": "medkit",
+    "n": 1
+   }
+  },
+  {
+   "id": "alch_bandage",
+   "name": "Herb bandages x3",
+   "station": "alchemy",
+   "inputs": {
+    "herb": 3,
+    "fiber": 1
+   },
+   "output": {
+    "id": "bandage",
+    "n": 3
+   }
+  },
+  {
    "id": "forge_melee_harrows_tooth",
    "name": "Forge Harrow's Tooth",
    "station": "forge",

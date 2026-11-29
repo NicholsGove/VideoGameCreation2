@@ -361,19 +361,43 @@ namespace Farrowgate
         readonly List<Entry> entries = new List<Entry>();
         readonly List<ListRow> rows = new List<ListRow>();
 
-        public ShopPanel(string npc, string mode)
+        readonly ShopDef stock;
+
+        /// `npc` names the shop in data/shop.json (Dee's is also her trust);
+        /// `stock`, when given, is a shop made up on the spot (the pedlar's).
+        public ShopPanel(string npc, string mode, ShopDef stock = null)
         {
             this.npc = npc;
             this.mode = mode;
+            this.stock = stock;
             name = "shop";
             if (mode != "shop") tab = "sell";
         }
 
+        ShopDef Def => stock ?? g.Data.shop[npc];
+        bool HasTrust => g.Data.npcs.ContainsKey(npc) && g.W.npc.ContainsKey(npc);
+
         float Discount()
         {
-            var d = g.Data.shop[npc].trustDiscount;
-            if (d.Count == 0) return 0f;
+            var d = Def.trustDiscount;
+            if (d.Count == 0 || !HasTrust) return 0f;
             return d[Math.Min(g.TrustLevel(npc), d.Count - 1)];
+        }
+
+        bool Owns(string weapon)
+        {
+            if (g.P.OwnsWeapon(weapon)) return true;
+            foreach (var m in g.P.melees) if (m.id == weapon) return true;
+            return false;
+        }
+
+        /// What the shop pays for one of an item: its value, raised by what the shop pays over for its type, and by half again when the market wants it today.
+        public int SellPrice(string id)
+        {
+            var def = g.Data.Item(id);
+            float k = Def.sellMult.TryGetValue(def.type, out var m) ? m : 1f;
+            if (Def.wanted && id == Services.WantedToday(g)) k *= 1.5f;
+            return Math.Max(1, Mth.RoundToInt(def.value * k));
         }
 
         int Price(int basePrice) => (int)Math.Ceiling(basePrice * (1f - Discount()));
@@ -388,7 +412,7 @@ namespace Farrowgate
         void Gather()
         {
             var P = g.P;
-            var sdef = g.Data.shop[npc];
+            var sdef = Def;
             entries.Clear();
             rows.Clear();
             switch (tab)
@@ -397,9 +421,10 @@ namespace Farrowgate
                     foreach (var e in sdef.buy)
                     {
                         int price = Price(e.price);
+                        if (e.floor > P.highestFloor) continue;
                         if (!string.IsNullOrEmpty(e.weapon))
                         {
-                            if (P.OwnsWeapon(e.weapon)) continue;
+                            if (Owns(e.weapon)) continue;
                             Add(new Entry { weapon = e.weapon, price = price }, g.Data.weapons[e.weapon].name + "   " + price);
                         }
                         else
@@ -412,17 +437,19 @@ namespace Farrowgate
                 case "sell":
                     foreach (var id in UiText.SortedKeys(P.inv))
                     {
-                        int v = g.Data.Item(id).value;
-                        if (v > 0) Add(new Entry { sell = id, price = v }, g.Data.NameOf(id) + "  x" + P.Count(id) + "   " + v + " each");
+                        var idef = g.Data.Item(id);
+                        if (idef.value <= 0 || !sdef.Buys(id, idef.type)) continue;
+                        int v = SellPrice(id);
+                        Add(new Entry { sell = id, price = v }, g.Data.NameOf(id) + "  x" + P.Count(id) + "   " + v + " each" + (sdef.wanted && id == Services.WantedToday(g) ? "  (wanted)" : ""));
                     }
-                    foreach (var inst in P.bag)
+                    if (sdef.sellGear) foreach (var inst in P.bag)
                     {
                         int v = Gear.Value(g.Data, inst);
                         Add(new Entry { gear = inst, price = v }, GearText.RowName(g, inst) + "   " + v);
                     }
                     break;
                 case "upgrade":
-                    for (int i = 0; i < P.weapons.Count; i++)
+                    for (int i = 0; i < P.weapons.Count && sdef.HasGunUpgrades; i++)
                     {
                         var inst = P.weapons[i];
                         string wname = g.Data.weapons[inst.id].name;
@@ -435,6 +462,7 @@ namespace Farrowgate
                         if (!inst.magazine && sdef.magazine != null) Add(new Entry { up = "magazine", idx = i, cost = sdef.magazine }, wname + ": extended magazine   " + sdef.magazine.tallies);
                     }
                     // melee weapons and worn armor: five steps each
+                    if (!sdef.gearUpgrades) break;
                     var gear = new List<GearInst>(P.melees);
                     foreach (var slot in PlayerState.ArmorSlots)
                         if (P.Worn(slot) != null && slot != "accessory") gear.Add(P.Worn(slot));
@@ -472,7 +500,7 @@ namespace Farrowgate
         string CanUpgrade(Entry e)
         {
             var c = e.cost;
-            if (g.TrustLevel(npc) < c.trust) return "Needs trust level " + c.trust + " with " + g.Data.npcs[npc].name + ". Talk to her each day and help with her request.";
+            if (c.trust > 0 && (!HasTrust || g.TrustLevel(npc) < c.trust)) return "Needs trust level " + c.trust + " with " + (g.Data.npcs.TryGetValue(npc, out var nd) ? nd.name : "the keeper") + ". Talk with them each day and help with their requests.";
             if (g.P.tallies < c.tallies) return "Not enough tallies.";
             if (!g.P.HasAll(c.materials)) return "Missing materials.";
             return "";
@@ -481,7 +509,7 @@ namespace Farrowgate
         public override void Build(Gui ui, int w, int h)
         {
             var P = g.P;
-            var sdef = g.Data.shop[npc];
+            var sdef = Def;
             bool shop = mode == "shop";
             Gather();
             var c = Open(ui, w, h, 400, 16 + 4 + (shop ? Gui.ButtonH + 4 : 0) + 122 + 4 + Gui.ButtonH, shop ? sdef.title : "Shipping bin");
@@ -494,7 +522,10 @@ namespace Farrowgate
             if (shop)
             {
                 float tx = c.x;
-                foreach (var t in new[] { "buy", "sell", "upgrade" })
+                var tabs = new List<string> { "buy" };
+                if (sdef.sells) tabs.Add("sell");
+                if (sdef.HasUpgrades) tabs.Add("upgrade");
+                foreach (var t in tabs)
                 {
                     if (ui.Button(new RectF(tx, y, 56, Gui.ButtonH), UiText.Cap(t), true, false, t == tab ? "button_hover" : "button_disabled")) nextTab = t;
                     tx += 58;
@@ -518,7 +549,9 @@ namespace Farrowgate
                 if (sel.weapon != null)
                 {
                     var def = g.Data.weapons[sel.weapon];
-                    detail = def.name + "\n" + UiText.Cap(def.rarity) + " " + def.cls + "\n\n" + def.desc
+                    if (Gear.Kind(g.Data, sel.weapon) == "melee")
+                        detail = def.name + "\n" + UiText.Cap(def.rarity) + " melee weapon\n\n" + def.desc + "\n\nDamage " + (int)def.damage + "\n\nPrice: " + sel.price + " tallies";
+                    else detail = def.name + "\n" + UiText.Cap(def.rarity) + " " + def.cls + "\n\n" + def.desc
                         + "\n\nDamage " + (int)def.damage + " x" + def.pellets + "   Fire rate " + UiText.F1(def.fireRate) + "/s"
                         + "\nMagazine " + def.magazine + "   Range " + (int)(def.range / 16f)
                         + "\nUses: " + (def.ammo != "" ? g.Data.NameOf(def.ammo) : "no ammunition")
@@ -591,10 +624,12 @@ namespace Farrowgate
                 if (e.weapon != null)
                 {
                     P.AddWeapon(e.weapon);
-                    g.Toast(g.Data.weapons[e.weapon].name + " bought. It is in your second slot: press 2 or " + g.Label(Act.Swap) + ".");
+                    bool melee = Gear.Kind(g.Data, e.weapon) == "melee";
+                    g.Toast(g.Data.weapons[e.weapon].name + " bought. " + (melee ? "Equip it from your inventory." : "It is in your second slot: press 2 or " + g.Label(Act.Swap) + "."));
                 }
                 else P.AddItem(e.item, e.n);
-                g.SetFlag("bought_from_dee");
+                if (npc == "dee") g.SetFlag("bought_from_dee");
+                g.RequestSave();
                 g.Sfx("coin");
             }
             else if (e.gear != null && e.up == "gear")
@@ -607,7 +642,7 @@ namespace Farrowgate
                 P.tallies -= e.cost.tallies;
                 P.Pay(e.cost.materials);
                 e.gear.level++;
-                g.SetFlag("bought_from_dee");
+                if (npc == "dee") g.SetFlag("bought_from_dee");
                 g.Sfx("clean");
                 g.RequestSave();
             }
@@ -636,7 +671,8 @@ namespace Farrowgate
                 if (e.up == "damage") inst.level++;
                 else if (e.up == "barrel") inst.barrel = true;
                 else inst.magazine = true;
-                g.SetFlag("bought_from_dee");
+                if (npc == "dee") g.SetFlag("bought_from_dee");
+                g.RequestSave();
                 g.Sfx("clean");
             }
             g.Changed();
@@ -816,12 +852,14 @@ namespace Farrowgate
         readonly ListState list = new ListState();
         List<RecipeDef> recipes;
         readonly string station, title;
+        readonly int fee;           // tallies a craft, at a bench in town that is not your own
 
-        public CraftPanel(string station = "workbench")
+        public CraftPanel(string station = "workbench", int fee = 0)
         {
             this.station = station;
-            title = station == "forge" ? "The Forge" : "Workbench";
-            name = station == "forge" ? "forge" : "craft";
+            this.fee = Math.Max(0, fee);
+            title = station == "forge" ? "The Forge" : station == "alchemy" ? "The Alchemist's Bench" : "Workbench";
+            name = station == "forge" ? "forge" : station == "alchemy" ? "alchemy" : "craft";
         }
 
         public bool CraftById(string id)
@@ -841,6 +879,7 @@ namespace Farrowgate
             if (r.outId == "_tool_tier" && g.P.toolTier >= r.outN) return "You already have these.";
             if (r.outId == "_anchor" && g.P.anchors >= PlayerState.MaxAnchors) return "You can carry " + PlayerState.MaxAnchors + " anchor stakes.";
             if (r.needFlag != "" && !g.Flag(r.needFlag)) return "Not yet: the keeper whose material this needs is still standing.";
+            if (fee > 0 && g.P.tallies < fee) return "The use of the bench is " + fee + " tallies.";
             return "";
         }
 
@@ -884,6 +923,7 @@ namespace Farrowgate
                     lines.Add("\nMakes " + sel.outN + (sel.rank != "" ? ", rank " + sel.rank : "") + ". " + g.Data.Item(sel.outId).desc);
                     lines.Add("You have " + P.Total(sel.outId) + ".");
                 }
+                if (fee > 0) lines.Add("Use of the bench: " + fee + " tallies.");
                 if (blocked != "") lines.Add("\n" + blocked);
                 ui.r.SetClip(new RectF(dw.x + 3, dw.y + 3, dw.w - 6, dw.h - 6));
                 ui.Para(string.Join("\n", lines), dw.x + 6, dw.y + 5, (int)dw.w - 12, Ink.Text);
@@ -904,6 +944,7 @@ namespace Farrowgate
                 g.Sfx("empty");
                 return;
             }
+            P.tallies -= fee;
             if (r.outId == "_tool_tier") P.toolTier = r.outN;
             else if (r.outId == "_anchor") P.anchors++;
             else if (r.rank != "" && Gear.Kind(g.Data, r.outId) != "")

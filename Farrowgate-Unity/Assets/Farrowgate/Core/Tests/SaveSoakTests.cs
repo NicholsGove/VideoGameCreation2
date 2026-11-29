@@ -24,7 +24,7 @@ namespace Farrowgate
         static void StripNew(JObj p, JObj w)
         {
             foreach (var k in new[] { "powers", "affinities", "endless_best", "builds", "kills", "researched", "raids_held" }) p.Remove(k);
-            foreach (var k in new[] { "next_raid", "last_raid" }) w.Remove(k);
+            foreach (var k in new[] { "next_raid", "last_raid", "town" }) w.Remove(k);
             var npc = w.Obj("npc");
             if (npc != null) foreach (var kv in npc) { var n = (JObj)kv.Value; n.Remove("step"); n.Remove("step_active"); }
             foreach (var list in new[] { "weapons", "melees", "bag" })
@@ -56,6 +56,7 @@ namespace Farrowgate
             Rig.Check(!P.powers.awakened && P.powers.classes.Count == 0 && P.affinities.Count == 0 && P.builds.Count == 0 && P.kills.Count == 0 && P.endlessBest == 0,
                 "and every new system at its start");
             Rig.Check(r2.g.W.nextRaidDay == 0 && r2.g.W.npc["dee"].step == 0, "the farm's new state too");
+            Rig.Check(r2.g.W.town.bank == 0 && r2.g.W.town.active.Count == 0 && r2.g.W.town.read.Count == 0, "and Farrowgate's, with an empty bank account");
             // and it is offered its awakening once its level comes, like a new character
             P.level = 5;
             Rig.Check(r2.g.Powers.AwakeningDue, "an old character is offered the awakening at its level");

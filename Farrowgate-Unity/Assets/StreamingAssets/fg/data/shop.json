@@ -82,6 +82,458 @@
    0.1,
    0.1,
    0.2
+  ],
+  "gear_upgrades": true
+ },
+ "general": {
+  "title": "Farrowgate General Store",
+  "buy": [
+   {
+    "item": "seed_potato",
+    "price": 8
+   },
+   {
+    "item": "seed_sunwheat",
+    "price": 12
+   },
+   {
+    "item": "seed_stitchleaf",
+    "price": 10
+   },
+   {
+    "item": "seed_tallowbean",
+    "price": 18
+   },
+   {
+    "item": "bandage",
+    "price": 16
+   },
+   {
+    "item": "medkit",
+    "price": 48
+   },
+   {
+    "item": "ammo_shell",
+    "price": 24,
+    "n": 6
+   },
+   {
+    "item": "ammo_rifle",
+    "price": 30,
+    "n": 12
+   },
+   {
+    "item": "herb",
+    "price": 15,
+    "n": 3
+   },
+   {
+    "item": "wood",
+    "price": 8,
+    "n": 4
+   }
+  ],
+  "sell_types": [
+   "material",
+   "produce",
+   "consumable",
+   "ammo",
+   "seed"
   ]
+ },
+ "market": {
+  "title": "The Farmers' Market Hall",
+  "buy": [
+   {
+    "item": "seed_potato",
+    "price": 7
+   },
+   {
+    "item": "seed_sunwheat",
+    "price": 11
+   },
+   {
+    "item": "seed_stitchleaf",
+    "price": 9
+   },
+   {
+    "item": "seed_tallowbean",
+    "price": 16
+   }
+  ],
+  "sell_types": [
+   "produce"
+  ],
+  "sell_mult": {
+   "produce": 1.3
+  },
+  "wanted": true
+ },
+ "gunsmith": {
+  "title": "Brannoch's Arms",
+  "buy": [
+   {
+    "item": "ammo_shell",
+    "price": 44,
+    "n": 12
+   },
+   {
+    "item": "ammo_rifle",
+    "price": 54,
+    "n": 24
+   },
+   {
+    "weapon": "pistol_marksman",
+    "price": 300,
+    "floor": 1
+   },
+   {
+    "weapon": "revolver_drover",
+    "price": 340,
+    "floor": 1
+   },
+   {
+    "weapon": "smg_stutter",
+    "price": 380,
+    "floor": 2
+   },
+   {
+    "weapon": "shotgun_double",
+    "price": 420,
+    "floor": 3
+   },
+   {
+    "weapon": "bow_hunting",
+    "price": 180,
+    "floor": 0
+   },
+   {
+    "weapon": "crossbow_pin",
+    "price": 480,
+    "floor": 4
+   },
+   {
+    "weapon": "revolver_long",
+    "price": 720,
+    "floor": 5
+   },
+   {
+    "weapon": "rifle_muster",
+    "price": 760,
+    "floor": 7
+   },
+   {
+    "weapon": "smg_sweeper",
+    "price": 820,
+    "floor": 8
+   },
+   {
+    "weapon": "sniper_longwatch",
+    "price": 900,
+    "floor": 9
+   }
+  ],
+  "upgrades": {
+   "damage": [
+    {
+     "tallies": 140,
+     "scrap": 5,
+     "trust": 0
+    },
+    {
+     "tallies": 360,
+     "scrap": 10,
+     "trust": 0
+    },
+    {
+     "tallies": 700,
+     "scrap": 14,
+     "copper_ore": 6,
+     "trust": 0
+    },
+    {
+     "tallies": 1200,
+     "scrap": 18,
+     "rare_metal": 2,
+     "trust": 0
+    }
+   ],
+   "barrel": {
+    "tallies": 130,
+    "copper_ore": 4,
+    "trust": 0
+   },
+   "magazine": {
+    "tallies": 150,
+    "scrap": 5,
+    "trust": 0
+   }
+  },
+  "sell_types": [
+   "ammo"
+  ]
+ },
+ "blacksmith": {
+  "title": "The Anvil and Ember",
+  "buy": [
+   {
+    "weapon": "melee_machete",
+    "price": 160,
+    "floor": 0
+   },
+   {
+    "weapon": "melee_spade",
+    "price": 240,
+    "floor": 1
+   },
+   {
+    "weapon": "melee_pitchfork",
+    "price": 260,
+    "floor": 2
+   },
+   {
+    "weapon": "melee_sickle",
+    "price": 300,
+    "floor": 3
+   },
+   {
+    "weapon": "melee_sledge",
+    "price": 600,
+    "floor": 6
+   },
+   {
+    "weapon": "melee_sword",
+    "price": 900,
+    "floor": 8
+   },
+   {
+    "item": "copper_ore",
+    "price": 30,
+    "n": 3
+   },
+   {
+    "item": "scrap",
+    "price": 24,
+    "n": 4
+   },
+   {
+    "item": "rare_metal",
+    "price": 90,
+    "floor": 4
+   }
+  ],
+  "gear_upgrades": true,
+  "sell_types": [
+   "material"
+  ],
+  "sell_gear": true
+ },
+ "carpenter": {
+  "title": "Oakhart and Daughters",
+  "buy": [
+   {
+    "item": "wood",
+    "price": 22,
+    "n": 10
+   },
+   {
+    "item": "stone",
+    "price": 22,
+    "n": 10
+   },
+   {
+    "item": "fiber",
+    "price": 24,
+    "n": 5
+   },
+   {
+    "item": "resin",
+    "price": 40,
+    "n": 2,
+    "floor": 4
+   }
+  ],
+  "sell_types": [
+   "material"
+  ]
+ },
+ "tailor": {
+  "title": "Thimble and Thread",
+  "buy": [
+   {
+    "item": "fieldhand_hat",
+    "price": 60
+   },
+   {
+    "item": "fieldhand_jacket",
+    "price": 90
+   },
+   {
+    "item": "fieldhand_gloves",
+    "price": 50
+   },
+   {
+    "item": "fieldhand_legs",
+    "price": 60
+   },
+   {
+    "item": "fieldhand_boots",
+    "price": 60
+   },
+   {
+    "item": "hide",
+    "price": 30,
+    "n": 2
+   },
+   {
+    "item": "fiber",
+    "price": 24,
+    "n": 5
+   }
+  ],
+  "sell_ids": [
+   "hide",
+   "fiber",
+   "sinew",
+   "tessel_silk"
+  ],
+  "sell_gear": true
+ },
+ "jeweller": {
+  "title": "Corwen's Gems",
+  "buy": [
+   {
+    "item": "charm_horseshoe",
+    "price": 150
+   },
+   {
+    "item": "charm_ledger_clip",
+    "price": 150,
+    "floor": 1
+   },
+   {
+    "item": "charm_whetstone",
+    "price": 180,
+    "floor": 2
+   },
+   {
+    "item": "charm_tally_bead",
+    "price": 180,
+    "floor": 3
+   },
+   {
+    "item": "charm_mainspring",
+    "price": 210,
+    "floor": 4
+   },
+   {
+    "item": "charm_hares_foot",
+    "price": 240,
+    "floor": 5
+   },
+   {
+    "item": "charm_stitchleaf",
+    "price": 270,
+    "floor": 6
+   },
+   {
+    "item": "charm_rootglass",
+    "price": 300,
+    "floor": 8
+   },
+   {
+    "item": "charm_bell_shard",
+    "price": 330,
+    "floor": 10
+   },
+   {
+    "item": "charm_storm_cup",
+    "price": 360,
+    "floor": 12
+   }
+  ],
+  "sell_ids": [
+   "rootglass",
+   "tally_bead"
+  ],
+  "sell_gear": true
+ },
+ "alchemist": {
+  "title": "Mother Sorrel's Remedies",
+  "buy": [
+   {
+    "item": "herb",
+    "price": 15,
+    "n": 3
+   },
+   {
+    "item": "glowcap",
+    "price": 30,
+    "n": 2,
+    "floor": 4
+   },
+   {
+    "item": "resin",
+    "price": 40,
+    "n": 2,
+    "floor": 4
+   },
+   {
+    "item": "bandage",
+    "price": 16
+   },
+   {
+    "item": "medkit",
+    "price": 46
+   },
+   {
+    "item": "tonic_vigor",
+    "price": 45,
+    "floor": 4
+   },
+   {
+    "item": "resin_salve",
+    "price": 30,
+    "floor": 4
+   }
+  ],
+  "sell_types": [
+   "material"
+  ],
+  "sell_mult": {
+   "material": 1.15
+  }
+ },
+ "clinic": {
+  "title": "The Farrowgate Clinic",
+  "buy": [
+   {
+    "item": "bandage",
+    "price": 14
+   },
+   {
+    "item": "medkit",
+    "price": 44
+   }
+  ],
+  "sells": false
+ },
+ "fishing": {
+  "title": "The Fishing Hut",
+  "buy": [
+   {
+    "item": "fishing_rod",
+    "price": 60
+   }
+  ],
+  "sell_ids": [
+   "fish_perch",
+   "fish_reedfin",
+   "fish_carp",
+   "fish_eel"
+  ],
+  "sell_mult": {
+   "produce": 1.3
+  }
  }
 }

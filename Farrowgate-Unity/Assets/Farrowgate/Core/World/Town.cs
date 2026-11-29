@@ -42,6 +42,8 @@ namespace Farrowgate
             Streets();
             Gardens();
             Townsfolk();
+            Pond();
+            Pedlar();
             SpawnPlayer(new Vec2((MidX + 1) * T, (H - 4) * T));
         }
 
@@ -64,30 +66,30 @@ namespace Farrowgate
             ("adventure", "guild", "The Adventurers' Guild", "Contracts, ranks and work for anyone who can hold a weapon.", 3, 3, 13, 7, 0.5f, true),
             ("adventure", "bounty", "The Bounty Office", "Wanted: things with too many teeth. Rewards paid on proof.", 16, 3, 23, 7, 0.5f, true),
             ("adventure", "library", "The Hallam Library", "Histories, bestiaries and records of the Cuttings.", 26, 3, 33, 7, 0.5f, false),
-            ("adventure", "academy", "The Academy of the Arts", "Where Knights, Mages and Summoners come to learn.", 3, 10, 11, 13, 0.6f, false),
+            ("adventure", "academy", "The Academy of the Arts", "One lesson a day, for anyone who can pay.", 3, 10, 11, 13, 0.6f, false),
             ("adventure", "alchemist", "Mother Sorrel's Remedies", "Potions, poisons and elixirs. Monster parts bought.", 24, 10, 31, 13, 0.5f, true),
-            ("crafting", "blacksmith", "The Anvil and Ember", "Blades, armour and ore smelted into ingots.", 3, 15, 12, 19, 0.3f, true),
+            ("crafting", "blacksmith", "The Anvil and Ember", "Blades, armour, upgrades, and the forge for hire.", 3, 15, 12, 19, 0.3f, true),
             ("crafting", "gunsmith", "Brannoch's Arms", "Firearms, ammunition and fittings.", 16, 15, 25, 19, 0.5f, true),
-            ("crafting", "carpenter", "Oakhart and Daughters, Carpenters", "Furniture, chests and timber for building.", 3, 21, 12, 26, 0.35f, true),
-            ("crafting", "tailor", "Thimble and Thread", "Clothes, leathers, cloaks and packs.", 16, 21, 25, 26, 0.5f, true),
-            ("crafting", "enchanter", "The Gilded Rune", "Enchantments laid, rerolled and raised.", 3, 30, 12, 36, 0.5f, true),
-            ("crafting", "jeweller", "Corwen's Gems", "Rings, amulets and stones cut for sockets.", 16, 30, 25, 36, 0.5f, true),
-            ("commerce", "general_store", "Farrowgate General Store", "Lanterns, rope, packs, tools and travel food.", 45, 19, 55, 24, 0.5f, true),
+            ("crafting", "carpenter", "Oakhart and Daughters, Carpenters", "Timber, stone and fibre for building.", 3, 21, 12, 26, 0.35f, true),
+            ("crafting", "tailor", "Thimble and Thread", "Work clothes, leathers and hide.", 16, 21, 25, 26, 0.5f, true),
+            ("crafting", "enchanter", "The Gilded Rune", "Enchantments laid on weapons, armour and charms, for a fee.", 3, 30, 12, 36, 0.5f, true),
+            ("crafting", "jeweller", "Corwen's Gems", "Charms and keepsakes, finer ones the deeper you have been.", 16, 30, 25, 36, 0.5f, true),
+            ("commerce", "general_store", "Farrowgate General Store", "Seeds, bandages, ammunition and supplies.", 45, 19, 55, 24, 0.5f, true),
             ("commerce", "bank", "The Farrowgate Bank", "Savings kept safe behind three locks.", 45, 30, 55, 36, 0.5f, false),
-            ("commerce", "market_hall", "The Farmers' Market Hall", "Seeds, saplings, feed and produce, bought and sold.", 37, 36, 43, 42, 0.5f, true),
-            ("commerce", "town_hall", "Farrowgate Town Hall", "The mayor's office, the town's plans and its notices.", 37, 13, 43, 19, 0.5f, false),
+            ("commerce", "market_hall", "The Farmers' Market Hall", "Seeds, and the best price for produce.", 37, 36, 43, 42, 0.5f, true),
+            ("commerce", "town_hall", "Farrowgate Town Hall", "The notice board: every trade in town and its hours.", 37, 13, 43, 19, 0.5f, false),
             ("residential", "tavern", "The Gilded Furrow, Tavern and Inn", "Hot food, rooms by the night, rumours for free.", 45, 4, 55, 13, 0.5f, true),
             ("residential", "house_rose", "Rose House", "The Ashdown family.", 59, 4, 68, 10, 0.5f, true),
             ("residential", "clinic", "The Farrowgate Clinic", "Wounds dressed, ailments treated.", 59, 19, 68, 25, 0.5f, false),
-            ("residential", "post_office", "The Post Office", "Letters, parcels and messages from all over.", 59, 30, 68, 37, 0.5f, true),
+            ("residential", "post_office", "The Post Office", "Parcels sent home to your farm on the evening cart.", 59, 30, 68, 37, 0.5f, true),
             ("residential", "house_oak", "Oak Cottage", "Old Pell lives here.", 45, 43, 50, 49, 0.6f, true),
             ("residential", "house_brook", "Brook House", "The guest house: rooms for travellers.", 51, 43, 55, 49, 0.4f, true),
             ("residential", "house_lark", "Lark Rooms", "Rooms above the lane, let by the week.", 59, 43, 63, 49, 0.5f, true),
             ("residential", "house_ivy", "Ivy Cottage", "The Penhale sisters.", 64, 43, 68, 49, 0.6f, true),
-            ("agri", "stables", "Farrowgate Stables", "Horses kept, fed and shod.", 3, 40, 11, 44, 0.5f, false),
-            ("agri", "greenhouse", "The Glasshouse", "Seedlings raised under glass all year.", 15, 40, 21, 44, 0.5f, false),
+            ("agri", "stables", "Farrowgate Stables", "The town's own horses, kept, fed and shod. None are for hire.", 3, 40, 11, 44, 0.5f, false),
+            ("agri", "greenhouse", "The Glasshouse", "Seedlings raised under glass for the town's fields.", 15, 40, 21, 44, 0.5f, false),
             ("agri", "barn", "The Community Barn", "The town's grain, hay and tools.", 22, 40, 29, 44, 0.5f, false),
-            ("agri", "fishing_hut", "The Fishing Hut", "Rods, bait, and a fair price for a fresh catch.", 32, 48, 34, 51, 0.5f, false),
+            ("agri", "fishing_hut", "The Fishing Hut", "Rods, and a fair price for a fresh catch. Fish off the jetty.", 32, 48, 34, 51, 0.5f, false),
         };
 
         void Layout()
@@ -111,7 +113,7 @@ namespace Farrowgate
             Surface(25, 48, 31, 53, "water");
             foreach (var bd in Buildings) AddPlot(bd.district, bd.x0, bd.y0, bd.x1, bd.y1);
             AddPlot("adventure", 13, 10, 22, 13);                // the training grounds (a yard, not a building)
-            SolidWater(t => false);
+            SolidWater(t => t == Jetty);
         }
 
         void AddPlot(string district, int x0, int y0, int x1, int y1)
@@ -135,13 +137,47 @@ namespace Farrowgate
                 if (x < 17 || x > 18) Solid("fence_h", TileCenter(x, 13) + new Vec2(0, 6), 16f, 4f, -2f);
             foreach (int x in new[] { 15, 18, 21 }) Solid("target", TileCenter(x, 11) + new Vec2(0, 6), 12f, 5f, -2f);
             Solid("weapon_rack", TileCenter(13, 12) + new Vec2(4, 6), 20f, 5f, -2f);
-            Sign("signpost", TileCenter(17, 12) + new Vec2(-6, 6), "The Training Grounds. Targets, a rack of practice arms, and room to swing.");
+            Sign("signpost", TileCenter(17, 12) + new Vec2(-6, 6), "The Training Grounds. Practice dummies that count your damage, and room to swing.");
+            foreach (int x in new[] { 16, 20 }) dummies.Add(AddNow(new TrainingDummy { pos = TileCenter(x, 12) + new Vec2(0, -2) }));
             // hay and a cart by the barn, barrels by the tavern
             Solid("cart", TileCenter(30, 45) + new Vec2(0, 4), 30f, 10f, -3f);
             foreach (var d in new[] { new Vec2i(44, 12), new Vec2i(44, 13) }) Solid("barrel", TileCenter(d) + new Vec2(-4, 4), 10f, 6f, -2f);
         }
 
         public readonly Dictionary<string, TownBuilding> buildings = new Dictionary<string, TownBuilding>();
+        public readonly List<TrainingDummy> dummies = new List<TrainingDummy>();
+
+        /// The jetty's end, over the pond: the one water tile you can stand on.
+        public static readonly Vec2i Jetty = new Vec2i(28, 48);
+        public FishingSpot fishing;
+        public Traveller pedlar;
+
+        /// A jetty out into the pond by the fishing hut, where a rod can be cast.
+        void Pond()
+        {
+            AddDecor("jetty", TileCenter(Jetty) + new Vec2(0, 8), false, true);
+            fishing = AddNow(new FishingSpot { pos = TileCenter(Jetty) });
+        }
+
+        /// The travelling pedlar keeps a stall in the square every few days.
+        void Pedlar()
+        {
+            if (pedlar != null && !pedlar.removed) { if (!Services.MerchantHere(g)) pedlar.Remove(); return; }
+            if (!Services.MerchantHere(g)) return;
+            var look = new Look { gender = 1, build = 1, skin = 3, hair = 7, hairColor = 5, top = 3, topColor = 3, pants = 5, pantsColor = 2, hat = 1, back = 0 };
+            string name = g.Data.services.merchantName;
+            pedlar = AddNow(new Traveller(g, name, look, new List<Vec2> { TileCenter(33, 25) }, new[] { "" }, 0f)
+            {
+                prompt = "Browse " + name + "'s stall",
+                onTalk = p => g.OpenShop("merchant", "shop", Services.MerchantStock(g)),
+            });
+        }
+
+        public override void OnNewDay()
+        {
+            base.OnNewDay();
+            Pedlar();
+        }
 
         /// The town wall: stone all round, towers at the corners and by the gate.
         void Walls()
@@ -246,10 +282,10 @@ namespace Farrowgate
             var lines = new[]
             {
                 new[] { "Fresh bread at the square every morning. Gone by ten.", "The fountain's older than the walls, they say." },
-                new[] { "Busy day. Always a busy day.", "If you're new, the Town Hall's where the work gets handed out." },
+                new[] { "Busy day. Always a busy day.", "If you're new, the Guild on the north side hands out the work." },
                 new[] { "My sister lives on the east lanes. Nicest houses in the outer city.", "Lamps make the place feel safe, don't they?" },
                 new[] { "Hammer, tongs, sparks. You'll hear the smiths before you see them.", "The tailor's measuring tape is older than me." },
-                new[] { "The clinic's on the east side, if you're bleeding. You look like you might be, later.", "Post comes Tuesdays. Or it's meant to." },
+                new[] { "The clinic's on the east side, if you're bleeding. You look like you might be, later.", "The post cart leaves every evening, rain or shine." },
             };
             for (int i = 0; i < routes.Length; i++)
                 AddNow(new Traveller(g, names[i], looks[i], routes[i], lines[i], 24f + i * 3f));

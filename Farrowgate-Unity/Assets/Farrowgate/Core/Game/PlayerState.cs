@@ -558,10 +558,14 @@ namespace Farrowgate
         {
             why = "";
             if (inst == null || inst.curse == "") { why = "It is not cursed."; return false; }
-            if (!g.AtFarm) { why = "Curses are cleansed at the farm."; return false; }
+            bool clinic = !g.AtFarm && g.Counter == "clinic";
+            if (!g.AtFarm && !clinic) { why = "Curses are cleansed at the farm, or at the clinic in Farrowgate."; return false; }
+            int fee = clinic ? Services.Def(g, "clinic")?.fee ?? 0 : 0;
             var cost = Gear.CleanseCost(inst);
             if (!HasAll(cost)) { why = "Cleansing it costs " + g.Powers.CostText(cost) + "."; return false; }
+            if (tallies < fee) { why = "The clinic charges " + fee + " tallies on top of the usual price."; return false; }
             Pay(cost);
+            tallies -= fee;
             inst.curse = "";
             g.Toast("The curse is lifted.");
             g.Changed();

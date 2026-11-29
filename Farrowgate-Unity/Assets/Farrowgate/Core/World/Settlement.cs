@@ -236,10 +236,15 @@ namespace Farrowgate
             sprite.Step(dt);
         }
 
-        public override string Prompt() => "Talk to " + name;
+        /// A traveller who does more than talk (the pedlar at her stall) says so here.
+        public string prompt;
+        public Action<Player> onTalk;
+
+        public override string Prompt() => prompt ?? "Talk to " + name;
 
         public override void Interact(Player p)
         {
+            if (onTalk != null) { onTalk(p); return; }
             int i = (int)(g.Clock * 7f) % lines.Length;
             g.Toast(name + ": " + lines[i]);
         }
@@ -290,8 +295,14 @@ namespace Farrowgate
         public Vec2 DoorAt => pos + new Vec2((door - 0.5f) * (footW - 4f), 6);
 
         public override bool CanInteract() => map.player != null && map.player.pos.DistanceTo(DoorAt) < interactRadius;
-        public override string Prompt() => "Read the sign";
-        public override void Interact(Player p) { g.Toast(title + ". " + about); }
+        /// A building with a trade opens its counter; the rest have a sign to read.
+        public ServiceDef Service => Services.Def(g, key);
+        public override string Prompt() => Service == null ? "Read the sign" : Services.IsOpen(g, Service) ? "Go in" : "Closed";
+        public override void Interact(Player p)
+        {
+            if (Service == null) g.Toast(title + ". " + about);
+            else Services.Open(g, key, title);
+        }
 
         public override void Draw(Frame f)
         {
@@ -307,6 +318,25 @@ namespace Farrowgate
                 f.world.layer = Layers.Fx;
                 f.world.Disc(MathF.Round(x), MathF.Round(y), 2f + k * 3f, 2f + k * 3f, new Rgba(0.85f, 0.85f, 0.85f, 0.5f * (1f - k)));
             }
+        }
+    }
+
+    /// The end of the jetty at the town pond: cast a rod from here.
+    public sealed class FishingSpot : Entity
+    {
+        public FishingSpot()
+        {
+            interactable = true;
+            interactRadius = 20f;
+        }
+
+        public override string Prompt() => Fishing.HasRod(g) ? "Fish" : "Fish (needs a rod)";
+
+        public override void Interact(Player p)
+        {
+            if (!Fishing.HasRod(g)) { g.Toast("You need a fishing rod. Old Finn sells them at the hut by the pond."); return; }
+            if (g.Busy) return;
+            g.OpenPanelObject(new FishingPanel());
         }
     }
 }
