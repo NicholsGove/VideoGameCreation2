@@ -22,6 +22,21 @@ namespace Farrowgate
         public Rgba color;
     }
 
+    /// A gap in one side of the map's edge, in tiles along that side (inclusive).
+    public struct EdgeGap
+    {
+        public char side;               // N, E, S or W
+        public int from, to;
+        public EdgeGap(char side, int from, int to) { this.side = side; this.from = from; this.to = to; }
+    }
+
+    /// Where walking off the map leads.
+    public sealed class MapExit
+    {
+        public RectF area;
+        public string kind, arrive, label;
+    }
+
     public sealed class TileInteraction
     {
         public string prompt;
@@ -89,7 +104,7 @@ namespace Farrowgate
             statuses = new Statuses(this);
         }
 
-        protected void BaseSetup(int w, int h, int inset)
+        protected void BaseSetup(int w, int h, int inset, params EdgeGap[] gaps)
         {
             width = w;
             height = h;
@@ -97,11 +112,58 @@ namespace Farrowgate
             over = new Vec2i[w * h];
             for (int i = 0; i < over.Length; i++) over[i] = new Vec2i(-1, 0);
             float pw = w * T, ph = h * T, m = inset * T;
-            // the edges of the map are solid
-            physics.AddStatic(Collider.Rect(pw * 0.5f, (m - 32) * 0.5f, pw + 64, m + 32, Collider.World, null));
-            physics.AddStatic(Collider.Rect(pw * 0.5f, ph - m + (m + 32) * 0.5f, pw + 64, m + 32, Collider.World, null));
-            physics.AddStatic(Collider.Rect((m - 32) * 0.5f, ph * 0.5f, m + 32, ph + 64, Collider.World, null));
-            physics.AddStatic(Collider.Rect(pw - m + (m + 32) * 0.5f, ph * 0.5f, m + 32, ph + 64, Collider.World, null));
+            // the edges of the map are solid, except where a road leaves it
+            EdgeWall('N', w, gaps, (a, b) => Collider.Rect((a + b) * 0.5f, (m - 32) * 0.5f, b - a, m + 32, Collider.World, null));
+            EdgeWall('S', w, gaps, (a, b) => Collider.Rect((a + b) * 0.5f, ph - m + (m + 32) * 0.5f, b - a, m + 32, Collider.World, null));
+            EdgeWall('W', h, gaps, (a, b) => Collider.Rect((m - 32) * 0.5f, (a + b) * 0.5f, m + 32, b - a, Collider.World, null));
+            EdgeWall('E', h, gaps, (a, b) => Collider.Rect(pw - m + (m + 32) * 0.5f, (a + b) * 0.5f, m + 32, b - a, Collider.World, null));
+        }
+
+        /// One side's wall, in pieces around its gaps. `make` gets the span in pixels.
+        void EdgeWall(char side, int length, EdgeGap[] gaps, Func<float, float, Collider> make)
+        {
+            float start = -32f;
+            var cuts = new List<EdgeGap>();
+            foreach (var gp in gaps) if (gp.side == side) cuts.Add(gp);
+            cuts.Sort((x, y) => x.from.CompareTo(y.from));
+            foreach (var gp in cuts)
+            {
+                float a = gp.from * T;
+                if (a > start) physics.AddStatic(make(start, a));
+                start = (gp.to + 1) * T;
+            }
+            float end = length * T + 32f;
+            if (end > start) physics.AddStatic(make(start, end));
+        }
+
+        /// Ways off this map: walking into one carries the player to `kind`, arriving at `arrive`.
+        public readonly List<MapExit> exits = new List<MapExit>();
+
+        /// A gap in the edge and the way through it, together.
+        protected void ExitThrough(EdgeGap gp, string kind, string arrive, string label)
+        {
+            float a = gp.from * T, b = (gp.to + 1) * T, pw = width * T, ph = height * T;
+            RectF area;
+            switch (gp.side)
+            {
+                case 'N': area = new RectF(a, -64, b - a, 64 + 6); break;
+                case 'S': area = new RectF(a, ph - 6, b - a, 64 + 6); break;
+                case 'W': area = new RectF(-64, a, 64 + 6, b - a); break;
+                default: area = new RectF(pw - 6, a, 64 + 6, b - a); break;
+            }
+            exits.Add(new MapExit { area = area, kind = kind, arrive = arrive, label = label });
+        }
+
+        /// Called each step: a player in an exit walks on to the next map.
+        void CheckExits()
+        {
+            if (player == null || player.dead || g.Busy || exits.Count == 0) return;
+            foreach (var x in exits)
+                if (x.area.Contains(player.pos))
+                {
+                    g.WalkTo(x.kind, x.arrive);
+                    return;
+                }
         }
 
         public void SetGround(int x, int y, string name)
@@ -310,6 +372,7 @@ namespace Farrowgate
             }
             Flush();
             RunDeferred();
+            CheckExits();
         }
 
         /// Apply the spawns and removals queued during the step.

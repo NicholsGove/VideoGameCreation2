@@ -58,7 +58,7 @@ namespace Farrowgate
         public static bool Lay(Game g, GearInst inst, string id, out string why)
         {
             if (!Fits(g, inst, id, out why)) return false;
-            if (g.InRegion) { why = "Enchantments are laid at the table at home."; return false; }
+            if (!g.AtFarm) { why = "Enchantments are laid at the table at home."; return false; }
             var e = Def(g, id);
             if (!g.P.HasAll(e.cost)) { why = e.name + " needs " + g.CostText(e.cost) + "."; return false; }
             g.P.Pay(e.cost);

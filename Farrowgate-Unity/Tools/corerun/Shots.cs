@@ -1,0 +1,128 @@
+// Screenshots without Unity: the game builds its frame as usual, and each
+// frame is written out as data (the camera, the light and every textured
+// rectangle in draw order) for paint.py to turn into a PNG with the same
+// sheets. Close to the real renderer, not identical: use it to look, not to
+// measure.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using Farrowgate;
+
+static class Shots
+{
+    sealed class Shot
+    {
+        public string name, kind, arrive;
+        public float hour;
+        public Func<MapBase, Vec2?> where;
+    }
+
+    static string F(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+
+    public static int Run(IFiles files, IHost host, string outDir)
+    {
+        Directory.CreateDirectory(outDir);
+        var g = new Game(files, host);
+        g.Rnd = new Rng(7);
+        g.SfxEnabled = false;
+        var input = new InputState();
+        void Frames(int n)
+        {
+            for (int i = 0; i < n; i++)
+            {
+                g.StepTick(input);
+                input.ClearPressed();
+            }
+        }
+        g.StartNewGame("Wanderer", g.DefaultLook());
+        for (int i = 0; i < 6 && g.Panel != null; i++) { g.ClosePanel(); Frames(2); }
+        Town T(MapBase m) => (Town)m;
+        var list = new List<Shot>
+        {
+            new Shot { name = "w01_farm_east", kind = "home", arrive = "farm_east", hour = 10 },
+            new Shot { name = "w02_road_west", kind = "road", arrive = "west", hour = 10 },
+            new Shot { name = "w03_road_bridge", kind = "road", arrive = "west", hour = 15, where = m => ((Road)m).bridgeAt + new Vec2(-30, 0) },
+            new Shot { name = "w04_road_meadow", kind = "road", arrive = "west", hour = 9, where = m => m.TileCenter(18, Road.RoadY(18)) },
+            new Shot { name = "w05_road_north", kind = "road", arrive = "north", hour = 18.5f },
+            new Shot { name = "w06_town_gate", kind = "town", arrive = "south_gate", hour = 11 },
+            new Shot { name = "w07_town_square", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).fountainAt + new Vec2(0, 70) },
+            new Shot { name = "w08_town_crafting", kind = "town", arrive = "south_gate", hour = 14, where = m => m.TileCenter(14, 24) },
+            new Shot { name = "w09_town_residential", kind = "town", arrive = "south_gate", hour = 16, where = m => m.TileCenter(57, 18) },
+            new Shot { name = "w10_town_adventure", kind = "town", arrive = "south_gate", hour = 10, where = m => m.TileCenter(Town.MidX, 9) },
+            new Shot { name = "w11_town_agri", kind = "town", arrive = "south_gate", hour = 8, where = m => m.TileCenter(20, 47) },
+            new Shot { name = "w12_town_night", kind = "town", arrive = "south_gate", hour = 23, where = m => T(m).fountainAt + new Vec2(0, 70) },
+        };
+        var frame = new Frame(g.Art);
+        foreach (var s in list)
+        {
+            g.W.time = s.hour;
+            g.WalkTo(s.kind, s.arrive);
+            for (int i = 0; i < 300 && g.Busy; i++) Frames(1);
+            if (s.where != null)
+            {
+                var p = s.where(g.Map);
+                if (p.HasValue) g.Map.player.pos = p.Value;
+            }
+            g.W.time = s.hour;
+            Frames(30);
+            g.BuildFrame(frame, 480, 270);
+            Write(g, frame, Path.Combine(outDir, s.name + ".json"), outDir);
+            Console.WriteLine("shot " + s.name + (g.ProblemCount > 0 ? "  problem: " + g.LastProblem : ""));
+        }
+        return g.ProblemCount == 0 ? 0 : 1;
+    }
+
+    static readonly HashSet<int> rawWritten = new HashSet<int>();
+
+    static void Write(Game g, Frame f, string path, string outDir)
+    {
+        var sb = new StringBuilder();
+        sb.Append("{\"cam\":[").Append(F(f.cam.x)).Append(',').Append(F(f.cam.y)).Append("],");
+        sb.Append("\"ambient\":[").Append(F(f.ambient.r)).Append(',').Append(F(f.ambient.g)).Append(',').Append(F(f.ambient.b)).Append("],");
+        sb.Append("\"clear\":[").Append(F(f.clear.r)).Append(',').Append(F(f.clear.g)).Append(',').Append(F(f.clear.b)).Append("],");
+        var used = new HashSet<int>();
+        void List(string name, RenderList l)
+        {
+            sb.Append('"').Append(name).Append("\":[");
+            bool first = true;
+            foreach (var q in l.quads)
+            {
+                if (q.w <= 0f || q.h <= 0f) continue;
+                used.Add(q.sheet);
+                if (!first) sb.Append(',');
+                first = false;
+                sb.Append('[').Append(q.sheet);
+                foreach (float v in new[] { q.sx, q.sy, q.sw, q.sh, q.x, q.y, q.w, q.h, q.px, q.py, q.rot, q.flipX ? 1 : 0, q.flipY ? 1 : 0,
+                    q.tint.r, q.tint.g, q.tint.b, q.tint.a, q.flash.r, q.flash.g, q.flash.b, q.flash.a })
+                    sb.Append(',').Append(F(v));
+                sb.Append(']');
+            }
+            sb.Append("],");
+        }
+        List("world", f.world);
+        List("lights", f.lights);
+        List("ui", f.ui);
+        sb.Append("\"sheets\":{");
+        bool firstSheet = true;
+        foreach (int id in used)
+        {
+            if (!firstSheet) sb.Append(',');
+            firstSheet = false;
+            string src;
+            if (g.Art.IsGenerated(id))
+            {
+                // pixels the core makes itself (the plain white, the disc, characters): written raw
+                var px = g.Art.GeneratedPixels(id, out int w, out int h);
+                string file = "sheet_" + id + "_" + g.Art.SheetVersion(id) + ".rgba";
+                if (rawWritten.Add(id * 1000 + g.Art.SheetVersion(id)) && px != null) File.WriteAllBytes(Path.Combine(outDir, file), px);
+                src = "raw:" + file + ":" + w + ":" + h;
+            }
+            else src = "art/" + g.Art.SheetName(id) + ".png";
+            sb.Append('"').Append(id).Append("\":\"").Append(src).Append('"');
+        }
+        sb.Append("}}");
+        File.WriteAllText(path, sb.ToString());
+    }
+}

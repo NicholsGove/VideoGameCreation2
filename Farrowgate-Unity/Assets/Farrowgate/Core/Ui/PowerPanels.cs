@@ -349,7 +349,7 @@ namespace Farrowgate
                 ui.Para("The " + view.name + " path always fights with " + elName + ". The element you chose (" + (S.Element(cls) == "" ? "none" : D.elements.TryGetValue(S.Element(cls), out var ch) ? ch.name : S.Element(cls)) + ") comes back if you leave the path.", body.x + 6, y, (int)body.w - 12, Ink.Muted);
                 return;
             }
-            bool home = !g.InRegion;
+            bool home = g.AtFarm;
             foreach (var e in D.elements.Values)
             {
                 bool have = e.isBase || S.attuned.Contains(e.id);
@@ -443,7 +443,7 @@ namespace Farrowgate
             var D = P.D;
             var r = ui.r;
             string cls = S.ActiveClass;
-            bool home = !g.InRegion;
+            bool home = g.AtFarm;
             string cur = S.Path(cls);
             r.Text("Path of your " + D.classes[cls].name + ": " + (cur == "" ? D.classes[cls].name : D.hidden[cur].name), body.x + 6, y, Ink.Text, true);
             y += 13;

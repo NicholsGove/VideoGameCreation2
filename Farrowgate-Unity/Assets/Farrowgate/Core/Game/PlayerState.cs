@@ -540,7 +540,7 @@ namespace Farrowgate
         {
             why = "";
             if (inst == null || inst.affixes.Count == 0 && Ranks.Affixes[(int)inst.rank] == 0) { why = "There is nothing on it to reforge."; return false; }
-            if (g.InRegion) { why = "Reforging is done at the forge at home."; return false; }
+            if (!g.AtFarm) { why = "Reforging is done at the forge at home."; return false; }
             if (!g.W.buildings.Exists(b => b.type == "forge")) { why = "Build a forge first."; return false; }
             var cost = Gear.ReforgeCost(inst);
             if (!HasAll(cost)) { why = "Reforging costs " + g.CostText(cost) + "."; return false; }
@@ -558,7 +558,7 @@ namespace Farrowgate
         {
             why = "";
             if (inst == null || inst.curse == "") { why = "It is not cursed."; return false; }
-            if (g.InRegion) { why = "Curses are cleansed at the farm."; return false; }
+            if (!g.AtFarm) { why = "Curses are cleansed at the farm."; return false; }
             var cost = Gear.CleanseCost(inst);
             if (!HasAll(cost)) { why = "Cleansing it costs " + g.Powers.CostText(cost) + "."; return false; }
             Pay(cost);

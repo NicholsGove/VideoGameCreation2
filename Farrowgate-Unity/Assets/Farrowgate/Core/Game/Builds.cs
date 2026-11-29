@@ -96,8 +96,8 @@ namespace Farrowgate
                 if (!S.Has(kv.Key)) continue;
                 if (kv.Value == S.Element(kv.Key)) continue;
                 var ed = g.Data.powers.elements.TryGetValue(kv.Value, out var e) ? e : null;
-                if (ed != null && (ed.isBase || S.attuned.Contains(kv.Value)) && !g.InRegion) S.element[kv.Key] = kv.Value;
-                else if (g.InRegion) missing.Add("elements are changed at the farm");
+                if (ed != null && (ed.isBase || S.attuned.Contains(kv.Value)) && g.AtFarm) S.element[kv.Key] = kv.Value;
+                else if (!g.AtFarm) missing.Add("elements are changed at the farm");
                 else missing.Add("the element " + kv.Value + " is not attuned");
             }
             foreach (var kv in relics)

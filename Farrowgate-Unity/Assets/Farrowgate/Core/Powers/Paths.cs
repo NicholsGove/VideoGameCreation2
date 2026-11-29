@@ -53,7 +53,7 @@ namespace Farrowgate
         public bool SetPath(string cls, string id, out string why)
         {
             why = "";
-            if (g.InRegion) { why = "A path is chosen at the farm."; return false; }
+            if (!g.AtFarm) { why = "A path is chosen at the farm."; return false; }
             if (id != "" && !PathOpen(id, out why)) return false;
             if (id != "" && D.hidden[id].baseClass != cls) { why = "That path is not this class's."; return false; }
             if (formActive != null) EndForm(true);
@@ -270,7 +270,7 @@ namespace Farrowgate
         {
             why = "";
             if (S.corruption == "") { why = "Nothing to cleanse."; return false; }
-            if (g.InRegion) { why = "Corruption is cleansed at the farm."; return false; }
+            if (!g.AtFarm) { why = "Corruption is cleansed at the farm."; return false; }
             if (!P.HasAll(D.cleanseCost)) { why = "Cleansing costs " + CostText(D.cleanseCost) + "."; return false; }
             P.Pay(D.cleanseCost);
             string was = D.corruptions[S.corruption].name;
@@ -318,7 +318,7 @@ namespace Farrowgate
         {
             why = "";
             if (S.inherit == "") { why = "Nothing learned yet."; return false; }
-            if (g.InRegion) { why = "A respec can only be done at the farm."; return false; }
+            if (!g.AtFarm) { why = "A respec can only be done at the farm."; return false; }
             if (P.Count("tallies") < D.inheritRespec) { why = "It costs " + D.inheritRespec + " tallies."; return false; }
             P.RemoveItem("tallies", D.inheritRespec);
             S.inherit = "";

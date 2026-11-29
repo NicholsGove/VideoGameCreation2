@@ -277,7 +277,8 @@ namespace Farrowgate
             {
                 var soft = new Rgba(0.96f, 0.94f, 0.87f, 0.8f);
                 string hint = g.Label(Act.Inventory) + " pack   " + g.Label(Act.Heal) + " heal   " + g.Label(Act.Dodge) + " roll   " + g.Label(Act.Reload) + " reload   " + g.Label(Act.Melee) + " melee";
-                string hint2 = g.InRegion ? g.Label(Act.Anchor) + " anchor   " + g.Label(Act.Pause) + " pause" : g.Label(Act.Build) + " build   " + g.Label(Act.Pause) + " pause";
+                string hint2 = g.InRegion ? g.Label(Act.Anchor) + " anchor   " + g.Label(Act.Pause) + " pause"
+                    : g.AtFarm ? g.Label(Act.Build) + " build   " + g.Label(Act.Pause) + " pause" : g.Label(Act.Pause) + " pause";
                 Text(w - 5 - art.small.Width(hint2), h - 12, hint2, soft);
                 int hw = art.small.Width(hint);
                 if (w * 0.5f + 70f + hw < w - 4f) Text(w - 5 - hw, h - 22, hint, soft);

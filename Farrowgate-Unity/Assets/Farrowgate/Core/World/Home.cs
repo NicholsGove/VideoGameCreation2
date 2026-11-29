@@ -10,6 +10,9 @@ namespace Farrowgate
     {
         public const int W = 44, H = 32;
         public static readonly Vec2i GateTile = new Vec2i(22, 3);
+        /// The farm track runs out through a gap in the east hedge to the Farrow Road.
+        public const int RoadRow = 16;
+        static readonly EdgeGap EastGap = new EdgeGap('E', RoadRow - 1, RoadRow + 1);
 
         readonly HashSet<Vec2i> reserved = new HashSet<Vec2i>();
         readonly HashSet<Vec2i> paths = new HashSet<Vec2i>();
@@ -26,12 +29,14 @@ namespace Farrowgate
         {
             baseTint = new Rgba(1f, 0.98f, 0.94f);
             raid = new FarmRaid(this);
-            BaseSetup(W, H, 1);
+            BaseSetup(W, H, 1, EastGap);
+            ExitThrough(EastGap, "road", "west", "The Farrow Road");
             Layout();
             foreach (var b in g.W.buildings) Register(b);
             PaintAll();
             Decorate();
             Vec2 spawn = TileCenter(10, 10);
+            if (g.ArriveAt == "farm_east") spawn = TileCenter(W - 3, RoadRow) + new Vec2(0, 4);
             if (g.ArriveFromGate)
             {
                 spawn = TileCenter(GateTile.x, GateTile.y + 2);
@@ -66,6 +71,9 @@ namespace Farrowgate
             PathRect(32, 14, 32, 16);
             PathRect(35, 11, 35, 16);
             PathRect(34, 17, 35, 18);
+            PathRect(36, RoadRow, W - 1, RoadRow);
+            AddNow(new Signpost("signpost", "East: the Farrow Road, to the town of Farrowgate.") { pos = TileCenter(W - 4, RoadRow - 1) + new Vec2(0, 4) });
+            reserved.Add(new Vec2i(W - 4, RoadRow - 1));
             Reserve(19, 1, 25, 5);
             Reserve(26, 1, 31, 5);
             Reserve(30, 11, 34, 14);
@@ -102,7 +110,8 @@ namespace Farrowgate
             for (int x = 0; x < W; x++)
                 for (int y = 0; y < H; y++)
                 {
-                    if (x == 0 || y == 0 || x == W - 1 || y == H - 1) SetGround(x, y, "hedge_" + (Mth.CellHash(x, y) % 3));
+                    bool gap = x == W - 1 && y >= EastGap.from && y <= EastGap.to;
+                    if (!gap && (x == 0 || y == 0 || x == W - 1 || y == H - 1)) SetGround(x, y, "hedge_" + (Mth.CellHash(x, y) % 3));
                     else SetGround(x, y, GroundVariant("grass", x, y));
                     Paint(x, y);
                 }
@@ -184,7 +193,8 @@ namespace Farrowgate
             for (int y = 3; y < H - 2; y += 3)
             {
                 AddDecor("htree_" + (Mth.CellHash(0, y) % 2), TileCenter(0, y) + new Vec2(4, Mth.CellHash(1, y) % 5), Mth.CellHash(2, y) % 2 == 0);
-                AddDecor("htree_" + (Mth.CellHash(5, y) % 2), TileCenter(W - 1, y) + new Vec2(-4, Mth.CellHash(3, y) % 5), Mth.CellHash(4, y) % 2 == 0);
+                if (Math.Abs(y - RoadRow) > 2)
+                    AddDecor("htree_" + (Mth.CellHash(5, y) % 2), TileCenter(W - 1, y) + new Vec2(-4, Mth.CellHash(3, y) % 5), Mth.CellHash(4, y) % 2 == 0);
             }
             // bushes and flowers on free ground
             for (int x = 2; x < W - 2; x++)

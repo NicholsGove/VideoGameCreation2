@@ -59,6 +59,12 @@ namespace Farrowgate
         public MapBase Map;
         public Player Local;
         public bool InRegion, Started, ArriveFromGate;
+        /// Where on the next map the player walks in ("" for its usual spot).
+        public string ArriveAt = "";
+        /// The map in use: "home", "road", "town" or "floor".
+        public string MapKind = "";
+        /// On the farm itself (building, farming tools, the workrooms).
+        public bool AtFarm => Map is Home;
         public int PartySize = 1;                  // scaling hook for co-op; always 1 for now
         public float Clock, UiClock;
         public int Version;                        // bumps whenever state the interface shows has changed
@@ -949,7 +955,17 @@ namespace Farrowgate
             if (!floor) Run = null;
             InRegion = floor;
             P.active = 0;
-            Map = floor ? (MapBase)new Floor(this, Run) : new Home(this);
+            MapKind = floor ? "floor" : kind;
+            switch (kind)
+            {
+                case "road": Map = new Road(this); break;
+                case "town": Map = new Town(this); break;
+                default:
+                    MapKind = floor ? "floor" : "home";
+                    Map = floor ? (MapBase)new Floor(this, Run) : new Home(this);
+                    break;
+            }
+            ArriveAt = "";
             Hud.ClearBoss();
             Changed();
         }
@@ -972,6 +988,26 @@ namespace Farrowgate
             FadeTo(1f, col, 0.4f);
             Then(change);
             FadeTo(0f, col, 0.5f);
+            Then(EndFlow);
+        }
+
+        /// Walk on to the next stretch of the world (the farm, the road, the town):
+        /// a quick dip to dark and the player is there, at the matching edge.
+        public void WalkTo(string kind, string arrive)
+        {
+            if (Busy || P == null) return;
+            Busy = true;
+            pausedByFlow = true;
+            worldPaused = true;
+            var dark = new Rgba(0.09f, 0.07f, 0.11f);
+            FadeTo(1f, dark, 0.22f);
+            Then(() =>
+            {
+                // the new map reads the arrival while it is built; LoadMap clears it after
+                ArriveAt = arrive;
+                LoadMap(kind);
+            });
+            FadeTo(0f, dark, 0.3f);
             Then(EndFlow);
         }
 

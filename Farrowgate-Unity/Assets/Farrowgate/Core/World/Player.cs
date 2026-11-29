@@ -148,7 +148,7 @@ namespace Farrowgate
             var hb = new List<HotSlot>();
             for (int s = 0; s < 2; s++)
                 hb.Add(new HotSlot { kind = S.Gun(s) != null ? "gun" : "empty", slot = s });
-            if (!g.InRegion)
+            if (g.AtFarm)
             {
                 hb.Add(new HotSlot { kind = "tool", id = "hoe" });
                 hb.Add(new HotSlot { kind = "tool", id = "can" });
@@ -419,7 +419,7 @@ namespace Farrowgate
 
         void Actions()
         {
-            if (input.Pressed(Act.Build) && !g.InRegion)
+            if (input.Pressed(Act.Build) && g.AtFarm)
             {
                 buildMode = !buildMode;
                 CancelReload();

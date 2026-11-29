@@ -35,7 +35,7 @@ namespace Farrowgate
             if (!g.Data.enemies.TryGetValue(id, out var d)) { why = "Unknown."; return false; }
             if (g.P.researched.Contains(id)) { why = "Already researched."; return false; }
             if (Kills(g, id) < ResearchKills) { why = "Defeat " + ResearchKills + " to research it (" + Kills(g, id) + " so far)."; return false; }
-            if (g.InRegion) { why = "Research is done at the desk at home."; return false; }
+            if (!g.AtFarm) { why = "Research is done at the desk at home."; return false; }
             if (!g.P.HasAll(ResearchCost(g, d))) { why = "Research costs " + g.CostText(ResearchCost(g, d)) + "."; return false; }
             return true;
         }

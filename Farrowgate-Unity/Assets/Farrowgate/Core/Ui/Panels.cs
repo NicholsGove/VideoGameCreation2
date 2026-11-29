@@ -188,7 +188,7 @@ namespace Farrowgate
         void CleanseButton(Gui ui, GearInst inst, ref float ax, float ay, ref Action after)
         {
             ReforgeButton(ui, inst, ref ax, ay, ref after);
-            if (inst == null || inst.curse == "" || g.InRegion) return;
+            if (inst == null || inst.curse == "" || !g.AtFarm) return;
             const string label = "Cleanse";
             if (ui.Button(new RectF(NextX(ui, label, ref ax), ay, ui.TextButtonWidth(label), Gui.ButtonH), label))
                 after = () => { if (!g.P.Cleanse(inst, out var why)) g.Toast(why); };
