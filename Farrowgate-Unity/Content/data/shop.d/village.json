@@ -1,0 +1,80 @@
+{
+ "glasshouse": {
+  "title": "The Glasshouse",
+  "buy": [
+   {
+    "item": "seed_potato",
+    "n": 5,
+    "price": 34
+   },
+   {
+    "item": "seed_sunwheat",
+    "n": 5,
+    "price": 50
+   },
+   {
+    "item": "seed_stitchleaf",
+    "n": 5,
+    "price": 42
+   },
+   {
+    "item": "seed_tallowbean",
+    "n": 5,
+    "price": 76
+   },
+   {
+    "item": "herb",
+    "n": 3,
+    "price": 12
+   },
+   {
+    "item": "glowcap",
+    "n": 2,
+    "price": 24
+   },
+   {
+    "item": "resin",
+    "n": 2,
+    "price": 34,
+    "trust": 1
+   }
+  ],
+  "sell_types": [
+   "produce"
+  ],
+  "sell_mult": {
+   "produce": 1.15
+  }
+ },
+ "bakery": {
+  "title": "The Hearth Bakery",
+  "buy": [
+   {
+    "item": "bread",
+    "price": 10
+   },
+   {
+    "item": "honey_cake",
+    "price": 20
+   },
+   {
+    "item": "meat_pie",
+    "price": 30
+   },
+   {
+    "item": "bread",
+    "n": 6,
+    "price": 50,
+    "trust": 1
+   }
+  ],
+  "sell_ids": [
+   "sunwheat",
+   "potato",
+   "tallowbean"
+  ],
+  "sell_mult": {
+   "produce": 1.35
+  }
+ }
+}

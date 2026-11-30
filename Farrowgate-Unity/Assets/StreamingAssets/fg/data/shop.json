@@ -83,7 +83,8 @@
    0.1,
    0.2
   ],
-  "gear_upgrades": true
+  "gear_upgrades": true,
+  "stocked": false
  },
  "general": {
   "title": "Farrowgate General Store",
@@ -131,6 +132,23 @@
     "item": "wood",
     "price": 8,
     "n": 4
+   },
+   {
+    "item": "medkit",
+    "n": 3,
+    "price": 120,
+    "flag": "hob_supplier"
+   },
+   {
+    "item": "bandage",
+    "n": 5,
+    "price": 60,
+    "flag": "hob_supplier"
+   },
+   {
+    "item": "tonic_vigor",
+    "price": 44,
+    "trust": 2
    }
   ],
   "sell_types": [
@@ -159,6 +177,30 @@
    {
     "item": "seed_tallowbean",
     "price": 16
+   },
+   {
+    "item": "seed_potato",
+    "n": 5,
+    "price": 30,
+    "flag": "town_market"
+   },
+   {
+    "item": "seed_sunwheat",
+    "n": 5,
+    "price": 48,
+    "flag": "town_market"
+   },
+   {
+    "item": "seed_stitchleaf",
+    "n": 5,
+    "price": 40,
+    "flag": "town_market"
+   },
+   {
+    "item": "seed_tallowbean",
+    "n": 5,
+    "price": 70,
+    "flag": "town_market"
    }
   ],
   "sell_types": [
@@ -231,6 +273,18 @@
     "weapon": "sniper_longwatch",
     "price": 900,
     "floor": 9
+   },
+   {
+    "item": "ammo_shell",
+    "n": 20,
+    "price": 120,
+    "trust": 1
+   },
+   {
+    "item": "ammo_rifle",
+    "n": 40,
+    "price": 150,
+    "trust": 2
    }
   ],
   "upgrades": {
@@ -320,6 +374,12 @@
     "item": "rare_metal",
     "price": 90,
     "floor": 4
+   },
+   {
+    "item": "rare_metal",
+    "price": 75,
+    "trust": 2,
+    "stock": 2
    }
   ],
   "gear_upgrades": true,
@@ -351,6 +411,18 @@
     "price": 40,
     "n": 2,
     "floor": 4
+   },
+   {
+    "item": "resin",
+    "n": 2,
+    "price": 34,
+    "trust": 1
+   },
+   {
+    "item": "wood",
+    "n": 40,
+    "price": 70,
+    "trust": 2
    }
   ],
   "sell_types": [
@@ -389,6 +461,12 @@
     "item": "fiber",
     "price": 24,
     "n": 5
+   },
+   {
+    "item": "hide",
+    "n": 4,
+    "price": 100,
+    "trust": 1
    }
   ],
   "sell_ids": [
@@ -450,6 +528,12 @@
     "item": "charm_storm_cup",
     "price": 360,
     "floor": 12
+   },
+   {
+    "item": "charm_rootglass",
+    "price": 280,
+    "trust": 2,
+    "level": 8
    }
   ],
   "sell_ids": [
@@ -495,6 +579,12 @@
     "item": "resin_salve",
     "price": 30,
     "floor": 4
+   },
+   {
+    "item": "glowcap",
+    "n": 2,
+    "price": 26,
+    "trust": 1
    }
   ],
   "sell_types": [
@@ -524,6 +614,12 @@
    {
     "item": "fishing_rod",
     "price": 60
+   },
+   {
+    "item": "fish_eel",
+    "n": 2,
+    "price": 80,
+    "trust": 2
    }
   ],
   "sell_ids": [
@@ -1384,6 +1480,84 @@
   ],
   "sell_mult": {
    "produce": 1.15
+  }
+ },
+ "glasshouse": {
+  "title": "The Glasshouse",
+  "buy": [
+   {
+    "item": "seed_potato",
+    "n": 5,
+    "price": 34
+   },
+   {
+    "item": "seed_sunwheat",
+    "n": 5,
+    "price": 50
+   },
+   {
+    "item": "seed_stitchleaf",
+    "n": 5,
+    "price": 42
+   },
+   {
+    "item": "seed_tallowbean",
+    "n": 5,
+    "price": 76
+   },
+   {
+    "item": "herb",
+    "n": 3,
+    "price": 12
+   },
+   {
+    "item": "glowcap",
+    "n": 2,
+    "price": 24
+   },
+   {
+    "item": "resin",
+    "n": 2,
+    "price": 34,
+    "trust": 1
+   }
+  ],
+  "sell_types": [
+   "produce"
+  ],
+  "sell_mult": {
+   "produce": 1.15
+  }
+ },
+ "bakery": {
+  "title": "The Hearth Bakery",
+  "buy": [
+   {
+    "item": "bread",
+    "price": 10
+   },
+   {
+    "item": "honey_cake",
+    "price": 20
+   },
+   {
+    "item": "meat_pie",
+    "price": 30
+   },
+   {
+    "item": "bread",
+    "n": 6,
+    "price": 50,
+    "trust": 1
+   }
+  ],
+  "sell_ids": [
+   "sunwheat",
+   "potato",
+   "tallowbean"
+  ],
+  "sell_mult": {
+   "produce": 1.35
   }
  }
 }

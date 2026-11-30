@@ -1,0 +1,61 @@
+{
+ "recipes": [
+  {
+   "id": "smelt_rare_metal",
+   "name": "Smelt rare metal",
+   "station": "forge",
+   "need_flag": "recipe_smelt",
+   "inputs": {
+    "copper_ore": 5,
+    "scrap": 3,
+    "wood": 4
+   },
+   "output": {
+    "id": "rare_metal",
+    "n": 1
+   }
+  },
+  {
+   "id": "alch_tonic_double",
+   "name": "Mother Sorrel's tonic x2",
+   "station": "alchemy",
+   "need_flag": "recipe_sorrel",
+   "inputs": {
+    "glowcap": 3,
+    "herb": 2,
+    "resin": 1
+   },
+   "output": {
+    "id": "tonic_vigor",
+    "n": 2
+   }
+  },
+  {
+   "id": "ammo_shell_fine",
+   "name": "Brannoch casings x12",
+   "station": "workbench",
+   "need_flag": "recipe_casings",
+   "inputs": {
+    "scrap": 2,
+    "copper_ore": 1
+   },
+   "output": {
+    "id": "ammo_shell",
+    "n": 12
+   }
+  },
+  {
+   "id": "bake_bread",
+   "name": "Farrowgate loaves x2",
+   "station": "workbench",
+   "need_flag": "recipe_bread",
+   "inputs": {
+    "sunwheat": 2
+   },
+   "output": {
+    "id": "bread",
+    "n": 2
+   }
+  }
+ ]
+}

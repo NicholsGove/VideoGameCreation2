@@ -21,6 +21,8 @@ namespace Farrowgate
         public int reforge, royalAccount, price;
         public float lessonMult = 1f;
         public bool respec;
+        /// A flag the trade waits for (a building the town restores, a baker who moves in).
+        public string needFlag = "";
     }
 
     /// A travelling merchant who keeps a stall on certain days.
@@ -91,6 +93,10 @@ namespace Farrowgate
         public MerchantDef royalMerchant = new MerchantDef(), curios = new MerchantDef();
         public AuctionDef auction = new AuctionDef();
         public ArenaDef arena = new ArenaDef();
+        /// Village development: the Town Hall's projects and the town's regard.
+        public readonly List<ProjectDef> projects = new List<ProjectDef>();
+        public readonly List<int> repThresholds = new List<int>();
+        public readonly List<string> repNames = new List<string>();
 
         public static ServiceData FromJson(JObj o, List<string> problems)
         {
@@ -106,7 +112,7 @@ namespace Farrowgate
                         board = s.Str("board"), line = s.Str("line"), fee = s.Int("fee"), stationFee = s.Int("station_fee"),
                         room = s.Int("room"), meal = s.Int("meal"),
                         reforge = s.Int("reforge"), royalAccount = s.Int("royal_account"), price = s.Int("price"),
-                        lessonMult = s.Float("lesson_mult", 1f), respec = s.Bool("respec"),
+                        lessonMult = s.Float("lesson_mult", 1f), respec = s.Bool("respec"), needFlag = s.Str("need_flag"),
                     };
                     var open = s.Arr("open");
                     if (open != null && open.Count == 2) { def.from = open.Float(0); def.to = open.Float(1); }
@@ -165,6 +171,15 @@ namespace Farrowgate
                 d.arena.reward = ar.Int("reward", 180);
                 d.arena.xp = ar.Int("xp", 60);
             }
+            foreach (var p in o.ArrOrNew("projects"))
+                if (p is JObj po && po.Str("id") != "") d.projects.Add(ProjectDef.FromJson(po));
+            var rep = o.Obj("reputation");
+            if (rep != null)
+            {
+                foreach (var x in rep.ArrOrNew("thresholds")) d.repThresholds.Add((int)Math.Round((double)x));
+                foreach (var x in rep.ArrOrNew("names")) d.repNames.Add((string)x);
+            }
+            if (d.repThresholds.Count == 0) d.repThresholds.Add(0);
             var me = o.Obj("merchant");
             if (me != null)
             {
@@ -181,7 +196,8 @@ namespace Farrowgate
 
     public static partial class Services
     {
-        public static ServiceDef Def(Game g, string key) => g.Data.services.services.TryGetValue(key, out var d) ? d : null;
+        /// A trade by its key: null for none, and for one still waiting on its flag (the glasshouse before it is restored).
+        public static ServiceDef Def(Game g, string key) => g.Data.services.services.TryGetValue(key, out var d) && (d.needFlag == "" || g.W == null || g.Flag(d.needFlag)) ? d : null;
 
         public static bool IsOpen(Game g, ServiceDef d)
         {
@@ -229,6 +245,7 @@ namespace Farrowgate
                     {
                         string want = WantedToday(g);
                         if (want != "") text += "\n\nWanted today: " + g.Data.NameOf(want) + ", paid at half again its usual price.";
+                        text += "\n" + Economy.LarderWords(g);
                     }
                     break;
                 case "bank":
@@ -241,6 +258,11 @@ namespace Farrowgate
                     break;
                 case "notices":
                     b.Add(new MenuButton("Read the notices", () => g.OpenPanelObject(NoticeBoard(g, Settlements.MapOf(d.id)))));
+                    if (Settlements.MapOf(d.id) == "town" && g.Data.services.projects.Count > 0)
+                    {
+                        b.Add(new MenuButton("Town projects", () => g.OpenPanelObject(new ProjectsPanel())));
+                        text += "\n\nFarrowgate thinks of you as: " + Development.LevelName(g, Development.Level(g)) + ".";
+                    }
                     break;
                 case "contracts":
                     b.Add(new MenuButton(g.Data.services.boards.TryGetValue(d.board, out var bd) ? bd.title : "The board", () => g.OpenPanelObject(new ContractsPanel(d.board))));
@@ -280,7 +302,7 @@ namespace Farrowgate
                     break;
                 case "inn":
                     b.Add(new MenuButton("Rent a room (" + d.room + ")", () => RentRoom(g, d)));
-                    b.Add(new MenuButton("Hot meal (" + d.meal + ")", () => { Meal(g, d); g.ClosePanel(); }));
+                    b.Add(new MenuButton("Hot meal (" + MealPrice(g, d) + ")", () => { Meal(g, d); g.ClosePanel(); }));
                     b.Add(new MenuButton("Listen to the talk", () => { g.ClosePanel(); g.Toast(Rumour(g)); }));
                     break;
                 case "clinic":
@@ -314,7 +336,8 @@ namespace Farrowgate
                 lines.Add(bd.title + ": " + Hours(d) + (IsOpen(g, d) ? "" : " (closed now)"));
             }
             if (MerchantHere(g)) lines.Add("\n" + g.Data.services.merchantName + " has a stall in the square today.");
-            else lines.Add("\n" + g.Data.services.merchantName + " comes to the square every " + g.Data.services.merchantEvery + " days; next on day " + NextMerchantDay(g) + ".");
+            else lines.Add("\n" + g.Data.services.merchantName + " comes to the square every " + MerchantEvery(g) + " days; next on day " + NextMerchantDay(g) + ".");
+            lines.Add(Economy.LarderWords(g));
             return new MenuPanel
             {
                 title = "Notices", text = string.Join("\n", lines), width = 340, buttonWidth = 90,
@@ -345,6 +368,7 @@ namespace Farrowgate
         public static void NewDay(Game g)
         {
             Contracts.RankFlags(g);
+            Economy.NewDay(g);
             var t = g.W.town;
             if (t.interestDay >= g.W.day) return;
             t.interestDay = g.W.day;
@@ -430,10 +454,15 @@ namespace Farrowgate
             g.Sleep();
         }
 
+        /// A meal's price follows Farrowgate's larder (the capital's kitchens buy from further afield).
+        public static int MealPrice(Game g, ServiceDef d) =>
+            Settlements.MapOf(d.id) == "town" ? Math.Max(1, Mth.RoundToInt(d.meal * Economy.FoodBuyMult(g))) : d.meal;
+
         public static bool Meal(Game g, ServiceDef d)
         {
-            if (g.P.tallies < d.meal) { g.Toast("A meal is " + d.meal + " tallies."); return false; }
-            g.P.tallies -= d.meal;
+            int price = MealPrice(g, d);
+            if (g.P.tallies < price) { g.Toast("A meal is " + price + " tallies."); return false; }
+            g.P.tallies -= price;
             g.P.hp = g.P.MaxHp();
             g.Sfx("pickup");
             g.Toast("Stew, bread and a pint. You feel whole again.");
@@ -481,11 +510,15 @@ namespace Farrowgate
 
         // ------------------------------------------------------------ the pedlar
 
-        public static bool MerchantHere(Game g) => g.W.day % g.Data.services.merchantEvery == 0;
+        /// The pedlar comes more often, with more to sell, once the town has brought the traders in.
+        public static int MerchantEvery(Game g) => Development.Done(g, "traders") ? Math.Max(1, g.Data.services.merchantEvery - 1) : g.Data.services.merchantEvery;
+        public static int MerchantCount(Game g) => g.Data.services.merchantCount + (Development.Done(g, "traders") ? 2 : 0);
+
+        public static bool MerchantHere(Game g) => g.W.day % MerchantEvery(g) == 0;
 
         public static int NextMerchantDay(Game g)
         {
-            int e = g.Data.services.merchantEvery;
+            int e = MerchantEvery(g);
             return (g.W.day / e + 1) * e;
         }
 
@@ -503,7 +536,7 @@ namespace Farrowgate
                 int j = rng.Int(i + 1);
                 var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
             }
-            for (int i = 0; i < pool.Count && s.buy.Count < sd.merchantCount; i++)
+            for (int i = 0; i < pool.Count && s.buy.Count < MerchantCount(g); i++)
             {
                 var e = pool[i];
                 int basis = e.price > 0 ? e.price : e.weapon != "" ? g.Data.weapons[e.weapon].price : g.Data.Item(e.item).value * 3;

@@ -18,6 +18,7 @@ static class Shots
         public float hour;
         public Func<MapBase, Vec2?> where;
         public Action<Game> then, last;        // after arriving (open a counter); just before the picture is taken
+        public Action<Game> before;            // before the map is built (what the town has grown into)
         public int day;
     }
 
@@ -117,11 +118,40 @@ static class Shots
             new Shot { name = "c10_crown_bank", kind = "interior:crown_bank", arrive = "door", hour = 12 },
             new Shot { name = "c11_mansion", kind = "interior:mansion_valcourt", arrive = "door", hour = 16 },
             new Shot { name = "c12_arena", kind = "capital", arrive = "gate", hour = 17, where = m => m.TileCenter(29, 50) },
+            // Phase 7: the economy, the keepers and Farrowgate as it grows
+            new Shot { name = "e01_shop_stock", kind = "town", arrive = "south_gate", hour = 12, day = 9, where = m => T(m).buildings["general_store"].DoorAt + new Vec2(0, 8),
+                then = gm => { gm.P.tallies = 900; var sp = new ShopPanel("general", "shop") { g = gm }; for (int k = 0; k < 10; k++) sp.Trade(sp.IndexOf("seed_potato"), 1); gm.OpenPanelObject(new ShopPanel("general", "shop")); } },
+            new Shot { name = "e02_market_glut", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).buildings["market_hall"].DoorAt + new Vec2(0, 8),
+                then = gm => { gm.P.AddItem("potato", 70); var sp = new ShopPanel("market", "shop") { g = gm }; sp.SetTab("sell"); gm.W.town.glut["town|potato"] = 30; var o = new ShopPanel("market", "shop"); o.SetTab("sell"); gm.OpenPanelObject(o); } },
+            new Shot { name = "e03_projects", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).buildings["town_hall"].DoorAt + new Vec2(0, 8),
+                then = gm => { gm.P.AddItem("wood", 12); gm.P.tallies = 2000; Development.Give(gm, Development.Def(gm, "market"), out _); gm.OpenPanelObject(new ProjectsPanel()); } },
+            new Shot { name = "e04_building_site", kind = "town", arrive = "south_gate", hour = 15, where = m => m.TileCenter(56, 51) },
+            new Shot { name = "e05_gift", kind = "town", arrive = "south_gate", hour = 13, where = m => m.TileCenter(Town.MidX, 31),
+                then = gm => { gm.P.AddItem("honey_cake", 2); gm.P.AddItem("rare_metal", 1); gm.OpenPanelObject(new GiftPanel(((Town)gm.Map).people.Find(n => n.npcId == "hob"))); } },
+            new Shot { name = "e06_forest_beasts", kind = "forest", arrive = "south", hour = 21.5f, where = m => m.TileCenter(Forest.PathX(48), 48),
+                before = gm => { gm.W.town.projects.Add("market"); gm.W.town.projects.Add("glasshouse"); gm.SetFlag("town_market"); gm.SetFlag("town_glasshouse"); },
+                last = gm => { var input = new InputState(); for (int k = 0; k < 900 && gm.Map.CountGroup(Forest.BeastGroup) < 2; k++) gm.StepTick(input); gm.P.hp = gm.P.MaxHp(); gm.StepTick(input);
+                    int n = 0; foreach (var e in gm.Map.Group(Forest.BeastGroup)) e.pos = gm.Map.player.pos + new Vec2(n++ == 0 ? 70 : -80, -30); for (int k = 0; k < 40; k++) { gm.StepTick(input); gm.P.hp = gm.P.MaxHp(); } } },
+            new Shot { name = "e07_glasshouse_counter", kind = "interior:greenhouse", arrive = "door", hour = 10,
+                then = gm => { var k = ((Interior)gm.Map).Keeper(); if (k != null) { gm.Map.player.pos = k.pos + new Vec2(0, 20); k.Interact(gm.Map.player); } } },
+            new Shot { name = "e08_grown_cottages", kind = "town", arrive = "south_gate", hour = 10, where = m => m.TileCenter(56, 52),
+                before = gm => { foreach (var p in gm.Data.services.projects) { gm.W.town.projects.Add(p.id); gm.SetFlag(Development.Flag(p.id)); } gm.SetFlag("gwen_timber"); } },
+            new Shot { name = "e09_grown_stalls", kind = "town", arrive = "south_gate", hour = 11, where = m => m.TileCenter(31, 38) },
+            new Shot { name = "e10_grown_square", kind = "town", arrive = "south_gate", hour = 12, where = m => T(m).fountainAt + new Vec2(0, 40) },
+            new Shot { name = "e11_grown_fields", kind = "town", arrive = "south_gate", hour = 9, where = m => m.TileCenter(14, 49) },
+            new Shot { name = "e12_grown_gate_night", kind = "town", arrive = "south_gate", hour = 22, where = m => T(m).gateAt + new Vec2(0, -70) },
+            new Shot { name = "e13_bakery", kind = "interior:bakery", arrive = "door", hour = 8 },
+            new Shot { name = "e14_bakery_counter", kind = "interior:bakery", arrive = "door", hour = 9,
+                then = gm => { var k = ((Interior)gm.Map).Keeper(); if (k != null) { gm.Map.player.pos = k.pos + new Vec2(0, 20); k.Interact(gm.Map.player); } } },
+            new Shot { name = "e15_forest_warden", kind = "forest", arrive = "south", hour = 10, where = m => m.TileCenter(Forest.PathX(54), 54) },
         };
         var frame = new Frame(g.Art);
+        string only = Environment.GetEnvironmentVariable("FG_SHOTS") ?? "";
         foreach (var s in list)
         {
+            if (only != "" && !s.name.StartsWith(only)) continue;
             if (g.Panel != null) g.ClosePanel();
+            s.before?.Invoke(g);
             if (s.day > 0) g.W.day = s.day;
             g.W.time = s.hour;
             g.WalkTo(s.kind, s.arrive);

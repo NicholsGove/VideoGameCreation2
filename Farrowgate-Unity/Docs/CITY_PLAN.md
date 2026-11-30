@@ -48,7 +48,7 @@ The brief is the "Village, Outer City & Inner City Expansion" prompt. This file 
 | 4 | House interiors, named residents with homes, jobs, schedules, path-finding and dialogue | Done |
 | 5 | The Northern Forest, the Golden Gates, their guards and the "Prove Your Worth" quest, with the gates opening | Done |
 | 6 | The Grand Capital: its districts, upgraded services, the palace (closed until the story allows) | Done |
-| 7 | Economy: restocking, supply and demand, merchant relationships, and village development | |
+| 7 | Economy: restocking, supply and demand, merchant relationships, and village development | Done |
 | 8 | Saves for all of it, resuming where the player was, performance and a full test pass | |
 
 Every phase ends with the full test run, screenshots looked at, and a note here of what was done and what was not.
@@ -294,3 +294,59 @@ Through the open Golden Gates is the Grand Capital (`World/Capital.cs`, 72x64 ti
   - **The auction house is single-player.** Its bidders are the capital's traders; there are no other players.
   - **Mounts** (planned since Phase 3). The capital has no stables.
   - **Not tried in the Unity editor or a built copy** (the licence).
+
+## Phase 7 record (30 November 2026)
+
+The economy behind every counter, the keepers as people the player gets to know, and Farrowgate growing with what the player puts into it.
+
+- **Stock and restocking** (`Game/Economy.cs`):
+  - Every keeper holds so many of each thing, worked out from its price: about a dozen of cheap things, a few of dear ones, and one at a time of the rarest. Data can set its own number (`stock`).
+  - A quarter of a shelf comes back each morning; a lone rare thing every other morning. Sold out, the shelf says so.
+  - The pedlar's, the royal merchant's and the curios stalls hold a few of each, for their day only.
+  - Weapons are as before (gone from the shelf once owned). Dee's bench never runs out (`"stocked": false`), as before.
+  - The shop list shows how many are left; the detail says when more comes in.
+- **Supply and demand:**
+  - What is sold in a settlement piles up there. Past what its market takes in a day (more of cheap things, fewer of dear ones), each more fetches less, down to half. The glut halves each night.
+  - Farrowgate and the capital are separate markets, so selling in one does not lower prices in the other.
+  - The shop says when the market has plenty, and what selling the whole stack comes to.
+  - The farm's shipping bin pays the value as it always has, however much goes in.
+- **The larder** (agricultural shortages):
+  - Farrowgate's food settles each day toward what its own fields give that week. Most weeks are fair; now and then one is poor (a shortage) or good. The first week is always fair.
+  - Produce sold in Farrowgate fills the larder. Short of food: food costs up to 30% more (the inn's meal, the bakery) and produce fetches up to 25% more. With plenty, the other way about.
+  - The Market Hall's keeper and the notice board say how the larder stands and how the week's harvest is. The capital's prices do not follow it.
+- **Keepers** (merchant relationships, on the existing trust system):
+  - Every counter knows its keeper. Their trust takes up to 12% off their prices and adds up to 8% to what they pay.
+  - Custom: every 120 tallies spent at a keeper's counter is a point of their trust, two a day at most.
+  - Gifts: anyone can be given one thing a day from the pack ("Give a gift" in the talk). What they love is worth three trust, what they like two, anything else one. Every person in the game has their own loves and likes.
+  - Kept back for friends (exclusive stock): some things are only offered at a keeper's trust (Bram's rare metal before the floors would sell it, Mother Sorrel's glowcaps, Nessa's ammunition by the crate, the jeweller's rootglass charm at level 8, Old Finn's eels), and some only after a request.
+  - Requests (on the existing request chain): Bram teaches smelting rare metal at any forge; Mother Sorrel a double tonic; Nessa twice the shells from the same metal; Bryony the baker bread from sunwheat. Hob opens his bulk packs; Gwen draws the plans for the cottages; Ada and Old Finn pay well. Shown with a star in the shop list: kept back for you.
+- **Village development** (`Game/Development.cs`, `data/services.d/development.json`):
+  - The Town Hall's keeper has a new button, "Town projects". Each project wants money and materials, given a little at a time from the pack and the purse. A finished project sets a flag (`town_<id>`) and shows in the world.
+  - Reputation comes from projects, from requests done for Farrowgate's people and from contracts at its boards: Newcomer, Familiar Face, Friend of Farrowgate, Respected, Pillar of Farrowgate. It opens later projects, and the town's shops carry more as it grows.
+  - The projects and what each does:
+
+| Project | Needs | What it does |
+|---|---|---|
+| Expand the Market | 300, wood, stone | Four new stalls south-west of the square (ground kept for them before, with a sign); the Market Hall sells seed by the bundle |
+| Restore the Glasshouse | 250, wood, fiber, stone | The Glasshouse (shut before, with a sign) trades: Mae sells seed bundles, herbs and glowcaps, and buys produce |
+| Widen the Community Fields | reputation 1; 200, seed, wood | The fields reach the track, planted, with a scarecrow and hay; the larder settles higher every week |
+| Man the Walls | reputation 1; 400, stone, copper, scrap | Braziers at both gates and the town watch on the avenue; raids on the farm come three nights later each time |
+| Clear the Northern Forest | reputation 1; 10 beasts and 100 | From dusk, hogs and rooks roam the forest until ten are slain; then a warden keeps the trail and two more forage spots grow by it |
+| Bring in the Traders | reputation 2, after the market; 800, produce | The pedlar comes every two days instead of three, with two more things to sell; the traders' wagon waits inside the south gate |
+| Build New Cottages | reputation 2, after Gwen's request; 1200, wood, stone, fiber | Two cottages and the Hearth Bakery on the building site by the south-east wall; four new people move in: Bryony the baker (her own counter), Cal and Juniper Reed, and Ned the lamplighter |
+| Brighten Farrowgate | reputation 3, after the cottages; 600, stitchleaf, herbs, glowcaps | Flower beds along the avenues, banners at both gates, more planters round the fountain |
+
+- **New content:** the bakery's bread, honey cake and hearth pie (food, healing); four recipes; the Glasshouse's and the bakery's shops; three buildings with rooms; four residents. Art in `Tools/artgen/packs/village.py` (the three buildings, timber and stone piles, crop rows, a scarecrow, Farrowgate's banner, three food icons).
+- **Saved:** stock bought, gluts, the larder, projects, what was given, the beasts slain (`TownState`); each person's gift day and custom (`NpcState`). An older save loads with full shelves, a steady larder and no projects.
+- **Changes to existing behaviour:**
+  - Shops run out and restock, prices follow the market, the larder and the keeper's trust. Dee's bench and the shipping bin are unchanged.
+  - The inn's meal follows the larder.
+  - The forest is no longer always calm: beasts come at night while the town's project to clear them is open (from reputation 1).
+  - Two existing tests changed: the town's building test expects the three new buildings to wait for their project, and the townsfolk test reads a trade from the data rather than through its flag.
+- **Tests:** `Tests/EconomyTests.cs`, 6 tests (stock, demand, the larder, keepers, requests, and every project finished into the world and kept in the save). Result: 171 tests and 106 smoke checks pass through `Tools/corerun`. Pictures (shots e01 to e15) were looked at, and two layout faults they showed were fixed (the new stalls against the barn's roof, sparse crops).
+- **Not yet:**
+  - **Buying does not raise prices.** Demand works on what the player sells; buying a shelf bare only empties it until the restock.
+  - **NPC-to-NPC trade** (keepers restocking from each other, or from the farm) is not simulated.
+  - **The new residents have no requests of their own** apart from Bryony's.
+  - **Not tried in the Unity editor or a built copy** (the licence).
+

@@ -1,0 +1,169 @@
+{
+ "rooms": {
+  "bakery": {
+   "w": 12,
+   "h": 9,
+   "floor": "wood",
+   "wall": "plaster",
+   "items": [
+    [
+     "hearth",
+     2.3,
+     4.5
+    ],
+    [
+     "shelf_goods",
+     5,
+     4
+    ],
+    [
+     "iwindow",
+     7.5,
+     2.5
+    ],
+    [
+     "shelf_goods",
+     10,
+     4
+    ],
+    [
+     "counter",
+     6.5,
+     5.6
+    ],
+    [
+     "sack",
+     1.6,
+     7.4
+    ],
+    [
+     "barrel",
+     10.6,
+     6.8
+    ],
+    [
+     "table_round",
+     9.2,
+     7.6
+    ],
+    [
+     "cot",
+     2.2,
+     6.6
+    ]
+   ],
+   "keeper": [
+    6.5,
+    4.6
+   ],
+   "seats": [
+    [
+     8,
+     7.6
+    ]
+   ]
+  },
+  "house_thistle": {
+   "w": 12,
+   "h": 9,
+   "floor": "wood",
+   "wall": "plaster",
+   "items": [
+    [
+     "bed",
+     2,
+     5
+    ],
+    [
+     "bed",
+     10,
+     5
+    ],
+    [
+     "hearth",
+     6,
+     4.5
+    ],
+    [
+     "iwindow",
+     3.8,
+     2.5
+    ],
+    [
+     "iwindow",
+     8.2,
+     2.5
+    ],
+    [
+     "table_round",
+     4,
+     6.8
+    ],
+    [
+     "chair",
+     2.8,
+     6.8
+    ],
+    [
+     "mannequin",
+     10.4,
+     7.4
+    ]
+   ],
+   "seats": [
+    [
+     4,
+     7.6
+    ],
+    [
+     7.5,
+     6.6
+    ]
+   ]
+  },
+  "house_heron": {
+   "w": 10,
+   "h": 8,
+   "floor": "wood",
+   "wall": "timber",
+   "items": [
+    [
+     "bed",
+     2,
+     5
+    ],
+    [
+     "hearth",
+     6,
+     4.5
+    ],
+    [
+     "iwindow",
+     4,
+     2.5
+    ],
+    [
+     "table_round",
+     7.4,
+     6.2
+    ],
+    [
+     "chair",
+     6.2,
+     6.2
+    ],
+    [
+     "candle_stand",
+     8.6,
+     4.4
+    ]
+   ],
+   "seats": [
+    [
+     4.5,
+     6.4
+    ]
+   ]
+  }
+ }
+}

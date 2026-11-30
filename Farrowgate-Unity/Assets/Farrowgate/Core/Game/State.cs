@@ -89,6 +89,9 @@ namespace Farrowgate
         public int points, talkedDay, quest;
         public int step;            // which request of the chain comes next (0 = the first)
         public bool stepActive;     // that request has been offered and accepted
+        public int giftDay;         // the last day they were given a gift
+        public int spent;           // tallies spent at their counter not yet counted toward trust
+        public int customDay, customToday;   // trust from custom: the day, and how much that day
     }
 
     public sealed class WorldState
@@ -140,7 +143,8 @@ namespace Farrowgate
             var b = new JArr();
             foreach (var e in w.buildings) b.Add(new JObj { { "type", e.type }, { "x", e.x }, { "y", e.y } });
             var npc = new JObj();
-            foreach (var kv in w.npc) npc[kv.Key] = new JObj { { "points", kv.Value.points }, { "talked_day", kv.Value.talkedDay }, { "quest", kv.Value.quest }, { "step", kv.Value.step }, { "step_active", kv.Value.stepActive } };
+            foreach (var kv in w.npc) npc[kv.Key] = new JObj { { "points", kv.Value.points }, { "talked_day", kv.Value.talkedDay }, { "quest", kv.Value.quest }, { "step", kv.Value.step }, { "step_active", kv.Value.stepActive },
+                { "gift_day", kv.Value.giftDay }, { "spent", kv.Value.spent }, { "custom_day", kv.Value.customDay }, { "custom_today", kv.Value.customToday } };
             return new JObj
             {
                 { "day", w.day }, { "time", (double)w.time }, { "flags", flags }, { "farm", farm }, { "buildings", b },
@@ -180,7 +184,8 @@ namespace Farrowgate
                 foreach (var kv in npc)
                 {
                     var n = (JObj)kv.Value;
-                    w.npc[kv.Key] = new NpcState { points = n.Int("points"), talkedDay = n.Int("talked_day"), quest = n.Int("quest"), step = Math.Max(0, n.Int("step")), stepActive = n.Bool("step_active") };
+                    w.npc[kv.Key] = new NpcState { points = n.Int("points"), talkedDay = n.Int("talked_day"), quest = n.Int("quest"), step = Math.Max(0, n.Int("step")), stepActive = n.Bool("step_active"),
+                        giftDay = Math.Max(0, n.Int("gift_day")), spent = Math.Max(0, n.Int("spent")), customDay = Math.Max(0, n.Int("custom_day")), customToday = Math.Max(0, n.Int("custom_today")) };
                 }
             w.town = TownState.FromJson(o.Obj("town"));
             return w;

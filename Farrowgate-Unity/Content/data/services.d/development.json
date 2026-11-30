@@ -1,0 +1,156 @@
+{
+ "services": {
+  "greenhouse": {
+   "keeper": "Mae Ashdown",
+   "kind": "counter",
+   "shop": "glasshouse",
+   "open": [
+    6,
+    17
+   ],
+   "need_flag": "town_glasshouse",
+   "line": "Seedlings and cuttings, raised under glass. Half the town's fields start in here, and now so can yours."
+  },
+  "bakery": {
+   "keeper": "Bryony Hart",
+   "kind": "counter",
+   "shop": "bakery",
+   "open": [
+    5,
+    15
+   ],
+   "need_flag": "town_cottages",
+   "line": "Fresh this morning. Bring me wheat and I'll pay you better than the market does."
+  }
+ },
+ "reputation": {
+  "thresholds": [
+   0,
+   4,
+   9,
+   15,
+   24
+  ],
+  "names": [
+   "Newcomer",
+   "Familiar Face",
+   "Friend of Farrowgate",
+   "Respected",
+   "Pillar of Farrowgate"
+  ]
+ },
+ "projects": [
+  {
+   "id": "market",
+   "title": "Expand the Market",
+   "rep": 0,
+   "points": 3,
+   "cost": {
+    "tallies": 300,
+    "wood": 40,
+    "stone": 20
+   },
+   "desc": "Ada Merrow wants four more stalls south-west of the square, so the farmers who come in from the road have somewhere to sell. Timber, stone and money for the carpenters.",
+   "done": "Four new stalls stand by the square, and the Market Hall sells seed by the bundle."
+  },
+  {
+   "id": "glasshouse",
+   "title": "Restore the Glasshouse",
+   "rep": 0,
+   "points": 3,
+   "cost": {
+    "tallies": 250,
+    "wood": 20,
+    "fiber": 12,
+    "stone": 10
+   },
+   "desc": "Half the Glasshouse's panes are broken and its benches are rotten. Restored, Mae Ashdown could raise enough to sell: seedlings, herbs and glowcaps, and she would buy produce too.",
+   "done": "The Glasshouse is whole again. Mae Ashdown trades from it in the day."
+  },
+  {
+   "id": "fields",
+   "title": "Widen the Community Fields",
+   "rep": 1,
+   "points": 3,
+   "cost": {
+    "tallies": 200,
+    "seed_potato": 10,
+    "seed_sunwheat": 10,
+    "wood": 20
+   },
+   "desc": "Tom Ashdown could plough out to the track on both sides, if he had the seed and the fencing. More grown inside the walls keeps the town's larder fuller, even in a poor week.",
+   "done": "The community fields reach the track. Farrowgate's larder stays fuller, and food stays cheaper."
+  },
+  {
+   "id": "walls",
+   "title": "Man the Walls",
+   "rep": 1,
+   "points": 3,
+   "cost": {
+    "tallies": 400,
+    "stone": 60,
+    "copper_ore": 10,
+    "scrap": 10
+   },
+   "desc": "The walls want patching and the gates want braziers and a watch. A watched road keeps raiders from the farms beyond it, your own among them.",
+   "done": "The walls are patched and the watch is out. Raiders come to the farms less often."
+  },
+  {
+   "id": "forest",
+   "title": "Clear the Northern Forest",
+   "rep": 1,
+   "points": 4,
+   "beasts": 10,
+   "cost": {
+    "tallies": 100
+   },
+   "desc": "Hogs and rooks come down the forest trail at night and the pilgrims have stopped walking it. Slay ten of the beasts that roam the Northern Forest after dusk, and pay the wardens who will keep it clear.",
+   "done": "The Northern Forest is clear. Wardens keep the trail, and herbs by it."
+  },
+  {
+   "id": "traders",
+   "title": "Bring in the Traders",
+   "rep": 2,
+   "after": "market",
+   "points": 3,
+   "cost": {
+    "tallies": 800,
+    "tallowbean": 10,
+    "sunwheat": 10
+   },
+   "desc": "With the stalls built, the pedlars could be tempted to come more often: a purse to cover their tolls, and good produce to fill their carts on the way out.",
+   "done": "The traders come more often, with more to sell. Their wagon waits inside the south gate."
+  },
+  {
+   "id": "cottages",
+   "title": "Build New Cottages",
+   "rep": 2,
+   "after_flag": "gwen_timber",
+   "after_text": "Gwen Oakhart, the carpenter, wants to talk to you about timber first.",
+   "points": 5,
+   "cost": {
+    "tallies": 1200,
+    "wood": 80,
+    "stone": 60,
+    "fiber": 20
+   },
+   "desc": "Gwen Oakhart will build two cottages and a bakery on the plot by the south-east wall. A baker and two families are waiting to move in.",
+   "done": "Two new cottages and the Hearth Bakery stand by the south-east wall, and new people have moved in."
+  },
+  {
+   "id": "beautify",
+   "title": "Brighten Farrowgate",
+   "rep": 3,
+   "after": "cottages",
+   "points": 4,
+   "cost": {
+    "tallies": 600,
+    "stitchleaf": 12,
+    "herb": 12,
+    "glowcap": 6
+   },
+   "desc": "Flower beds along the avenues, banners at the gates, planters round the fountain. A town people are proud of is a town people stay in.",
+   "done": "Farrowgate is in flower, its banners flying at both gates."
+  }
+ ]
+}

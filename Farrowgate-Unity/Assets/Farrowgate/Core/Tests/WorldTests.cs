@@ -177,7 +177,9 @@ namespace Farrowgate
         {
             var r = Started(files, 8);
             var town = InTown(r);
-            Rig.Check(town.buildings.Count == Town.Buildings.Length && Town.Buildings.Length >= 25, "all " + Town.Buildings.Length + " buildings stand");
+            // the new cottages and the bakery stand only once the town has built them (Phase 7: see EconomyTests)
+            Rig.Check(town.buildings.Count == Town.Buildings.Length - Settlements.Needs.Count && Town.Buildings.Length >= 25, "all " + (Town.Buildings.Length - Settlements.Needs.Count) + " buildings stand, and the plot for the new ones is a building site");
+            foreach (var key in Settlements.Needs.Keys) Rig.Check(!town.buildings.ContainsKey(key), key + " waits for the town to build it");
             foreach (var bd in Town.Buildings)
             {
                 Rig.Check(r.g.Art.HasProp("bld_" + bd.id), bd.id + " has its art");

@@ -54,6 +54,9 @@ namespace Farrowgate
 
         public FarmRaid(Home home) { this.home = home; }
 
+        /// Nights added between raids once Farrowgate's walls are manned.
+        public const int WatchDelay = 3;
+
         /// Whether tonight is a raid night that has not happened yet.
         public bool Due()
         {
@@ -87,7 +90,8 @@ namespace Farrowgate
             wave = 0;
             // written down now: a reload cannot bring tonight's raid back
             W.lastRaidDay = W.day;
-            W.nextRaidDay = W.day + g.Rnd.RangeInt(D.gapMin, D.gapMax + 1);
+            // with Farrowgate's walls manned (a town project), its watch sees raiders off the road sooner
+            W.nextRaidDay = W.day + g.Rnd.RangeInt(D.gapMin, D.gapMax + 1) + (Development.Done(g, "walls") ? WatchDelay : 0);
             g.Toast("Raiders at the hedges! Defend the farm.");
             g.Sfx("roar", 1.2f);
             g.RequestSave();

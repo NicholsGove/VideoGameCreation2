@@ -1,0 +1,419 @@
+{
+ "bryony": {
+  "name": "Bryony Hart",
+  "role": "Baker",
+  "where": "town",
+  "home": "bakery",
+  "keeps": "bakery",
+  "need_flag": "town_cottages",
+  "appearance": {
+   "gender": 1,
+   "build": 1,
+   "skin": 2,
+   "face": 1,
+   "iris": 2,
+   "hair": 6,
+   "hair_color": 3,
+   "top": 8,
+   "top_color": 0,
+   "pants": 4,
+   "pants_color": 2,
+   "shoes": 3,
+   "shoes_color": 1,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 4,
+    "spot": "bakery",
+    "activity": "sleep"
+   },
+   {
+    "from": 4,
+    "to": 15,
+    "spot": "bakery",
+    "activity": "work"
+   },
+   {
+    "from": 15,
+    "to": 18,
+    "spot": "square",
+    "activity": "rest"
+   },
+   {
+    "from": 18,
+    "to": 20,
+    "spot": "tavern",
+    "activity": "rest"
+   },
+   {
+    "from": 20,
+    "to": 21,
+    "spot": "bakery",
+    "activity": "home"
+   },
+   {
+    "from": 21,
+    "to": 24,
+    "spot": "bakery",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Bryony Hart. I came for the new bakery and stayed for the wheat.",
+    "Up at four, done by three. Bakers keep farmers' hours, near enough."
+   ],
+   "1": [
+    "Bring me sunwheat and I'll pay better than the market. Good flour starts in good fields.",
+    "The Guild buys my day-olds for supper. Adventurers will eat anything."
+   ],
+   "2": [
+    "I'll teach you my loaf, if you like. Two sheaves of sunwheat make two loaves, at any bench.",
+    "When the larder's low the whole town comes for bread at once. I bake double then."
+   ]
+  },
+  "rest": [
+   "Oven's banked. My feet are done.",
+   "Ask me about rye some evening. Not now. Now I sit."
+  ],
+  "chain": [
+   {
+    "id": "bryony_flour",
+    "trust": 1,
+    "offer": "Twelve sheaves of sunwheat and I'll show you how I bake a loaf in any old bench oven.",
+    "remind": "Twelve sunwheat, and I'll teach you the loaf.",
+    "done": "There. Two sheaves, a hot bench, and you've two loaves. Mind the crust.",
+    "need": {
+     "sunwheat": 12
+    },
+    "reward_tallies": 40,
+    "reward_trust": 2,
+    "flag": "recipe_bread",
+    "ask": "Need wheat for the ovens?"
+   }
+  ],
+  "loves": [
+   "sunwheat"
+  ],
+  "likes": [
+   "potato",
+   "tallowbean",
+   "honey_cake"
+  ]
+ },
+ "cal": {
+  "name": "Cal Reed",
+  "role": "Carter",
+  "where": "town",
+  "home": "house_thistle",
+  "keeps": "",
+  "need_flag": "town_cottages",
+  "appearance": {
+   "gender": 0,
+   "build": 2,
+   "skin": 4,
+   "face": 0,
+   "iris": 1,
+   "hair": 3,
+   "hair_color": 2,
+   "top": 4,
+   "top_color": 2,
+   "pants": 6,
+   "pants_color": 3,
+   "shoes": 4,
+   "shoes_color": 2,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "house_thistle",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "spot": "house_thistle",
+    "activity": "home"
+   },
+   {
+    "from": 7,
+    "to": 12,
+    "spot": "barn",
+    "activity": "work"
+   },
+   {
+    "from": 12,
+    "to": 13,
+    "spot": "market",
+    "activity": "rest"
+   },
+   {
+    "from": 13,
+    "to": 18,
+    "spot": "stables",
+    "activity": "work"
+   },
+   {
+    "from": 18,
+    "to": 21,
+    "spot": "tavern",
+    "activity": "rest"
+   },
+   {
+    "from": 21,
+    "to": 22,
+    "spot": "house_thistle",
+    "activity": "home"
+   },
+   {
+    "from": 22,
+    "to": 24,
+    "spot": "house_thistle",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Cal Reed. I carry the harvest from the barn to the market, and the market to the road.",
+    "We came for the cottage. Juniper wanted walls and a door that shuts."
+   ],
+   "1": [
+    "The road's safer than it was. The watch sees to that.",
+    "Osric lets me borrow the grey on market days. Don't tell the council."
+   ],
+   "2": [
+    "You built half this end of town, you know. Folk say so at the tavern.",
+    "If the stables ever hire out again, I'm first in line."
+   ]
+  },
+  "rest": [
+   "Wheels greased, horse fed. Supper.",
+   "Juniper's sewing by the window. I'm told to sit still."
+  ],
+  "loves": [
+   "meat_pie"
+  ],
+  "likes": [
+   "bread",
+   "potato"
+  ]
+ },
+ "juniper": {
+  "name": "Juniper Reed",
+  "role": "Seamstress",
+  "where": "town",
+  "home": "house_thistle",
+  "keeps": "",
+  "need_flag": "town_cottages",
+  "appearance": {
+   "gender": 1,
+   "build": 0,
+   "skin": 3,
+   "face": 2,
+   "iris": 4,
+   "hair": 9,
+   "hair_color": 6,
+   "top": 3,
+   "top_color": 5,
+   "pants": 2,
+   "pants_color": 7,
+   "shoes": 5,
+   "shoes_color": 3,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 7,
+    "spot": "house_thistle",
+    "activity": "sleep"
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "spot": "house_thistle",
+    "activity": "home"
+   },
+   {
+    "from": 8,
+    "to": 17,
+    "spot": "tailor",
+    "activity": "work"
+   },
+   {
+    "from": 17,
+    "to": 20,
+    "spot": "square",
+    "activity": "rest"
+   },
+   {
+    "from": 20,
+    "to": 22,
+    "spot": "house_thistle",
+    "activity": "home"
+   },
+   {
+    "from": 22,
+    "to": 24,
+    "spot": "house_thistle",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Juniper Reed. I sew for Mistress Thimble now.",
+    "A real cottage, with a window I can sew by. You don't know what that means after a wagon."
+   ],
+   "1": [
+    "Fiber from your fields makes the best thread. Thimble says so, and she never says so.",
+    "I'm making curtains for every window on our row. Slowly."
+   ],
+   "2": [
+    "I stitched the banners at the gates, if you're wondering. The gold was my idea.",
+    "Cal says we'll stay. I say we already have."
+   ]
+  },
+  "rest": [
+   "Needles down. My eyes are done for the day.",
+   "Come and see the curtains. Don't touch the curtains."
+  ],
+  "loves": [
+   "fiber"
+  ],
+  "likes": [
+   "stitchleaf",
+   "honey_cake"
+  ]
+ },
+ "ned": {
+  "name": "Ned Tamsin",
+  "role": "Lamplighter",
+  "where": "town",
+  "home": "house_heron",
+  "keeps": "",
+  "need_flag": "town_cottages",
+  "appearance": {
+   "gender": 0,
+   "build": 1,
+   "skin": 1,
+   "face": 1,
+   "iris": 0,
+   "hair": 1,
+   "hair_color": 7,
+   "top": 6,
+   "top_color": 4,
+   "pants": 4,
+   "pants_color": 6,
+   "shoes": 4,
+   "shoes_color": 0,
+   "hat": 1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 2,
+    "spot": "lanes",
+    "activity": "walk"
+   },
+   {
+    "from": 2,
+    "to": 10,
+    "spot": "house_heron",
+    "activity": "sleep"
+   },
+   {
+    "from": 10,
+    "to": 11,
+    "spot": "house_heron",
+    "activity": "home"
+   },
+   {
+    "from": 11,
+    "to": 15,
+    "spot": "tavern",
+    "activity": "rest"
+   },
+   {
+    "from": 15,
+    "to": 17,
+    "spot": "house_heron",
+    "activity": "home"
+   },
+   {
+    "from": 17,
+    "to": 24,
+    "spot": "lanes",
+    "activity": "walk"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Ned Tamsin. Lamplighter. I light them at dusk and put them out after the tavern shuts.",
+    "Forty-one lamps in Farrowgate. Forty-five, with the new ones by the stalls."
+   ],
+   "1": [
+    "The watch and I keep the same hours. They talk more than I do.",
+    "A lit street is a safe street. That's the whole of my trade."
+   ],
+   "2": [
+    "I lived on the road twenty years. A cottage is a strange, still thing.",
+    "On a clear night you can see the capital's lamps from the north wall. Blue, they are."
+   ]
+  },
+  "rest": [
+   "Sleeping days. Knock softly.",
+   "Tea, then the lamps. Always tea first."
+  ],
+  "loves": [
+   "glowcap"
+  ],
+  "likes": [
+   "meat_pie",
+   "resin"
+  ]
+ }
+}

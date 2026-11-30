@@ -242,6 +242,7 @@ namespace Farrowgate
             Powers.OnEnemyKilled(e);
             OnBoonKill(e);
             Bestiary.OnKilled(this, e);
+            if (e.group == Forest.BeastGroup) Development.BeastSlain(this);
             if (Map != null) Combat.OnFoeKilled(Map, e, e.maxHp);
         }
 

@@ -41,6 +41,7 @@ namespace Farrowgate
             Walls();
             Raise();
             Square();
+            Growth();
             Streets();
             Gardens();
             Townsfolk();
@@ -113,7 +114,16 @@ namespace Farrowgate
             ("agri", "greenhouse", "The Glasshouse", "Seedlings raised under glass for the town's fields.", 15, 40, 21, 44, 0.5f, false),
             ("agri", "barn", "The Community Barn", "The town's grain, hay and tools.", 22, 40, 29, 44, 0.5f, false),
             ("agri", "fishing_hut", "The Fishing Hut", "Rods, and a fair price for a fresh catch. Fish off the jetty.", 32, 48, 34, 51, 0.5f, false),
+            // built by the town's "New Cottages" project (Settlements.Needs): until then, a building site
+            ("residential", "bakery", "The Hearth Bakery", "Bread from the town's own wheat, baked before dawn.", 45, 52, 51, 54, 0.5f, true),
+            ("residential", "house_thistle", "Thistle Cottage", "The Reeds, new to Farrowgate.", 59, 52, 63, 54, 0.5f, true),
+            ("residential", "house_heron", "Heron Cottage", "Ned Tamsin, the lamplighter.", 64, 52, 68, 54, 0.5f, true),
         };
+
+        /// The plot the new cottages and the bakery stand on (a building site until they are built).
+        public const int SiteX0 = 44, SiteY0 = 50, SiteX1 = 69, SiteY1 = 55;
+        /// Ground kept for the market's new stalls, south-west of the square (above the barn's roof).
+        public const int StallX0 = 26, StallY0 = 34, StallX1 = 33, StallY1 = 39;
 
         void Layout()
         {
@@ -134,6 +144,17 @@ namespace Farrowgate
             Surface(4, 48, 11, 53, "soil");
             Surface(14, 48, 22, 53, "soil");
             Surface(25, 48, 31, 53, "water");
+            if (Development.Done(g, "fields"))
+            {
+                // widened: the fields reach out to the track on both sides
+                Surface(3, 47, 12, 54, "soil");
+                Surface(14, 47, 23, 54, "soil");
+            }
+            // the new cottages' plot: a lane along the back, and ground kept clear for them
+            Surface(SiteX0 + 1, SiteY1, SiteX1, SiteY1, "path");
+            Surface(57, 50, 57, SiteY1, "cobble");
+            Keep(SiteX0, SiteY0, SiteX1, SiteY1);
+            Keep(StallX0, StallY0, StallX1, StallY1);
             foreach (var bd in Buildings) AddPlot(bd.district, bd.x0, bd.y0, bd.x1, bd.y1);
             AddPlot("adventure", 13, 10, 22, 13);                // the training grounds (a yard, not a building)
             SolidWater(t => t == Jetty);
@@ -245,6 +266,90 @@ namespace Farrowgate
             foreach (var c in new[] { new Vec2i(28, 21), new Vec2i(43, 21), new Vec2i(28, 33), new Vec2i(43, 33) })
                 Lamp(TileCenter(c) + new Vec2(0, 6));
             Sign("sign_commerce", TileCenter(MidX - 1, 34) + new Vec2(0, 8), "The Commerce District: the market square, the shops east of it, the bank.");
+        }
+
+        // ------------------------------------------------------------ what the town's projects have built (Game/Development.cs)
+
+        public readonly List<Traveller> watch = new List<Traveller>();
+
+        void Growth()
+        {
+            // the market: new stalls south-west of the square, or the ground kept for them
+            if (Development.Done(g, "market"))
+            {
+                string[] canopies = { "green", "gold", "red", "blue" };
+                var at = new[] { new Vec2i(29, 35), new Vec2i(32, 35), new Vec2i(29, 38), new Vec2i(32, 38) };
+                for (int i = 0; i < at.Length; i++) Solid("market_stall_" + canopies[i], TileCenter(at[i]) + new Vec2(0, 6), 34f, 10f, -4f);
+                Lamp(TileCenter(27, 36) + new Vec2(0, 6));
+            }
+            else
+            {
+                AddDecor("timber_pile", TileCenter(30, 36) + new Vec2(0, 6));
+                Sign("signpost", TileCenter(32, 36) + new Vec2(0, 6), "Ground kept for more market stalls. The Town Hall is raising the timber and stone for them.");
+            }
+            // the glasshouse: shut for want of glass and timber, or open and trading
+            var gh = buildings["greenhouse"];
+            if (Development.Done(g, "glasshouse"))
+                foreach (float dx in new[] { -30f, 30f }) Solid("planter", gh.DoorAt + new Vec2(dx, 8), 18f, 6f, -3f);
+            else
+            {
+                AddDecor("timber_pile", gh.DoorAt + new Vec2(30, 10));
+                Sign("signpost", gh.DoorAt + new Vec2(-30, 10), "The Glasshouse. Half its panes are broken: until the town restores it, Mae raises only what the fields need.");
+            }
+            // the community fields, once widened: rows of crops, hay and a scarecrow
+            if (Development.Done(g, "fields"))
+            {
+                for (int y = 47; y <= 54; y++)
+                    foreach (float x in new[] { 4.5f, 7.5f, 10.5f, 15.5f, 18.5f, 21.5f })
+                        AddDecor("crop_rows", new Vec2(x * T + 8, y * T + 9), false, true);
+                AddDecor("scarecrow", TileCenter(12, 50) + new Vec2(8, 8));
+                Solid("hay_bale", TileCenter(23, 46) + new Vec2(0, 6), 18f, 8f, -3f);
+            }
+            // the walls manned: braziers at both gates and the watch on the avenue
+            if (Development.Done(g, "walls"))
+            {
+                var look = new Look { gender = 1, build = 1, skin = 4, hair = 5, hairColor = 2, top = 6, topColor = 7, pants = 4, pantsColor = 6, hat = 2, gloves = 1 };
+                foreach (var gate in new[] { gateAt + new Vec2(0, -50), northGateAt + new Vec2(0, 56) })
+                    foreach (float dx in new[] { -50f, 50f })
+                    {
+                        Solid("brazier", gate + new Vec2(dx, 0), 12f, 6f, -2f);
+                        lamps.Add(gate + new Vec2(dx, -12));
+                    }
+                watch.Add(AddNow(new Traveller(g, "Town watch", look, new List<Vec2> { northGateAt + new Vec2(-30, 60) }, new[] { "North gate's watched day and night now. Your doing, they say.", "Nothing gets out of the forest and past us." }, 0f)));
+                var look2 = look.Clone();
+                look2.gender = 0; look2.skin = 1; look2.hair = 1;
+                watch.Add(AddNow(new Traveller(g, "Town watch", look2, new List<Vec2> { TileCenter(6, AvenueY + 1), TileCenter(W - 6, AvenueY + 1) },
+                    new[] { "Walls patched, gates manned, lamps lit. A town can sleep like that.", "The raiders on the farms have thinned since we started watching the road." }, 20f)));
+            }
+            // the traders brought in: their wagon waits inside the south gate
+            if (Development.Done(g, "traders"))
+            {
+                Solid("cart", gateAt + new Vec2(-74, -40), 30f, 10f, -3f);
+                Solid("crate", gateAt + new Vec2(-52, -36), 12f, 6f, -2f);
+                Solid("sack", gateAt + new Vec2(-96, -36), 10f, 6f, -2f);
+            }
+            // the cottages and the bakery, or the site they will stand on
+            if (!Development.Done(g, "cottages"))
+            {
+                for (int x = SiteX0 + 2; x <= SiteX1 - 1; x += 2)
+                    if (x < 56 || x > 58) AddDecor("fence_h", TileCenter(x, SiteY0 + 1) + new Vec2(0, 6));
+                AddDecor("timber_pile", TileCenter(48, 53) + new Vec2(0, 6));
+                AddDecor("stone_pile", TileCenter(62, 53) + new Vec2(0, 6));
+                AddDecor("timber_pile", TileCenter(66, 54) + new Vec2(0, 6));
+                Sign("signpost", TileCenter(56, SiteY0 + 1) + new Vec2(0, 6), "A plot for new cottages and a bakery. Gwen Oakhart will build them once the Town Hall has the timber, stone and money.");
+            }
+            // brightened: flower beds along the avenues, banners, and planters at the square
+            if (Development.Done(g, "beautify"))
+            {
+                for (int y = 9; y < H - 6; y += 6)
+                    if ((y < 20 || y > 34) && (y < 45 || y > 52)) AddDecor("flower_bed", TileCenter(MidX + 2, y) + new Vec2(4, 6));
+                for (int x = 7; x < W - 6; x += 7)
+                    if (x < 27 || x > 44) AddDecor("flower_bed", TileCenter(x, AvenueY - 1) + new Vec2(0, 8));
+                foreach (var b in new[] { new Vec2(-36, -60), new Vec2(36, -60) }) AddDecor("town_banner", gateAt + b);
+                foreach (var b in new[] { new Vec2(-36, 70), new Vec2(36, 70) }) AddDecor("town_banner", northGateAt + b);
+                foreach (var d in new[] { new Vec2(-64, -36), new Vec2(64, -36), new Vec2(-64, 30), new Vec2(64, 30) })
+                    Solid("planter", fountainAt + d, 18f, 6f, -3f);
+            }
         }
 
         /// Lamps along the avenues and a banner at the mouth of each district.

@@ -83,6 +83,13 @@
     "reward_trust": 3,
     "reward_tallies": 250
    }
+  ],
+  "loves": [
+   "meat_pie"
+  ],
+  "likes": [
+   "bread",
+   "type:produce"
   ]
  }
 }

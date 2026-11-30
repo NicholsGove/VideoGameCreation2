@@ -57,6 +57,16 @@ namespace Farrowgate
         public int proceeds;                                                           // sold at auction, waiting to be collected
         public readonly List<string> auctionLog = new List<string>();                  // what sold last night, and for how much
         public readonly HashSet<string> lotsBought = new HashSet<string>();            // "day:lot" bought at the auction
+        // the economy (Game/Economy.cs)
+        public int econDay;                                                            // the last morning the markets settled
+        public readonly Dictionary<string, int> sold = new Dictionary<string, int>();    // "shop|entry" -> bought and not yet restocked
+        public readonly Dictionary<string, int> soldDay = new Dictionary<string, int>(); // "shop|entry" -> the day of the last purchase
+        public readonly Dictionary<string, int> glut = new Dictionary<string, int>();    // "settlement|item" -> sold there lately
+        public int larder = Economy.LarderStart;                                       // Farrowgate's food in store, in tenths (0..1000)
+        // village development (Game/Development.cs)
+        public readonly HashSet<string> projects = new HashSet<string>();              // projects finished
+        public readonly Dictionary<string, int> given = new Dictionary<string, int>();   // "project|item" -> given toward it so far
+        public int beasts;                                                             // forest beasts slain while the forest was being cleared
 
         public int Done(string board) => done.TryGetValue(board, out var n) ? n : 0;
 
@@ -72,6 +82,8 @@ namespace Farrowgate
                 { "read", Save.Strings(read) }, { "fish", Save.Counts(fish) }, { "forage", Save.Counts(forage) },
                 { "royal_account", royalAccount }, { "manor", manor }, { "lessons", Save.Counts(lessons) }, { "arena_day", arenaDay }, { "arena_best", arenaBest },
                 { "consigned", Consignment.ToJson(consigned) }, { "proceeds", proceeds }, { "auction_log", Save.Strings(auctionLog) }, { "lots_bought", Save.Strings(lotsBought) },
+                { "econ_day", econDay }, { "sold", Save.Counts(sold) }, { "sold_day", Save.Counts(soldDay) }, { "glut", Save.Counts(glut) }, { "larder", larder },
+                { "projects", Save.Strings(projects) }, { "given", Save.Counts(given) }, { "beasts", beasts },
             };
         }
 
@@ -109,6 +121,14 @@ namespace Farrowgate
             t.proceeds = Math.Max(0, o.Int("proceeds"));
             t.auctionLog.AddRange(Save.StringList(o.Arr("auction_log")));
             foreach (var s in Save.StringList(o.Arr("lots_bought"))) t.lotsBought.Add(s);
+            t.econDay = Math.Max(0, o.Int("econ_day"));
+            foreach (var kv in Data.Counts(o.Obj("sold"))) if (kv.Value > 0) t.sold[kv.Key] = kv.Value;
+            foreach (var kv in Data.Counts(o.Obj("sold_day"))) t.soldDay[kv.Key] = Math.Max(0, kv.Value);
+            foreach (var kv in Data.Counts(o.Obj("glut"))) if (kv.Value > 0) t.glut[kv.Key] = kv.Value;
+            t.larder = Mth.Clamp(o.Int("larder", Economy.LarderStart), 0, Economy.LarderMax);
+            foreach (var s in Save.StringList(o.Arr("projects"))) t.projects.Add(s);
+            foreach (var kv in Data.Counts(o.Obj("given"))) if (kv.Value > 0) t.given[kv.Key] = kv.Value;
+            t.beasts = Math.Max(0, o.Int("beasts"));
             return t;
         }
     }

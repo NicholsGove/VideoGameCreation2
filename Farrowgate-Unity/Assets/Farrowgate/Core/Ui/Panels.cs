@@ -354,6 +354,8 @@ namespace Farrowgate
             public string weapon, item, sell, up;
             public GearInst gear;
             public int n, price, idx;
+            public int left = -1;           // how many the keeper has (-1: never runs out)
+            public ShopEntry src;           // the shelf entry it was bought from
             public UpgradeCost cost;
         }
 
@@ -380,12 +382,11 @@ namespace Farrowgate
         ShopDef Def => stock ?? g.Data.shop[npc];
         bool HasTrust => g.Data.npcs.ContainsKey(npc) && g.W.npc.ContainsKey(npc);
 
-        float Discount()
-        {
-            var d = Def.trustDiscount;
-            if (d.Count == 0 || !HasTrust) return 0f;
-            return d[Math.Min(g.TrustLevel(npc), d.Count - 1)];
-        }
+        float Discount() => Economy.Discount(g, npc, Def);
+
+        /// The shop as the economy knows it: a day's stall is a shop of its own each day.
+        string ShopKey => stock != null ? npc + "@" + g.W.day : npc;
+        bool Bin => mode != "shop";
 
         bool Owns(string weapon)
         {
@@ -395,15 +396,21 @@ namespace Farrowgate
         }
 
         /// What the shop pays for one of an item: its value, raised by what the shop pays over for its type, and by half again when the market wants it today.
+        /// At a counter it follows the economy (Economy.UnitSellPrice); the shipping bin pays the value, as it always has.
         public int SellPrice(string id)
         {
+            if (!Bin) return Economy.UnitSellPrice(g, ShopKey, Def, id);
             var def = g.Data.Item(id);
             float k = Def.sellMult.TryGetValue(def.type, out var m) ? m : 1f;
             if (Def.wanted && id == Services.WantedToday(g)) k *= 1.5f;
             return Math.Max(1, Mth.RoundToInt(def.value * k));
         }
 
-        int Price(int basePrice) => (int)Math.Ceiling(basePrice * (1f - Discount()));
+        /// What selling n of a thing comes to (each one past the market's fill fetches a little less).
+        public int SaleValue(string id, int n) => Bin ? SellPrice(id) * n : Economy.SaleTotal(g, ShopKey, Def, id, n);
+
+        /// How many of an entry the keeper has left (-1 for no limit).
+        public int Left(int i) { Gather(); return i >= 0 && i < entries.Count ? entries[i].left : -1; }
 
         void Add(Entry e, string text)
         {
@@ -423,17 +430,19 @@ namespace Farrowgate
                 case "buy":
                     foreach (var e in sdef.buy)
                     {
-                        int price = Price(e.price);
-                        if (e.floor > P.highestFloor) continue;
+                        if (!Economy.Offered(g, ShopKey, e)) continue;
+                        int price = Economy.BuyPrice(g, ShopKey, sdef, e);
+                        string star = Economy.Exclusive(e) ? " *" : "";
                         if (!string.IsNullOrEmpty(e.weapon))
                         {
                             if (Owns(e.weapon)) continue;
-                            Add(new Entry { weapon = e.weapon, price = price }, g.Data.weapons[e.weapon].name + "   " + price);
+                            Add(new Entry { weapon = e.weapon, price = price, src = e }, g.Data.weapons[e.weapon].name + star + "   " + price);
                         }
                         else
                         {
-                            string label = g.Data.NameOf(e.item) + (e.n > 1 ? " x" + e.n : "");
-                            Add(new Entry { item = e.item, n = e.n, price = price }, label + "   " + price);
+                            int left = Economy.Limited(sdef, e) ? Economy.Left(g, ShopKey, e) : -1;
+                            string label = g.Data.NameOf(e.item) + (e.n > 1 ? " x" + e.n : "") + star;
+                            Add(new Entry { item = e.item, n = e.n, price = price, left = left, src = e }, label + "   " + (left == 0 ? "sold out" : price + (left > 0 ? "  (" + left + ")" : "")));
                         }
                     }
                     break;
@@ -443,7 +452,8 @@ namespace Farrowgate
                         var idef = g.Data.Item(id);
                         if (idef.value <= 0 || !sdef.Buys(id, idef.type)) continue;
                         int v = SellPrice(id);
-                        Add(new Entry { sell = id, price = v }, g.Data.NameOf(id) + "  x" + P.Count(id) + "   " + v + " each" + (sdef.wanted && id == Services.WantedToday(g) ? "  (wanted)" : ""));
+                        string note = sdef.wanted && id == Services.WantedToday(g) ? "  (wanted)" : !Bin && Economy.Glutted(g, ShopKey, id) ? "  (plenty)" : "";
+                        Add(new Entry { sell = id, price = v }, g.Data.NameOf(id) + "  x" + P.Count(id) + "   " + v + " each" + note);
                     }
                     if (sdef.sellGear) foreach (var inst in P.bag)
                     {
@@ -482,6 +492,15 @@ namespace Farrowgate
         // ---- the same actions the buttons take, for tests and scripted input
 
         public int EntryCount { get { Gather(); return entries.Count; } }
+        /// The row of a thing on the current tab (-1 if it is not there), for tests and scripted input.
+        public int IndexOf(string id, int n = 1)
+        {
+            Gather();
+            for (int i = 0; i < entries.Count; i++)
+                if ((entries[i].item == id && entries[i].n == n) || entries[i].sell == id || entries[i].weapon == id) return i;
+            return -1;
+        }
+        public int PriceAt(int i) { Gather(); return i >= 0 && i < entries.Count ? entries[i].price : -1; }
         public bool IsWeapon(int i) { Gather(); return entries[i].weapon != null; }
         public GearInst EntryGear(int i) { Gather(); return i >= 0 && i < entries.Count ? entries[i].gear : null; }
 
@@ -518,7 +537,7 @@ namespace Farrowgate
             var c = Open(ui, w, h, 400, 16 + 4 + (shop ? Gui.ButtonH + 4 : 0) + 122 + 4 + Gui.ButtonH, shop ? sdef.title : "Shipping bin");
             float y = c.y;
             ui.r.Icon("tallies", c.x, y);
-            int disc = (int)(Discount() * 100f);
+            int disc = (int)Math.Round(Discount() * 100f);
             ui.Label("Tallies: " + P.tallies + (disc > 0 && shop ? "     Trust discount: " + disc + "%" : ""), c.x + 19, y + 4, Ink.Accent);
             y += 20;
             string nextTab = null;
@@ -564,8 +583,10 @@ namespace Farrowgate
                 else if (sel.item != null)
                 {
                     var def = g.Data.Item(sel.item);
-                    detail = def.name + "\n\n" + def.desc + "\n\nYou have " + P.Total(sel.item) + ".\n\nPrice: " + sel.price + " tallies";
-                    can1 = P.tallies >= sel.price;
+                    detail = def.name + "\n\n" + def.desc + "\n\nYou have " + P.Total(sel.item) + ".\n\nPrice: " + sel.price + " tallies"
+                        + (sel.left == 0 ? "\nSold out. More comes in each morning." : sel.left > 0 ? "\n" + sel.left + " on the shelf." : "")
+                        + (sel.src != null && Economy.Exclusive(sel.src) ? "\nKept back for you." : "");
+                    can1 = P.tallies >= sel.price && sel.left != 0;
                 }
                 else if (sel.gear != null && sel.up == "gear")
                 {
@@ -584,7 +605,9 @@ namespace Farrowgate
                 else if (sel.sell != null)
                 {
                     var def = g.Data.Item(sel.sell);
-                    detail = def.name + "\n\n" + def.desc + "\n\nYou carry " + P.Count(sel.sell) + ".\nSells for " + sel.price + " tallies each (" + sel.price * P.Count(sel.sell) + " for all).";
+                    int all = SaleValue(sel.sell, P.Count(sel.sell));
+                    detail = def.name + "\n\n" + def.desc + "\n\nYou carry " + P.Count(sel.sell) + ".\nSells for " + sel.price + " tallies each (" + all + " for all)."
+                        + (!Bin && all < sel.price * P.Count(sel.sell) ? "\nThe market has plenty: the more you sell, the less each fetches. It eases overnight." : "");
                 }
                 else
                 {
@@ -618,12 +641,15 @@ namespace Farrowgate
             var P = g.P;
             if (e.weapon != null || e.item != null)
             {
-                if (P.tallies < e.price)
+                if (P.tallies < e.price || e.left == 0)
                 {
                     g.Sfx("empty");
+                    if (e.left == 0) g.Toast("Sold out. More comes in each morning.");
                     return;
                 }
                 P.tallies -= e.price;
+                if (e.left > 0 && e.src != null) Economy.Bought(g, ShopKey, e.src);
+                if (!Bin) Economy.Custom(g, npc, e.price);
                 if (e.weapon != null)
                 {
                     P.AddWeapon(e.weapon);
@@ -644,6 +670,7 @@ namespace Farrowgate
                 }
                 P.tallies -= e.cost.tallies;
                 P.Pay(e.cost.materials);
+                Economy.Custom(g, npc, e.cost.tallies);
                 e.gear.level++;
                 if (npc == "dee") g.SetFlag("bought_from_dee");
                 g.Sfx("clean");
@@ -657,8 +684,10 @@ namespace Farrowgate
             else if (e.sell != null)
             {
                 int n = which == 1 ? 1 : P.Count(e.sell);
+                int total = SaleValue(e.sell, n);
                 if (n <= 0 || !P.RemoveItem(e.sell, n)) return;
-                P.tallies += e.price * n;
+                P.tallies += total;
+                if (!Bin) Economy.Sold(g, ShopKey, e.sell, n);
                 g.Sfx("coin");
             }
             else if (e.up != null)
@@ -670,6 +699,7 @@ namespace Farrowgate
                 }
                 P.tallies -= e.cost.tallies;
                 P.Pay(e.cost.materials);
+                Economy.Custom(g, npc, e.cost.tallies);
                 var inst = P.weapons[e.idx];
                 if (e.up == "damage") inst.level++;
                 else if (e.up == "barrel") inst.barrel = true;
@@ -750,6 +780,7 @@ namespace Farrowgate
                 if (!state.stepActive && g.TrustLevel(npc.npcId) >= st.trust && (st.after == "" || g.Flag(st.after))) options.Add(st.ask != "" ? st.ask : "Anything else I can do?");
                 else if (state.stepActive) options.Add("About what you asked for" + StepProgress(st));
             }
+            options.Add(Economy.GaveToday(g, npc.npcId) ? "Give a gift (given today)" : "Give a gift");
             options.Add("Goodbye");
 
             int textH = Math.Max(38, ui.ParaHeight(line, 228));
@@ -775,6 +806,7 @@ namespace Farrowgate
             else if (picked.StartsWith("About that")) TurnIn();
             else if (picked.StartsWith("Anything else") || (state.step < def.chain.Count && picked == def.chain[state.step].ask)) StepOffer();
             else if (picked.StartsWith("About what you asked")) StepTurnIn();
+            else if (picked.StartsWith("Give a gift")) g.OpenPanelObject(new GiftPanel(npc));
             else g.ClosePanel();
         }
 

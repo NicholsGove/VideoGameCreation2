@@ -1968,5 +1968,29 @@
   "heal": 45,
   "value": 22,
   "desc": "Restores 45 health. Seals a cut before it bleeds."
+ },
+ "bread": {
+  "name": "Farrowgate loaf",
+  "type": "consumable",
+  "food": true,
+  "value": 6,
+  "heal": 25,
+  "desc": "Wheat bread with a hard crust. Restores 25 health."
+ },
+ "honey_cake": {
+  "name": "Honey cake",
+  "type": "consumable",
+  "food": true,
+  "value": 12,
+  "heal": 40,
+  "desc": "Sticky, sweet and still warm. Restores 40 health."
+ },
+ "meat_pie": {
+  "name": "Hearth pie",
+  "type": "consumable",
+  "food": true,
+  "value": 18,
+  "heal": 60,
+  "desc": "Potato, bean and gravy under a thick lid. Restores 60 health."
  }
 }

@@ -18,6 +18,17 @@ namespace Farrowgate
 
         public static Dictionary<string, Vec2i[]> SpotsOf(string map) => map == "capital" ? Capital.OutdoorSpots : Town.OutdoorSpots;
 
+        /// Buildings that stand only once a town project has built them (building -> the project's flag).
+        public static readonly Dictionary<string, string> Needs = new Dictionary<string, string>
+        {
+            { "bakery", "town_cottages" }, { "house_thistle", "town_cottages" }, { "house_heron", "town_cottages" },
+        };
+
+        public static bool Stands(Game g, string key) => !Needs.TryGetValue(key, out var f) || g.Flag(f);
+
+        /// Whether someone lives in the world yet (people who move in as the town grows wait for their flag).
+        public static bool Arrived(Game g, NpcDef d) => d.needFlag == "" || g.Flag(d.needFlag);
+
         /// The settlement a building stands in ("" for none).
         public static string MapOf(string key)
         {
@@ -75,6 +86,7 @@ namespace Farrowgate
             foreach (var bd in Settlements.BuildingsOf(Kind))
             {
                 Keep(bd.x0, bd.y0, bd.x1, bd.y1);
+                if (!Settlements.Stands(g, bd.id)) continue;
                 float w = (bd.x1 - bd.x0 + 1) * T, h = (bd.y1 - bd.y0 + 1) * T;
                 var at = new Vec2((bd.x0 + bd.x1 + 1) * T * 0.5f, (bd.y1 + 1) * T - 2);
                 buildings[bd.id] = AddNow(new TownBuilding(bd.id, bd.title, bd.about, w, h, bd.chimney, bd.door) { pos = at });
@@ -86,7 +98,7 @@ namespace Farrowgate
         protected void Residents()
         {
             var ids = new List<string>();
-            foreach (var kv in g.Data.npcs) if (kv.Value.where == Kind) ids.Add(kv.Key);
+            foreach (var kv in g.Data.npcs) if (kv.Value.where == Kind && Settlements.Arrived(g, kv.Value)) ids.Add(kv.Key);
             ids.Sort(string.CompareOrdinal);
             for (int i = 0; i < ids.Count; i++) personIndex[ids[i]] = i;
             foreach (var id in ids) people.Add(AddNow(new Npc(id, this)));

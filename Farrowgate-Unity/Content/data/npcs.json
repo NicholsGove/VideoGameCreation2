@@ -161,6 +161,14 @@
     "reward_trust": 1,
     "flag": "bp_trophy_case"
    }
+  ],
+  "loves": [
+   "rare_metal"
+  ],
+  "likes": [
+   "scrap",
+   "copper_ore",
+   "type:produce"
   ]
  }
 }

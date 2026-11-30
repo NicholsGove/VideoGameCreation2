@@ -7,6 +7,11 @@
 // the canopy by day and fireflies by night, things to forage each day, a
 // glade off the trail that the trail does not show you, and a small cave.
 //
+// It is calm until Farrowgate asks for it to be cleared (the Town Hall's
+// "Clear the Northern Forest" project, Game/Development.cs): from then until
+// ten are slain, hogs and rooks come down the trail after dusk. Cleared, a
+// warden keeps the trail and two more forage spots grow by it.
+//
 // The gates stand in a wall of white marble that runs the width of the
 // forest. They stay shut until the gatekeeper's request, Prove Your Worth,
 // is done; then they swing open where the player can see them, and stay
@@ -193,6 +198,12 @@ namespace Farrowgate
             forage.Add(AddNow(new ForageSpot("trail_herbs_north", "berry_bush", "herb", 2) { pos = TileCenter(PathX(30) - 2, 30) }));
             forage.Add(AddNow(new ForageSpot("stream_glowcaps", "mushroom_glow", "glowcap", 1) { pos = TileCenter(PathX(StreamY(PathX(44))) + 4, StreamY(PathX(44)) + 2) }));
             forage.Add(AddNow(new ForageSpot("old_stump_resin", "stump", "resin", 2) { pos = TileCenter(PathX(38) + 4, 38) }));
+            if (Development.Done(g, "forest"))
+            {
+                // with the beasts gone, the wardens keep a herb patch and a glowcap ring by the trail
+                forage.Add(AddNow(new ForageSpot("warden_herbs", "berry_bush", "herb", 3) { pos = TileCenter(PathX(50) - 3, 50) }));
+                forage.Add(AddNow(new ForageSpot("warden_glowcaps", "mushroom_glow", "glowcap", 2) { pos = TileCenter(PathX(24) + 4, 24) }));
+            }
             foreach (var f in forage) Keep(TileOf(f.pos).x, TileOf(f.pos).y, TileOf(f.pos).x, TileOf(f.pos).y);
         }
 
@@ -236,6 +247,50 @@ namespace Farrowgate
                                                ("rabbit", new Vec2i(PathX(54) - 4, 54)), ("rabbit", new Vec2i(PathX(46) + 6, 46)), ("rabbit", new Vec2i(15, 27)), ("rabbit", new Vec2i(33, 38)) })
                 critters.Add(AddNow(new Critter(kind) { pos = TileCenter(Paths.Nearest(t)), home = TileCenter(Paths.Nearest(t)) }));
             for (int i = 0; i < 3; i++) critters.Add(AddNow(new Critter("bird") { pos = new Vec2(-40 - i * 300, (20 + i * 14) * T), home = new Vec2(0, (20 + i * 14) * T) }));
+            // once the town has had the forest cleared, a warden keeps the trail
+            if (Development.Done(g, "forest"))
+            {
+                var warden = new Look { gender = 1, build = 1, skin = 4, hair = 2, hairColor = 3, top = 4, topColor = 3, pants = 4, pantsColor = 2, hat = 1, back = 0 };
+                AddNow(new Traveller(g, "Forest warden", warden, new List<Vec2> { TileCenter(PathX(56) + 3, 56), TileCenter(PathX(36) - 3, 36) },
+                    new[] { "Not a hog or a rook left between here and the gates. Farrowgate paid for that, and you did the work.", "We keep the herbs by the trail now. Help yourself; the town says you've earned it." }, 16f));
+                Sign("signpost", TileCenter(PathX(58) - 2, 58), "The Wardens' Way. Kept clear of beasts by Farrowgate's wardens.");
+            }
+        }
+
+        // ------------------------------------------------------------ the beasts (while the town wants the forest cleared)
+
+        public const string BeastGroup = "forest_beast";
+        public const int BeastsAtOnce = 3;
+        static readonly string[] BeastKinds = { "burrow_hog", "crow_flock", "burrow_hog", "husk_shambler" };
+        float beastWait = 2f;
+        int beastCount;
+
+        /// Night in the forest: from dusk until a little before dawn.
+        public bool BeastHours => g.Hour() >= 19f || g.Hour() < 5f;
+
+        void Beasts(float dt)
+        {
+            bool abroad = Development.BeastsAbroad(g) && BeastHours;
+            if (!abroad)
+            {
+                // by day (or once the forest is cleared) they slink off into the trees
+                foreach (var e in Group(BeastGroup)) e.Remove();
+                return;
+            }
+            if (player == null || player.dead || g.Busy || g.Panel != null) return;
+            beastWait -= dt;
+            if (beastWait > 0f || CountGroup(BeastGroup) >= BeastsAtOnce) return;
+            beastWait = 10f;
+            // somewhere among the trees south of the wall, well away from the player
+            for (int k = 0; k < 30; k++)
+            {
+                var t = Paths.Nearest(new Vec2i(g.Rnd.RangeInt(3, W - 3), g.Rnd.RangeInt(WallRow + 12, H - 4)));
+                var at = TileCenter(t);
+                if (at.DistanceTo(player.pos) < 150f || physics.Blocked(at, 7f, Collider.Solid)) continue;
+                var e = SpawnEnemy(BeastKinds[beastCount++ % BeastKinds.Length], at, false, false, false);
+                e.group = BeastGroup;
+                return;
+            }
         }
 
         /// Through the open gates: walking into the arch is walking into the Grand Capital.
@@ -255,6 +310,7 @@ namespace Farrowgate
         public override void Step(float dt)
         {
             base.Step(dt);
+            Beasts(dt);
             // the first time the player comes up to the gates, the gatekeeper stops them
             if (player != null && gatekeeper != null && player.pos.y < (WallRow + 6) * T && !g.Flag("gate_hailed") && !g.Busy && g.Panel == null)
             {

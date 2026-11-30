@@ -10,6 +10,7 @@ namespace Farrowgate
         public string id, name, type, desc, slot, set, crop, rarity;
         public int value, heal, defense, hp;
         public float speed;
+        public bool food;                                   // eaten: its price follows the town's larder (Economy)
         public bool HasHeal => heal > 0;
         // armor
         public string visual = "";                          // the character layer it shows as (default: its id)
@@ -133,6 +134,10 @@ namespace Farrowgate
         public string item, weapon;
         public int n = 1, price;
         public int floor;           // stocked once the keeper of this floor is beaten (0: from the start)
+        /// The economy (Game/Economy.cs): how many the keeper holds (0: worked out from the price),
+        /// and what it takes before it is offered at all: the keeper's trust, the player's level, a flag.
+        public int stock, trust, level;
+        public string flag = "";
     }
 
     /// The cost of one upgrade: tallies, a trust level and materials.
@@ -153,6 +158,7 @@ namespace Farrowgate
         public bool sells = true;               // false: the shop buys nothing from you
         public bool sellGear;                   // buys gear from your pack
         public bool wanted;                     // the market: one produce a day is wanted at a premium
+        public bool stocked = true;             // false: what it sells never runs out (Dee's bench)
         public List<string> sellTypes = new List<string>(), sellIds = new List<string>();     // what it buys; both empty: everything
         public Dictionary<string, float> sellMult = new Dictionary<string, float>();         // item type -> what it pays over the value
 
@@ -180,6 +186,10 @@ namespace Farrowgate
         /// Which map they live on ("farm" for Dee, "town" for Farrowgate's people), where their home is,
         /// and the trade they keep (a key of data/services.json; "" for none).
         public string where = "farm", home = "", keeps = "";
+        /// A flag that must be set before they live here at all (people who move in as the town grows).
+        public string needFlag = "";
+        /// Gifts they love and like: item ids, or "type:<type>" for a whole kind.
+        public readonly List<string> loves = new List<string>(), likes = new List<string>();
         public Look appearance;
         /// Armour worn over the look (slot -> item id), as the player's is shown.
         public Dictionary<string, string> armor = new Dictionary<string, string>();
@@ -289,6 +299,7 @@ namespace Farrowgate
                     slot = o.Str("slot"), set = o.Str("set"), crop = o.Str("crop"), rarity = o.Str("rarity", "common"),
                     value = o.Int("value"), heal = o.Int("heal"), defense = o.Int("defense"), hp = o.Int("hp"),
                     speed = o.Float("speed"), visual = o.Str("visual", kv.Key), floorMin = o.Int("floor_min", 1), noDrop = o.Bool("no_drop"),
+                    food = o.Bool("food", o.Str("type") == "produce"),
                 };
                 var idef = items[kv.Key];
                 ReadStats(o.Obj("stats"), idef.stats, "item " + kv.Key);
@@ -382,7 +393,11 @@ namespace Farrowgate
                 foreach (var b in o.ArrOrNew("buy"))
                 {
                     var bo = (JObj)b;
-                    s.buy.Add(new ShopEntry { item = bo.Str("item"), weapon = bo.Str("weapon"), n = bo.Int("n", 1), price = bo.Int("price"), floor = bo.Int("floor") });
+                    s.buy.Add(new ShopEntry
+                    {
+                        item = bo.Str("item"), weapon = bo.Str("weapon"), n = bo.Int("n", 1), price = bo.Int("price"), floor = bo.Int("floor"),
+                        stock = bo.Int("stock"), trust = bo.Int("trust"), level = bo.Int("level"), flag = bo.Str("flag"),
+                    });
                 }
                 var up = o.Obj("upgrades");
                 if (up != null)
@@ -396,6 +411,7 @@ namespace Farrowgate
                 s.sells = o.Bool("sells", true);
                 s.sellGear = o.Bool("sell_gear", !o.Has("sell_types") && !o.Has("sell_ids"));
                 s.wanted = o.Bool("wanted");
+                s.stocked = o.Bool("stocked", true);
                 foreach (var t in o.ArrOrNew("sell_types")) s.sellTypes.Add((string)t);
                 foreach (var t in o.ArrOrNew("sell_ids")) s.sellIds.Add((string)t);
                 var sm = o.Obj("sell_mult");
@@ -409,9 +425,11 @@ namespace Farrowgate
                 var n = new NpcDef
                 {
                     id = kv.Key, name = o.Str("name"), role = o.Str("role"), bossDead = o.Str("boss_dead"),
-                    where = o.Str("where", "farm"), home = o.Str("home"), keeps = o.Str("keeps"),
+                    where = o.Str("where", "farm"), home = o.Str("home"), keeps = o.Str("keeps"), needFlag = o.Str("need_flag"),
                     appearance = Look.FromJson(o.Obj("appearance")),
                 };
+                foreach (var x in o.ArrOrNew("loves")) n.loves.Add((string)x);
+                foreach (var x in o.ArrOrNew("likes")) n.likes.Add((string)x);
                 var ar = o.Obj("armor");
                 if (ar != null) foreach (var a in ar) n.armor[a.Key] = (string)a.Value;
                 foreach (var s in o.Arr("schedule"))

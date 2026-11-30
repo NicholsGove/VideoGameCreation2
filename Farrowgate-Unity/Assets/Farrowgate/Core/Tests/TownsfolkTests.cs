@@ -72,7 +72,8 @@ namespace Farrowgate
                 Rig.Check(d.rest.Count > 0, d.id + " has words off duty");
                 if (d.keeps == "") continue;
                 keepers.Add(d.keeps);
-                var sv = Services.Def(g, d.keeps);
+                // the data's own trade (some wait for a town project before they open: see Settlements.Needs)
+                g.Data.services.services.TryGetValue(d.keeps, out var sv);
                 Rig.Check(sv != null && sv.keeper.Contains(Npc.FirstOf(d.name)), d.id + " is the keeper named at " + d.keeps + " (" + (sv != null ? sv.keeper : "none") + ")");
                 Rig.Check(g.Data.interiors.rooms[d.keeps].hasKeeper, d.keeps + "'s room has a place behind the counter");
                 // whenever the trade is open, its keeper is at work there

@@ -80,6 +80,14 @@
   "rest": [
    "The chancery is closed. So is my patience.",
    "The gardens at dusk are the only quiet place in the capital."
+  ],
+  "loves": [
+   "fish_eel"
+  ],
+  "likes": [
+   "rootglass",
+   "honey_cake",
+   "fish_carp"
   ]
  },
  "torvald": {
@@ -163,6 +171,14 @@
   "rest": [
    "The forge is cooling. So am I.",
    "I watch the arena of an evening. Bad form, most of them."
+  ],
+  "loves": [
+   "rare_metal"
+  ],
+  "likes": [
+   "copper_ore",
+   "scrap",
+   "chitin"
   ]
  },
  "isembard": {
@@ -246,6 +262,14 @@
   "rest": [
    "Shop's shut. Ask me about rifling tomorrow.",
    "The plaza fountain is the only thing in this city that isn't for sale."
+  ],
+  "loves": [
+   "rare_metal"
+  ],
+  "likes": [
+   "copper_ore",
+   "scrap",
+   "chitin"
   ]
  },
  "sylvane": {
@@ -329,6 +353,13 @@
   "rest": [
    "The tower is closed. Magic rests too.",
    "The garden roses answer to no rune. I find that restful."
+  ],
+  "loves": [
+   "rootglass"
+  ],
+  "likes": [
+   "glowcap",
+   "resin"
   ]
  },
  "perrin": {
@@ -412,6 +443,13 @@
   "rest": [
    "The cases are locked till morning.",
    "Lamplight and gold. I never tire of it."
+  ],
+  "loves": [
+   "rootglass"
+  ],
+  "likes": [
+   "glowcap",
+   "resin"
   ]
  },
  "celestine": {
@@ -495,6 +533,13 @@
   "rest": [
    "Closed, darling. Even needles sleep.",
    "The plaza in the evening: the best-dressed hour in the realm."
+  ],
+  "loves": [
+   "honey_cake"
+  ],
+  "likes": [
+   "type:produce",
+   "glowcap"
   ]
  },
  "hesk": {
@@ -578,6 +623,14 @@
   "rest": [
    "Ledgers closed. Ask tomorrow.",
    "Arena's good sport of an evening. Cheap, too."
+  ],
+  "loves": [
+   "rare_metal"
+  ],
+  "likes": [
+   "copper_ore",
+   "scrap",
+   "chitin"
   ]
  },
  "aldous": {
@@ -661,6 +714,14 @@
   "rest": [
    "The guild hall's closed. The arena isn't.",
    "Swing, step, breathe. Rowan learned that from me."
+  ],
+  "loves": [
+   "fish_eel"
+  ],
+  "likes": [
+   "rootglass",
+   "honey_cake",
+   "fish_carp"
   ]
  },
  "vex": {
@@ -744,6 +805,13 @@
   "rest": [
    "Off the hunt for tonight.",
    "I watch people in the plaza. Habit."
+  ],
+  "loves": [
+   "honey_cake"
+  ],
+  "likes": [
+   "type:produce",
+   "glowcap"
   ]
  },
  "orlaith": {
@@ -827,6 +895,13 @@
   "rest": [
    "The Academy is closed. The questions keep.",
    "The gardens are where I do my thinking."
+  ],
+  "loves": [
+   "rootglass"
+  ],
+  "likes": [
+   "glowcap",
+   "resin"
   ]
  },
  "benedict": {
@@ -910,6 +985,13 @@
   "rest": [
    "The Emporium is shut. Even I have to count sometimes.",
    "The plaza at night: all the money in the realm walking past."
+  ],
+  "loves": [
+   "honey_cake"
+  ],
+  "likes": [
+   "type:produce",
+   "glowcap"
   ]
  },
  "valen": {
@@ -993,6 +1075,13 @@
   "rest": [
    "The vault is sealed till morning.",
    "The chancery's lamps burn late. So do I."
+  ],
+  "loves": [
+   "honey_cake"
+  ],
+  "likes": [
+   "type:produce",
+   "glowcap"
   ]
  },
  "mirabel": {
@@ -1076,6 +1165,13 @@
   "rest": [
    "No bids after hours.",
    "Watching the plaza tells me what will sell tomorrow."
+  ],
+  "loves": [
+   "honey_cake"
+  ],
+  "likes": [
+   "type:produce",
+   "glowcap"
   ]
  },
  "zephyrine": {
@@ -1159,6 +1255,13 @@
   "rest": [
    "The shop's shut, dear. Curios need their rest.",
    "The roses here grow from cuttings I brought up from the twelfth floor. Hush."
+  ],
+  "loves": [
+   "honey_cake"
+  ],
+  "likes": [
+   "type:produce",
+   "glowcap"
   ]
  },
  "gideon": {
@@ -1242,6 +1345,14 @@
   "rest": [
    "The armoury's barred.",
    "The arena of an evening. Good for business."
+  ],
+  "loves": [
+   "rare_metal"
+  ],
+  "likes": [
+   "copper_ore",
+   "scrap",
+   "chitin"
   ]
  },
  "pim": {
@@ -1325,6 +1436,14 @@
   "rest": [
    "The manor is shut for the night. Unless it's yours.",
    "I walk the gardens of an evening. Professional interest."
+  ],
+  "loves": [
+   "fish_eel"
+  ],
+  "likes": [
+   "rootglass",
+   "honey_cake",
+   "fish_carp"
   ]
  },
  "seraphine": {
@@ -1425,6 +1544,14 @@
     "reward_trust": 3,
     "reward_tallies": 600
    }
+  ],
+  "loves": [
+   "fish_eel"
+  ],
+  "likes": [
+   "rootglass",
+   "honey_cake",
+   "fish_carp"
   ]
  },
  "edric": {
@@ -1508,6 +1635,14 @@
   "rest": [
    "Evening. Mind the carpets.",
    "The plaza is where one is seen. I'm being seen."
+  ],
+  "loves": [
+   "fish_eel"
+  ],
+  "likes": [
+   "rootglass",
+   "honey_cake",
+   "fish_carp"
   ]
  },
  "maren": {
@@ -1608,6 +1743,14 @@
     "reward_trust": 3,
     "reward_tallies": 800
    }
+  ],
+  "loves": [
+   "fish_eel"
+  ],
+  "likes": [
+   "rootglass",
+   "honey_cake",
+   "fish_carp"
   ]
  },
  "aurelia": {
@@ -1703,6 +1846,14 @@
     "reward_trust": 3,
     "reward_tallies": 3000
    }
+  ],
+  "loves": [
+   "fish_eel"
+  ],
+  "likes": [
+   "rootglass",
+   "honey_cake",
+   "fish_carp"
   ]
  },
  "ambrose": {
@@ -1774,6 +1925,14 @@
   "rest": [
    "The court is closed for the evening.",
    "Even stewards sit down. Rarely."
+  ],
+  "loves": [
+   "fish_eel"
+  ],
+  "likes": [
+   "rootglass",
+   "honey_cake",
+   "fish_carp"
   ]
  }
 }
