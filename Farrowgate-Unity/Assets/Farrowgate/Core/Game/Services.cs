@@ -359,10 +359,10 @@ namespace Farrowgate
 
         // ------------------------------------------------------------ the bank
 
-        public const float InterestRate = 0.02f;
+        public const int InterestPercent = 2;      // whole numbers: a float rate rounds 2% of 500 down to 9 in the player
         public const int InterestCap = 40;
 
-        public static int InterestFor(int balance) => Math.Min(InterestCap, (int)(balance * InterestRate));
+        public static int InterestFor(int balance) => Math.Min(InterestCap, (int)((long)balance * InterestPercent / 100));
 
         /// Called once a day, as the new day starts.
         public static void NewDay(Game g)

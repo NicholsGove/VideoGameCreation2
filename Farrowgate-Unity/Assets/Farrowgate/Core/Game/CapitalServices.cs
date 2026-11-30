@@ -11,12 +11,12 @@ namespace Farrowgate
     {
         // ------------------------------------------------------------ the Crown Bank
 
-        public const float RoyalInterestRate = 0.03f;
+        public const int RoyalInterestPercent = 3;
         public const int RoyalInterestCap = 150;
 
         /// The morning's interest: Farrowgate's rate, or the royal account's.
         public static int InterestFor(Game g, int balance) =>
-            g.W.town.royalAccount ? Math.Min(RoyalInterestCap, (int)(balance * RoyalInterestRate)) : InterestFor(balance);
+            g.W.town.royalAccount ? Math.Min(RoyalInterestCap, (int)((long)balance * RoyalInterestPercent / 100)) : InterestFor(balance);
 
         public static bool OpenRoyalAccount(Game g, ServiceDef d, out string why)
         {

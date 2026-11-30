@@ -21,7 +21,7 @@ namespace Farrowgate
             ui.r.Icon("tallies", c.x, y);
             ui.Label("In the bank: " + t.bank, c.x + 19, y + 4, Ink.Accent);
             y += 20;
-            string info = "Interest is paid each morning: " + (int)(Services.InterestRate * 100) + " in the hundred, up to " + Services.InterestCap + " a day. "
+            string info = "Interest is paid each morning: " + Services.InterestPercent + " in the hundred, up to " + Services.InterestCap + " a day. "
                 + (t.lastInterest > 0 ? "This morning's was " + t.lastInterest + "." : "Tomorrow's will be " + Services.InterestFor(t.bank) + ".");
             ui.Para(info, c.x, y, (int)c.w, Ink.Muted);
             y = c.y + 96;
