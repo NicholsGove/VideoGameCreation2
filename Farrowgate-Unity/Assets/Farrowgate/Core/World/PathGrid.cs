@@ -18,6 +18,8 @@ namespace Farrowgate
         readonly bool[] open;
         readonly int w, h;
         readonly Dictionary<long, List<Vec2i>> cache = new Dictionary<long, List<Vec2i>>();
+        public const int CacheLimit = 512;
+        public int CacheCount => cache.Count;
 
         public PathGrid(MapBase map)
         {
@@ -147,6 +149,8 @@ namespace Farrowgate
                     result.Reverse();
                 }
             }
+            // a long stay on one map must not grow the cache without end
+            if (cache.Count >= CacheLimit) cache.Clear();
             cache[key] = result;
             return result;
         }

@@ -768,8 +768,69 @@ def st_defeat():
     return [t]
 
 
+
+# ------------------------------------------------------------------ the world beyond the farm (city plan, Phase 8)
+
+def town_day():
+    """Farrowgate by day: a market tune, plucked and bright, with a busy shaker."""
+    prog = ['D', 'G', 'D', 'A', 'Bm', 'G', ['A', 'A7'], 'D', 'G', 'D', 'Em', 'A', 'D', 'G', ['A', 'A7'], 'D']
+    t = Track('town_day', 'D', 'mixolydian', 112, 32, prog, seed=71, rt60=1.4, loudness=-18)
+    t.arp('pluck', [0, 2, 1, 2, 0, 2, 1, 3], sub=2, octave=3, vel=0.3, pan=-0.3)
+    t.arp('harp', [2, None, 1, None, 0, None, 1, None], sub=2, octave=4, vel=0.14, pan=0.35, bars=range(8, 32))
+    t.bass('pastoral', 2, 0.42)
+    t.melody('flute', 74, 90, 'mid', 0.32, bars=range(0, 16), pan=0.1, seed=72)
+    t.melody('kalimba', 79, 93, 'mid', 0.22, bars=range(16, 32), pan=-0.1, seed=73)
+    t.drums({'shaker': 'x.o.x.o.x.o.x.o.', 'kick': 'x.......x...x...', 'rim': '....o.......o.o.'}, vel=0.66, send=0.1)
+    return [t]
+
+
+def town_night():
+    """Farrowgate (and the capital) after dark: lamplight and a tavern's warmth, slow keys."""
+    prog = ['Am7', 'Dm7', 'G7', 'Cmaj7', 'Fmaj7', 'Dm7', 'E7', 'Am7', 'Am7', 'Dm7', 'G7', 'Cmaj7', 'Fmaj7', 'Bm', 'E7', 'Am']
+    t = Track('town_night', 'A', 'minor', 70, 16, prog, seed=81, rt60=2.6, loudness=-21)
+    t.pad('pad', 3, 0.18, send=0.6, voicing=4)
+    t.arp('keys', [0, 2, 1, 2], sub=1, octave=4, vel=0.2, pan=-0.2)
+    t.bass('long', 2, 0.3)
+    t.melody('flute', 69, 84, 'slow', 0.24, bars=range(4, 16), pan=0.2, send=0.6, seed=82)
+    t.drums({'rim': '........o.......'}, vel=0.35, bars=range(8, 16))
+    return [t]
+
+
+def forest_day():
+    """The Northern Forest: harp and flute under the canopy, birdsong high in the branches."""
+    prog = ['Em', 'D', 'C', 'D', 'Em', 'Bm', 'C', 'D', 'G', 'D', 'C', 'Em', 'Am', 'C', ['D', 'Dsus4'], 'Em']
+    t = Track('forest_day', 'E', 'dorian', 80, 16, prog, seed=91, rt60=2.8, loudness=-20)
+    t.pad('strings', 3, 0.14, send=0.6)
+    t.arp('harp', [0, 1, 2, 3, 2, 1, None, None], sub=2, octave=4, vel=0.18, pan=-0.25)
+    t.bass('long', 2, 0.28)
+    t.melody('flute', 71, 88, 'slow', 0.28, bars=range(4, 16), pan=0.15, send=0.6, seed=92)
+    # birds: short high trills here and there
+    for b in range(16):
+        for k in range(2):
+            st = b * 4 + t.rng.random() * 4
+            base = 96 + int(t.rng.integers(0, 5))
+            for j in range(int(t.rng.integers(2, 5))):
+                t.add(st + j * 0.09, 0.05, base + (j % 2) * 2, 0.05, 'kalimba', 0.9 * (t.rng.random() * 2 - 1), 0.55)
+    return [t]
+
+
+def capital_day():
+    """The Grand Capital: brass and strings over a stately pulse, a fanfare at each turn."""
+    prog = ['C', 'F', 'C', 'G', 'Am', 'F', 'D', 'G', 'C', 'F', 'Am', 'Em', 'F', 'D', ['G', 'G7'], 'C']
+    t = Track('capital_day', 'C', 'lydian', 92, 32, prog, seed=101, rt60=2.4, loudness=-18)
+    t.pad('strings', 3, 0.2, send=0.5)
+    t.arp('harp', [0, 1, 2, 1], sub=2, octave=4, vel=0.16, pan=-0.3)
+    t.bass('pastoral', 2, 0.4)
+    t.melody('brass', 67, 84, 'mid', 0.3, bars=range(0, 16), pan=0.15, seed=102)
+    t.melody('flute', 76, 91, 'mid', 0.28, bars=range(16, 32), pan=0.1, seed=103)
+    for b in range(0, 32, 4):
+        t.hit(b * 4, 'timpani', 0.38, 0, 0.35)
+        t.add(b * 4 + 3, 0.5, 84, 0.12, 'bell', 0.35, 0.6)
+    t.drums({'snare': '....o.......o...', 'kick': 'x.......x.......'}, vel=0.5, bars=range(8, 32))
+    return [t]
+
 PIECES = [title, farm_day, farm_night, explore_shallow, explore_deep, explore_abyss, combat_a, combat_b, elite, bosses, sanctum,
-          st_achievement, st_victory, st_secret, st_awaken, st_defeat]
+          st_achievement, st_victory, st_secret, st_awaken, st_defeat, town_day, town_night, forest_day, capital_day]
 
 
 def main():

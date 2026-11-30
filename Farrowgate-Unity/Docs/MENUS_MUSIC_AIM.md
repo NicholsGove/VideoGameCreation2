@@ -73,6 +73,9 @@ Each change is saved at once. Every tab has a reset with a confirmation. The hel
 |---|---|
 | Title screen | `title` |
 | Farm by day / by night (20:00-05:00) | `farm_day`, `farm_night` |
+| Farrowgate by day / by night, and its rooms (the road keeps the farm's) | `town_day`, `town_night` |
+| The Northern Forest by day / by night | `forest_day`, `farm_night` |
+| The Grand Capital by day / by night, and its rooms | `capital_day`, `town_night` |
 | Floors 1-7 / 8-14 / 15+ and the Endless | `explore_shallow`, `explore_deep`, `explore_abyss` |
 | Inside a found secret sanctum | `sanctum` |
 | An enemy that has noticed you, within 230 px (also farm raids) | `combat_a` or `combat_b` (never the same twice running) |

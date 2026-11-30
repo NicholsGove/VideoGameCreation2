@@ -317,6 +317,8 @@ namespace Farrowgate
                 if (step == 0 && to != t.larder) step = Math.Sign(to - t.larder);
                 t.larder = Mth.Clamp(t.larder + step, 0, LarderMax);
             }
+            // the auction's lots bought long ago ("day:lot") need not be remembered
+            t.lotsBought.RemoveWhere(k => { int c = k.IndexOf(':'); return c > 0 && int.TryParse(k.Substring(0, c), out int d) && g.W.day - d > 30; });
             // what was bought at a day's stall, or long enough ago to be back on the shelf
             keys = new List<string>(t.sold.Keys);
             foreach (var k in keys)

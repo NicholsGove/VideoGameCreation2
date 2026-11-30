@@ -127,7 +127,7 @@ namespace Farrowgate
             r.Frames(120);
             foreach (var e in g.Map.entities) if (e is Enemy) foes++;
             Rig.Check(foes == 0, "nothing hostile walks the town");
-            Rig.Check(g.Music.Category.StartsWith("farm"), "the calm music plays (" + g.Music.Category + ")");
+            Rig.Check(g.Music.Category.StartsWith("farm") || g.Music.Category.StartsWith("town"), "the calm music plays, the town's own since Phase 8 (" + g.Music.Category + ")");
             g.SaveGame();
             var r2 = new Rig(files, 5, r.host);
             Rig.Check(r2.g.LoadGame(), "a save made in town loads");

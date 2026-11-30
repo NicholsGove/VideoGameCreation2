@@ -55,12 +55,14 @@ namespace Farrowgate
         public const int ViewW = 480, ViewH = 270;
         public readonly Game g;
         public readonly TestSaveHost host;
+        public readonly IFiles files;
         public readonly InputState input = new InputState { usingGamepad = true };
         public readonly Frame frame;
 
         public Rig(IFiles files, long seed = 4242, TestSaveHost host = null)
         {
             this.host = host ?? new TestSaveHost();
+            this.files = files;
             g = new Game(files, this.host);
             g.Rnd = new Rng(seed);
             g.SfxEnabled = false;
@@ -178,6 +180,7 @@ namespace Farrowgate
             all.AddRange(GateTests.All());
             all.AddRange(CapitalTests.All());
             all.AddRange(EconomyTests.All());
+            all.AddRange(WorldSaveTests.All());
             return all;
         }
     }

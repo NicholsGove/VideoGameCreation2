@@ -17,7 +17,11 @@
   "elite": ["elite"],
   "boss": ["boss_a", "boss_b"],
   "boss_final": ["boss_final"],
-  "sanctum": ["sanctum"]
+  "sanctum": ["sanctum"],
+  "town_day": ["town_day"],
+  "town_night": ["town_night"],
+  "forest_day": ["forest_day"],
+  "capital_day": ["capital_day"]
  },
  "depth": { "deep": 8, "abyss": 15 },
  "layers": ["boss_a", "boss_b", "boss_final"],

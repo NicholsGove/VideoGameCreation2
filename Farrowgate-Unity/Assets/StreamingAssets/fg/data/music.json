@@ -41,6 +41,18 @@
   ],
   "sanctum": [
    "sanctum"
+  ],
+  "town_day": [
+   "town_day"
+  ],
+  "town_night": [
+   "town_night"
+  ],
+  "forest_day": [
+   "forest_day"
+  ],
+  "capital_day": [
+   "capital_day"
   ]
  },
  "depth": {

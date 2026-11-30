@@ -24,7 +24,7 @@ The brief is the "Village, Outer City & Inner City Expansion" prompt. This file 
   - the day clock and new days, money (tallies), items and inventory, recipes and the forge;
   - farming, quests, the journal and achievements;
   - classes and powers, bosses, saves with backups, and the music director.
-- **Saves always resume at the farm.** The farm's layout and buildings are in the save (`W.buildings`, `W.farm`).
+- **Saves always resumed at the farm** (until Phase 8). The farm's layout and buildings are in the save (`W.buildings`, `W.farm`).
 - **"Not in a dungeon" was treated as "at the farm"** by several checks (build mode, respec and others). A town breaks that, so `Game.AtFarm` is added and used where the farm itself is meant.
 
 ## 2. How the brief maps onto this game
@@ -49,7 +49,7 @@ The brief is the "Village, Outer City & Inner City Expansion" prompt. This file 
 | 5 | The Northern Forest, the Golden Gates, their guards and the "Prove Your Worth" quest, with the gates opening | Done |
 | 6 | The Grand Capital: its districts, upgraded services, the palace (closed until the story allows) | Done |
 | 7 | Economy: restocking, supply and demand, merchant relationships, and village development | Done |
-| 8 | Saves for all of it, resuming where the player was, performance and a full test pass | |
+| 8 | Saves for all of it, resuming where the player was, performance and a full test pass | Done |
 
 Every phase ends with the full test run, screenshots looked at, and a note here of what was done and what was not.
 
@@ -349,4 +349,38 @@ The economy behind every counter, the keepers as people the player gets to know,
   - **NPC-to-NPC trade** (keepers restocking from each other, or from the farm) is not simulated.
   - **The new residents have no requests of their own** apart from Bryony's.
   - **Not tried in the Unity editor or a built copy** (the licence).
+
+## Phase 8 record (30 November 2026)
+
+Saves for the whole world, its own music for each place, what it all costs to run, and a full test pass.
+
+- **Resuming where the player was** (`Game/Game.cs`, `Game/State.cs`):
+  - Every save writes down the map the player is on and where they stand: the farm, the road, Farrowgate, any room, the forest or the capital (`WorldState.place`, `px`, `py`). "Continue" builds that map and puts the player back on that spot, at the hour it was. People are where their day has them then (their positions come from their schedules, so nothing else needs saving).
+  - A save taken on a floor of the Cuttings resumes at the farm, as before: the run itself is never saved.
+  - Safe fallbacks: a room that is gone or not yet built, the capital without leave to enter, the palace while it is shut, or anything unknown resumes at the farm. A spot something now stands on resumes at that map's own way in. A save from before Phase 8 has no place and resumes at the farm.
+  - Walking from one map to the next asks for a save, so quitting just after arriving resumes there. Crash recovery still brings the player home to the farm, on purpose.
+  - Everything the expansion added was already saved (Phases 3 to 7: the bank, contracts, books, fish, forage, the capital's accounts, the auction, stock, gluts, the larder, projects, gifts, trust and requests); the test below checks it across a resume.
+- **Music for each place** (environmental audio): four new pieces made by `Tools/music/compose.py` (as all the game's music is): `town_day` (a plucked market tune), `town_night` (warm keys, also the capital's night), `forest_day` (harp and flute with birdsong) and `capital_day` (brass, strings and timpani). The forest at night has the farm's crickets; the road keeps the farm's music. A room plays its settlement's. Fights still bring the fight music anywhere. They match the other tracks' loudness, with the same Unity import settings.
+- **Optimisation and bounds:**
+  - The path-finder's route memory is capped (512 routes per map), and auction lots bought more than 30 days ago are forgotten, so a long game cannot grow them without end. The stock book, gluts and stall purchases were already pruned (Phase 7).
+  - Measured (`perf:` test, through `Tools/corerun`), at each place's busiest:
+
+| Place | A tick | Building a frame | Building the map |
+|---|---|---|---|
+| Farrowgate at 18:00, everything built | 0.014 ms | 0.21 ms | 3.9 ms |
+| The Grand Capital at 18:00 | 0.011 ms | 0.18 ms | 3.0 ms |
+| The forest at night, beasts abroad | 0.014 ms | 0.19 ms | 1.4 ms |
+| The road | 0.003 ms | 0.14 ms | 0.5 ms |
+| The farm | 0.003 ms | 0.13 ms | 0.3 ms |
+| The tavern of an evening | 0.004 ms | 0.07 ms | 0.1 ms |
+
+  - After forty busy days the save is about 22 KB, written in well under a millisecond.
+  - These are the core's own costs, without Unity's drawing of the frame, which this cannot measure.
+- **Tests:** `Tests/WorldSaveTests.cs`, 6 tests: resuming in every kind of place, on the spot, and from a floor at the farm; the fallbacks and an old save; the day, shelves, projects, trust, requests and people after a resume; each place's music; the costs above, with budgets (a tick under 2 ms, a frame under 4 ms, a map under 150 ms, a save under 400 KB); and three laps of the whole world, by day and night, in and out of doors, saving all the way, then resuming where it ended.
+  - One existing check changed: the town's "calm music plays" check now accepts the town's own calm music.
+  - Result: 177 tests and 106 smoke checks pass.
+- **Not yet:**
+  - **Not tried in the Unity editor or a built copy**: the editor's licence still needs renewing in Unity Hub. All of the expansion has been tested through `Tools/corerun` and painted pictures only, so the next step is to open the project in Unity, let it import the new scripts and music, play it, and make a Windows build.
+  - **No ambient sound effects** (crowd murmur, wind, water): each place has its own music, and the existing sound effects play as before.
+  - **Multiplayer** is still only planned: nothing here assumes one player beyond what the game already did, and the auction's bidders are the capital's traders.
 

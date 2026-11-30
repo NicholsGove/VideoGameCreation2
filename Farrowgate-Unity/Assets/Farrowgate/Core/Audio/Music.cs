@@ -1,7 +1,7 @@
 // Which music plays, decided from what is really happening in the game.
 //
 // Every tick the director looks at the state (the title, the farm by day or
-// by night, a floor and how deep it is, a secret sanctum, enemies that have
+// by night, Farrowgate, the forest and the capital, a floor and how deep it is, a secret sanctum, enemies that have
 // noticed the player, an elite or mini-boss among them, a keeper fighting)
 // and picks a category. Higher categories win: a keeper's music is never
 // replaced by a passing rat, and combat music lingers a few seconds after the
@@ -51,6 +51,10 @@ namespace Farrowgate
             C("boss", "boss_a", "boss_b");
             C("boss_final", "boss_final");
             C("sanctum", "sanctum");
+            C("town_day", "town_day");
+            C("town_night", "town_night");
+            C("forest_day", "forest_day");
+            C("capital_day", "capital_day");
             foreach (var l in new[] { "boss_a", "boss_b", "boss_final" }) d.layers.Add(l);
             void S(string id, float sec, float duck, int prio) => d.stings[id] = new StingDef { id = id, track = "st_" + id, seconds = sec, duck = duck, priority = prio };
             S("achievement", 4.2f, 0.5f, 1);
@@ -243,7 +247,16 @@ namespace Farrowgate
             if (g.Map is Home || g.Map is OpenMap || g.Map is Interior)
             {
                 float t = g.W != null ? g.W.time : 12f;
-                return t >= 20f || t < 5f ? "farm_night" : "farm_day";
+                bool night = t >= 20f || t < 5f;
+                // each place beyond the farm has its own music (a room plays its settlement's);
+                // the road keeps the farm's, the capital at night is as quiet as Farrowgate,
+                // and the forest at night has the farm's crickets
+                string place = g.Map is Town ? "town" : g.Map is Capital ? "capital" : g.Map is Forest ? "forest" : g.Map is Interior room ? room.settlement : "";
+                string want = place == "" ? "" : place + (night ? "_night" : "_day");
+                if (want == "capital_night") want = "town_night";
+                if (want == "forest_night") want = "farm_night";
+                if (want != "" && D.categories.ContainsKey(want)) return want;
+                return night ? "farm_night" : "farm_day";
             }
             return "explore_shallow";
         }

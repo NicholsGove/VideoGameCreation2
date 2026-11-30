@@ -105,6 +105,10 @@ namespace Farrowgate
         public Dictionary<string, int> storage = new Dictionary<string, int>();
         public Dictionary<string, NpcState> npc = new Dictionary<string, NpcState>();
         public TownState town = new TownState();
+        /// Where the player was when the game was saved, to resume there: a map beyond the dungeon
+        /// ("home", "road", "town", "forest", "capital", "interior:<building>"; "" for the farm) and the spot on it.
+        public string place = "";
+        public float px, py;
     }
 
 
@@ -150,6 +154,7 @@ namespace Farrowgate
                 { "day", w.day }, { "time", (double)w.time }, { "flags", flags }, { "farm", farm }, { "buildings", b },
                 { "storage", Counts(w.storage) }, { "npc", npc }, { "next_raid", w.nextRaidDay }, { "last_raid", w.lastRaidDay },
                 { "town", w.town.ToJson() },
+                { "place", w.place }, { "px", (double)w.px }, { "py", (double)w.py },
             };
         }
 
@@ -188,6 +193,9 @@ namespace Farrowgate
                         giftDay = Math.Max(0, n.Int("gift_day")), spent = Math.Max(0, n.Int("spent")), customDay = Math.Max(0, n.Int("custom_day")), customToday = Math.Max(0, n.Int("custom_today")) };
                 }
             w.town = TownState.FromJson(o.Obj("town"));
+            w.place = o.Str("place");
+            w.px = o.Float("px");
+            w.py = o.Float("py");
             return w;
         }
 

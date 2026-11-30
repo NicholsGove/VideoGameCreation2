@@ -568,6 +568,7 @@ namespace Farrowgate
         public bool SaveGame()
         {
             if (!Started || P == null || W == null) return false;
+            NotePlace();
             try
             {
                 Host.WriteSave(SaveFile.Wrap(ToJson()));
@@ -581,6 +582,69 @@ namespace Farrowgate
                 Report("While saving", e);
                 return false;
             }
+        }
+
+        /// Remember where the player stands, so the save resumes there. Only the world
+        /// beyond the dungeon: a save taken on a floor resumes at the farm, as it always has.
+        void NotePlace()
+        {
+            if (Map == null || Map.player == null) return;
+            if (!(Map is Home || Map is OpenMap || Map is Interior) || InRegion)
+            {
+                W.place = "";
+                W.px = W.py = 0f;
+                return;
+            }
+            W.place = MapKind;
+            W.px = Map.player.pos.x;
+            W.py = Map.player.pos.y;
+        }
+
+        /// The map a save resumes on: where it was taken, if that place is still there
+        /// (and still open to the player); the farm otherwise.
+        public string ResumeKind()
+        {
+            string k = W.place ?? "";
+            if (k == "road" || k == "town" || k == "forest" || k == "home") return k;
+            if (k == "capital") return Flag(Forest.AccessFlag) ? k : "home";
+            if (k.StartsWith("interior:"))
+            {
+                string key = k.Substring(9);
+                if (!Interior.Exists(this, key) || !Settlements.Stands(this, key)) return "home";
+                if (Settlements.MapOf(key) == "capital" && !Flag(Forest.AccessFlag)) return "home";
+                if (key == "palace" && !Interior.PalaceOpen(this)) return "home";
+                return k;
+            }
+            return "home";
+        }
+
+        /// Where the player is, in words ("You are in Farrowgate").
+        public string PlaceName()
+        {
+            switch (MapKind)
+            {
+                case "road": return "You are on the Farrow Road";
+                case "town": return "You are in Farrowgate";
+                case "forest": return "You are in the Northern Forest";
+                case "capital": return "You are in the Grand Capital";
+                case "home": return "You are at the farm";
+            }
+            if (MapKind.StartsWith("interior:")) return "You are in " + Settlements.TitleOf(MapKind.Substring(9));
+            return "You are at the farm";
+        }
+
+        /// Build the map the save was taken on and put the player back on their spot
+        /// (or at the map's own way in, if something now stands there).
+        void Resume()
+        {
+            string kind = ResumeKind();
+            ArriveAt = "resume";
+            LoadMap(kind);
+            var pl = Map?.player;
+            if (pl == null || kind != W.place) return;
+            var at = new Vec2(W.px, W.py);
+            bool inside = at.x > MapBase.T && at.y > MapBase.T && at.x < (Map.width - 1) * MapBase.T && at.y < (Map.height - 1) * MapBase.T;
+            if (inside && !Map.physics.Blocked(at, 5f)) pl.pos = at;
         }
 
         /// Load the newest save that is intact. A save that was cut short or
@@ -935,11 +999,11 @@ namespace Farrowgate
                 Toast("Could not load the save.");
                 return;
             }
-            // a save always resumes at the farm, rested
+            // a save resumes where it was taken (beyond the dungeon), rested
             P.hp = P.MaxHp();
             ClosePanel();
-            LoadMap("home");
-            Toast("Welcome back, " + P.name + ". Day " + W.day + ".");
+            Resume();
+            Toast("Welcome back, " + P.name + ". Day " + W.day + "." + (MapKind != "home" ? " " + PlaceName() + "." : ""));
             if (LoadedFromBackup) Toast("The newest save was damaged, so an earlier one was loaded.");
         }
 
@@ -1025,6 +1089,8 @@ namespace Farrowgate
                 // the new map reads the arrival while it is built; LoadMap clears it after
                 ArriveAt = arrive;
                 LoadMap(kind);
+                // the world beyond the dungeon is saved as the player walks it, so a quit resumes here
+                if (!InRegion) RequestSave();
             });
             FadeTo(0f, dark, 0.3f);
             Then(EndFlow);
