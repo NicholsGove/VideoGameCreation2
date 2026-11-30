@@ -177,6 +177,9 @@ namespace Farrowgate
     public sealed class NpcDef
     {
         public string id, name, role, bossDead;
+        /// Which map they live on ("farm" for Dee, "town" for Farrowgate's people), where their home is,
+        /// and the trade they keep (a key of data/services.json; "" for none).
+        public string where = "farm", home = "", keeps = "";
         public Look appearance;
         public List<ScheduleSlot> schedule = new List<ScheduleSlot>();
         public List<int> trustThresholds = new List<int>();
@@ -234,6 +237,7 @@ namespace Farrowgate
         public BoonData boons = new BoonData();
         public Dictionary<string, EnchantDef> enchants = new Dictionary<string, EnchantDef>();
         public ServiceData services = new ServiceData();
+        public InteriorData interiors = new InteriorData();
         public FarmRaidDef farmRaid = new FarmRaidDef();
         public MusicDef music = MusicDef.Default();
         public readonly Dictionary<string, SetDef> sets = new Dictionary<string, SetDef>();
@@ -390,6 +394,7 @@ namespace Farrowgate
                 var n = new NpcDef
                 {
                     id = kv.Key, name = o.Str("name"), role = o.Str("role"), bossDead = o.Str("boss_dead"),
+                    where = o.Str("where", "farm"), home = o.Str("home"), keeps = o.Str("keeps"),
                     appearance = Look.FromJson(o.Obj("appearance")),
                 };
                 foreach (var s in o.Arr("schedule"))
@@ -406,7 +411,7 @@ namespace Farrowgate
                     foreach (var l in (JArr)tk.Value) lines.Add((string)l);
                     n.talk[int.Parse(tk.Key)] = lines;
                 }
-                foreach (var l in o.Arr("rest")) n.rest.Add((string)l);
+                foreach (var l in o.ArrOrNew("rest")) n.rest.Add((string)l);
                 var q = o.Obj("quest");
                 if (q != null)
                 {
@@ -528,6 +533,7 @@ namespace Farrowgate
             if (files.Exists("data/enchants.json")) enchants = Enchants.FromJson(Json.ParseObj(files.Text("data/enchants.json")), problems);
             if (files.Exists("data/farm_events.json")) farmRaid = FarmRaidDef.FromJson(Json.ParseObj(files.Text("data/farm_events.json")));
             if (files.Exists("data/services.json")) services = ServiceData.FromJson(Json.ParseObj(files.Text("data/services.json")), problems);
+            if (files.Exists("data/interiors.json")) interiors = InteriorData.FromJson(Json.ParseObj(files.Text("data/interiors.json")), problems);
             if (files.Exists("data/music.json")) music = MusicDef.FromJson(Json.ParseObj(files.Text("data/music.json")));
         }
 

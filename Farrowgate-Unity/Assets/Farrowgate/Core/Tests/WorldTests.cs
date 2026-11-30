@@ -222,21 +222,36 @@ namespace Farrowgate
             }
             foreach (var want in new[] { "guild", "blacksmith", "gunsmith", "tavern", "clinic", "post_office", "bank", "general_store", "market_hall", "town_hall", "stables", "fishing_hut", "library", "academy", "alchemist", "bounty", "carpenter", "tailor", "enchanter", "jeweller" })
                 Rig.Check(town.buildings.ContainsKey(want), "the " + want + " is in town");
-            // a house has a sign to read; a trade's door opens its counter, under the same name (Phase 3)
+            // a house's door is answered while someone there is awake (Phase 4); a trade's while it is open
             var house = town.buildings["house_rose"];
             g.Map.player.pos = house.DoorAt + new Vec2(0, 8);
+            g.W.time = 13f;
             r.Frames(2);
-            Rig.Check(house.CanInteract(), "standing at a house's door, its sign can be read");
+            Rig.Check(house.CanInteract() && house.Prompt() == "Knock", "standing at a house's door while its people are out, it can be knocked on");
             house.Interact(g.Map.player);
-            Rig.Check(g.Hud.LastToast.StartsWith("Rose House"), "and it names the place (" + g.Hud.LastToast + ")");
+            Rig.Check(g.Map == town && g.Hud.LastToast.Contains("Rose House"), "nobody answers, and it names the place (" + g.Hud.LastToast + ")");
+            g.W.time = 18f;
+            r.Frames(2);
+            Rig.Check(house.Prompt() == "Go in", "with the Ashdowns home, it opens");
             var smith = town.buildings["blacksmith"];
             g.Map.player.pos = smith.DoorAt + new Vec2(0, 8);
             g.W.time = 12f;
             r.Frames(2);
-            Rig.Check(smith.CanInteract(), "standing at the smithy's door");
+            Rig.Check(smith.CanInteract() && smith.Prompt() == "Go in", "standing at the smithy's door");
             smith.Interact(g.Map.player);
-            Rig.Check(g.Panel is MenuPanel mp && mp.title == "The Anvil and Ember", "its counter opens under its name");
+            r.WaitIdle();
+            Rig.Check(g.Map is Interior room && room.key == "blacksmith", "it leads inside");
+            var keeper = ((Interior)g.Map).Keeper();
+            Rig.Check(keeper != null && keeper.visible, "the smith is at work");
+            g.Map.player.pos = keeper.pos + new Vec2(0, 20);
+            keeper.Interact(g.Map.player);
+            Rig.Check(g.Panel is MenuPanel mp && mp.title == "The Anvil and Ember", "and the counter opens under its name");
             g.ClosePanel();
+            g.WalkTo("town", "door:blacksmith");
+            r.WaitIdle();
+            town = (Town)g.Map;
+            smith = town.buildings["blacksmith"];
+            Rig.Check(g.Map.player.pos.DistanceTo(smith.DoorAt) < 20f, "walking out comes back to the smithy's step");
             g.Map.player.pos = smith.DoorAt + new Vec2(70, 4);
             r.Frames(2);
             Rig.Check(!smith.CanInteract(), "but not from further down the lane");

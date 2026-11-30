@@ -688,6 +688,8 @@ namespace Farrowgate
         readonly Npc npc;
         string line;
         Doll doll;
+        /// What they have just said.
+        public string Line => line ?? "";
 
         public DialoguePanel(Npc npc)
         {
@@ -700,7 +702,16 @@ namespace Farrowgate
         void Begin()
         {
             var def = npc.def;
-            if (g.Flag("boss_harrow_dead") && !g.Flag("dee_boss_line"))
+            if (def.where != "farm")
+            {
+                // townsfolk: their first words on meeting, then their off-duty talk or a greeting for the hour
+                var mem = g.NpcMemory(npc.npcId);
+                if (mem.points == 0 && mem.talkedDay == 0 && def.talk.TryGetValue(0, out var first) && first.Count > 0) Say(first[0]);
+                else if (npc.activity != "work" && def.rest.Count > 0) Say(def.rest[g.W.day % def.rest.Count]);
+                else Say(g.Hour() < 12f ? "Morning." : g.Hour() < 18f ? "Afternoon." : "Evening.");
+                return;
+            }
+            if (def.bossDead != "" && g.Flag("boss_harrow_dead") && !g.Flag("dee_boss_line"))
             {
                 g.SetFlag("dee_boss_line");
                 Say(def.bossDead);
@@ -713,17 +724,23 @@ namespace Farrowgate
         {
             var def = npc.def;
             var P = g.P;
-            var state = g.W.npc[npc.npcId];
+            var state = g.NpcMemory(npc.npcId);
             if (line == null) Begin();
             if (doll == null) doll = new Doll(g, def.appearance, null);
 
             var options = new List<string> { "Talk" };
-            bool open = npc.ShopOpen();
-            options.Add(open ? "Trade" : "Trade (the stall is open 8:00 to 18:00)");
+            bool farm = def.where == "farm";
+            if (farm)
+            {
+                bool open = npc.ShopOpen();
+                options.Add(open ? "Trade" : "Trade (the stall is open 8:00 to 18:00)");
+            }
+            else if (npc.KeepsCounter()) options.Add("See what's on offer");
             int need = 0;
             def.questNeed.TryGetValue("scrap", out need);
-            if (state.quest == 0) options.Add("Need a hand with anything?");
-            else if (state.quest == 1) options.Add("About that scrap (" + P.Total("scrap") + " of " + need + ")");
+            bool asks = !string.IsNullOrEmpty(def.questOffer);
+            if (asks && state.quest == 0) options.Add("Need a hand with anything?");
+            else if (asks && state.quest == 1) options.Add("About that scrap (" + P.Total("scrap") + " of " + need + ")");
             else if (state.step < def.chain.Count)
             {
                 var st = def.chain[state.step];
@@ -737,7 +754,7 @@ namespace Farrowgate
             var c = Open(ui, w, h, 300, topH + 4 + options.Count * (Gui.ButtonH + 2) - 2, def.name + ", " + def.role.ToLowerInvariant());
             doll.Draw(ui, new RectF(c.x, c.y, 40, 50), Delta());
             ui.Para(line, c.x + 46, c.y + 1, 228, Ink.Text);
-            ui.Label("Trust " + g.TrustLevel(npc.npcId) + " of 3", c.x + 46, c.y + textH + 3, Ink.Muted);
+            ui.Label("Trust " + g.TrustLevel(npc.npcId) + " of " + Math.Max(1, def.trustThresholds.Count - 1), c.x + 46, c.y + textH + 3, Ink.Muted);
 
             float y = c.y + topH + 4;
             string picked = null;
@@ -749,6 +766,7 @@ namespace Farrowgate
             if (picked == null) return;
             if (picked == "Talk") Talk();
             else if (picked == "Trade") g.OpenShop(npc.npcId, "shop");
+            else if (picked == "See what's on offer") { g.ClosePanel(); Services.Open(g, def.keeps, Services.TitleOf(def.keeps), npc); }
             else if (picked.StartsWith("Trade")) Say("Shop's shut. Come by the stall in the morning.");
             else if (picked.StartsWith("Need a hand")) QuestOffer();
             else if (picked.StartsWith("About that")) TurnIn();
@@ -759,14 +777,14 @@ namespace Farrowgate
 
         public void QuestOffer()
         {
-            g.W.npc[npc.npcId].quest = 1;
+            g.NpcMemory(npc.npcId).quest = 1;
             Say(npc.def.questOffer);
         }
 
         public void Talk()
         {
             string id = npc.npcId;
-            var state = g.W.npc[id];
+            var state = g.NpcMemory(id);
             int lvl = g.TrustLevel(id);
             if (!npc.def.talk.TryGetValue(lvl, out var lines) || lines.Count == 0)
             {
@@ -793,7 +811,7 @@ namespace Farrowgate
         /// The next request of the chain: offered once, then remembered as accepted.
         public void StepOffer()
         {
-            var state = g.W.npc[npc.npcId];
+            var state = g.NpcMemory(npc.npcId);
             if (state.step >= npc.def.chain.Count) return;
             var st = npc.def.chain[state.step];
             if (g.TrustLevel(npc.npcId) < st.trust) { Say("Not yet. Get to know me a little first."); return; }
@@ -805,7 +823,7 @@ namespace Farrowgate
         /// Hand in what the request needs. Nothing is taken unless all of it is there.
         public void StepTurnIn()
         {
-            var state = g.W.npc[npc.npcId];
+            var state = g.NpcMemory(npc.npcId);
             if (!state.stepActive || state.step >= npc.def.chain.Count) return;
             var st = npc.def.chain[state.step];
             if ((st.needFlag != "" && !g.Flag(st.needFlag)) || !g.P.HasAll(st.need)) { Say(st.remind); return; }
@@ -831,7 +849,7 @@ namespace Farrowgate
             var def = npc.def;
             if (g.P.Pay(def.questNeed))
             {
-                g.W.npc[npc.npcId].quest = 2;
+                g.NpcMemory(npc.npcId).quest = 2;
                 g.P.tallies += def.questRewardTallies;
                 g.AddTrust(npc.npcId, def.questRewardTrust);
                 g.P.AddXp(25);

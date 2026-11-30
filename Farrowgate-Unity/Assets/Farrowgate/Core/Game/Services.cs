@@ -128,8 +128,16 @@ namespace Farrowgate
 
         public static string Hours(ServiceDef d) => d.to - d.from >= 24f ? "open day and night" : "open " + Clock(d.from) + " to " + Clock(d.to);
 
-        /// The door of a building was used. Opens its counter, or says why not.
-        public static void Open(Game g, string key, string title)
+        /// The name on a building's sign ("" for a key with no building).
+        public static string TitleOf(string key)
+        {
+            foreach (var b in Town.Buildings) if (b.id == key) return b.title;
+            return "";
+        }
+
+        /// The keeper was spoken to at their counter (or, before there were rooms
+        /// to walk into, the door was used). Opens the counter, or says why not.
+        public static void Open(Game g, string key, string title, Npc keeper = null)
         {
             var d = Def(g, key);
             if (d == null || g.Busy) return;
@@ -139,13 +147,15 @@ namespace Farrowgate
                 return;
             }
             g.Counter = key;
-            g.OpenPanelObject(Counter(g, d, title));
+            g.OpenPanelObject(Counter(g, d, title, keeper));
         }
 
-        /// The counter: the keeper's word and what can be done here.
-        public static Panel Counter(Game g, ServiceDef d, string title)
+        /// The counter: the keeper's word and what can be done here, and a word
+        /// with the keeper themself (the same talk, and trust, as anywhere else).
+        public static Panel Counter(Game g, ServiceDef d, string title, Npc keeper = null)
         {
             var b = new List<MenuButton>();
+            if (keeper != null) b.Add(new MenuButton("Talk with " + keeper.FirstName, () => { g.ClosePanel(); g.OpenDialogue(keeper); }));
             string text = d.keeper + ": \"" + d.line + "\"";
             switch (d.kind)
             {

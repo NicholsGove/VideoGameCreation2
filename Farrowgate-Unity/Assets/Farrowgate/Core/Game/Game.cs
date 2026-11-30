@@ -339,9 +339,16 @@ namespace Farrowgate
 
         public bool CropReady(FarmTile t) => t.crop != "" && t.g >= Data.crops[t.crop].days;
 
+        /// What the world remembers of someone (trust, talk, requests), made on first meeting.
+        public NpcState NpcMemory(string npc)
+        {
+            if (!W.npc.TryGetValue(npc, out var st)) W.npc[npc] = st = new NpcState();
+            return st;
+        }
+
         public int TrustLevel(string npc)
         {
-            int pts = W.npc[npc].points;
+            int pts = NpcMemory(npc).points;
             var th = Data.npcs[npc].trustThresholds;
             int lvl = 0;
             for (int i = 0; i < th.Count; i++)
@@ -352,7 +359,7 @@ namespace Farrowgate
         public void AddTrust(string npc, int n)
         {
             int before = TrustLevel(npc);
-            W.npc[npc].points += n;
+            NpcMemory(npc).points += n;
             if (TrustLevel(npc) > before) Toast(Data.npcs[npc].name + " trusts you more. (Trust " + TrustLevel(npc) + ")");
         }
 
@@ -965,6 +972,11 @@ namespace Farrowgate
                 case "road": Map = new Road(this); break;
                 case "town": Map = new Town(this); break;
                 default:
+                    if (kind.StartsWith("interior:") && Interior.Exists(this, kind.Substring(9)))
+                    {
+                        Map = new Interior(this, kind.Substring(9));
+                        break;
+                    }
                     MapKind = floor ? "floor" : "home";
                     Map = floor ? (MapBase)new Floor(this, Run) : new Home(this);
                     break;

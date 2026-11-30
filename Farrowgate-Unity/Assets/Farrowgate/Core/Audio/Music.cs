@@ -240,7 +240,7 @@ namespace Farrowgate
                 if (depth >= D.deep) return "explore_deep";
                 return "explore_shallow";
             }
-            if (g.Map is Home || g.Map is OpenMap)
+            if (g.Map is Home || g.Map is OpenMap || g.Map is Interior)
             {
                 float t = g.W != null ? g.W.time : 12f;
                 return t >= 20f || t < 5f ? "farm_night" : "farm_day";

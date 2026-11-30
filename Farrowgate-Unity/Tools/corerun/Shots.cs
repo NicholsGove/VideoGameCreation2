@@ -74,6 +74,21 @@ static class Shots
                 then = gm => gm.OpenPanelObject(new LibraryPanel()) },
             new Shot { name = "s10_tavern", kind = "town", arrive = "south_gate", hour = 20, where = m => T(m).buildings["tavern"].DoorAt + new Vec2(0, 8),
                 then = gm => Services.Open(gm, "tavern", "The Gilded Furrow, Tavern and Inn") },
+            // Phase 4: rooms and the people of the town
+            new Shot { name = "r01_tavern_evening", kind = "interior:tavern", arrive = "door", hour = 20.5f },
+            new Shot { name = "r02_smithy", kind = "interior:blacksmith", arrive = "door", hour = 11 },
+            new Shot { name = "r03_library", kind = "interior:library", arrive = "door", hour = 14 },
+            new Shot { name = "r04_general_store", kind = "interior:general_store", arrive = "door", hour = 9 },
+            new Shot { name = "r05_ivy_cottage", kind = "interior:house_ivy", arrive = "door", hour = 19 },
+            new Shot { name = "r06_stables", kind = "interior:stables", arrive = "door", hour = 10 },
+            new Shot { name = "r07_clinic_night", kind = "interior:clinic", arrive = "door", hour = 23 },
+            new Shot { name = "r08_enchanter", kind = "interior:enchanter", arrive = "door", hour = 21 },
+            new Shot { name = "r09_counter_keeper", kind = "interior:general_store", arrive = "door", hour = 12,
+                then = gm => { var k = ((Interior)gm.Map).Keeper(); gm.Map.player.pos = k.pos + new Vec2(0, 20); k.Interact(gm.Map.player); } },
+            new Shot { name = "r10_talk", kind = "interior:tavern", arrive = "door", hour = 20.5f,
+                then = gm => { foreach (var e in gm.Map.entities) if (e is Npc n && n.npcId == "bram") { gm.Map.player.pos = n.pos + new Vec2(0, 18); gm.OpenDialogue(n); break; } } },
+            new Shot { name = "r11_square_people", kind = "town", arrive = "south_gate", hour = 13.5f, where = m => T(m).fountainAt + new Vec2(0, 40) },
+            new Shot { name = "r12_lanes_morning", kind = "town", arrive = "south_gate", hour = 6.6f, where = m => m.TileCenter(50, 30) },
         };
         var frame = new Frame(g.Art);
         foreach (var s in list)

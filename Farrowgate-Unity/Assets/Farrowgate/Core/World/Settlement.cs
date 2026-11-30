@@ -295,11 +295,24 @@ namespace Farrowgate
         public Vec2 DoorAt => pos + new Vec2((door - 0.5f) * (footW - 4f), 6);
 
         public override bool CanInteract() => map.player != null && map.player.pos.DistanceTo(DoorAt) < interactRadius;
-        /// A building with a trade opens its counter; the rest have a sign to read.
+        /// Every building has a room to walk into (data/interiors.json): a trade's
+        /// door opens while it is open, a home's while someone there is awake.
+        /// A building without a room would have a sign to read, or its counter.
         public ServiceDef Service => Services.Def(g, key);
-        public override string Prompt() => Service == null ? "Read the sign" : Services.IsOpen(g, Service) ? "Go in" : "Closed";
+        public override string Prompt()
+        {
+            if (Interior.Exists(g, key)) return Interior.CanEnter(g, key, out _) ? "Go in" : Service != null ? "Closed" : "Knock";
+            return Service == null ? "Read the sign" : Services.IsOpen(g, Service) ? "Go in" : "Closed";
+        }
+
         public override void Interact(Player p)
         {
+            if (Interior.Exists(g, key))
+            {
+                if (Interior.CanEnter(g, key, out var why)) g.WalkTo("interior:" + key, "door");
+                else g.Toast(why);
+                return;
+            }
             if (Service == null) g.Toast(title + ". " + about);
             else Services.Open(g, key, title);
         }

@@ -13,7 +13,7 @@ using System.Collections.Generic;
 
 namespace Farrowgate
 {
-    public sealed class Town : OpenMap
+    public sealed class Town : OpenMap, INpcHost
     {
         public const int W = 72, H = 58;
         public const int MidX = 35;                                  // the N-S avenue is columns 35 and 36
@@ -44,7 +44,62 @@ namespace Farrowgate
             Townsfolk();
             Pond();
             Pedlar();
-            SpawnPlayer(new Vec2((MidX + 1) * T, (H - 4) * T));
+            Residents();
+            // in through the south gate, or out of a door onto its step
+            var spawn = new Vec2((MidX + 1) * T, (H - 4) * T);
+            if (g.ArriveAt.StartsWith("door:") && buildings.TryGetValue(g.ArriveAt.Substring(5), out var from)) spawn = from.DoorAt + new Vec2(0, 10);
+            SpawnPlayer(spawn);
+        }
+
+        // ------------------------------------------------------------ the people of the town
+
+        /// Places out of doors that people's days take them to, in tiles. Each is
+        /// moved to the nearest open ground when used, so scenery can't swallow one.
+        public static readonly Dictionary<string, Vec2i[]> OutdoorSpots = new Dictionary<string, Vec2i[]>
+        {
+            { "square", new[] { new Vec2i(31, 26), new Vec2i(40, 26), new Vec2i(31, 31), new Vec2i(40, 31), new Vec2i(36, 25), new Vec2i(33, 29) } },
+            { "market", new[] { new Vec2i(29, 24), new Vec2i(32, 24), new Vec2i(40, 24), new Vec2i(43, 24) } },
+            { "fields", new[] { new Vec2i(6, 50), new Vec2i(9, 51), new Vec2i(17, 50), new Vec2i(20, 51) } },
+            { "pond", new[] { new Vec2i(24, 49), new Vec2i(26, 47), new Vec2i(30, 47), new Vec2i(23, 51) } },
+            { "yard", new[] { new Vec2i(18, 12), new Vec2i(22, 11), new Vec2i(14, 11) } },
+            { "lanes", new[] { new Vec2i(57, 10), new Vec2i(57, 22), new Vec2i(50, 40), new Vec2i(62, 40), new Vec2i(50, 16), new Vec2i(65, 16), new Vec2i(57, 34) } },
+        };
+
+        public readonly List<Npc> people = new List<Npc>();
+        readonly Dictionary<string, int> personIndex = new Dictionary<string, int>();
+        PathGrid paths;
+        public PathGrid Paths => paths ?? (paths = new PathGrid(this));
+
+        /// Everyone who lives in Farrowgate, wherever their day has them now
+        /// (indoors ones wait behind their door until it lets them out).
+        void Residents()
+        {
+            var ids = new List<string>();
+            foreach (var kv in g.Data.npcs) if (kv.Value.where == "town") ids.Add(kv.Key);
+            ids.Sort(string.CompareOrdinal);
+            for (int i = 0; i < ids.Count; i++) personIndex[ids[i]] = i;
+            foreach (var id in ids) people.Add(AddNow(new Npc(id, this)));
+        }
+
+        /// The step in front of a building's door, where its people go in and come out.
+        public Vec2 DoorStep(string key) => buildings.TryGetValue(key, out var b) ? b.DoorAt + new Vec2(0, 2) : gateAt + new Vec2(0, -40);
+
+        public Vec2 SpotPoint(string spot, int i)
+        {
+            var pts = OutdoorSpots[spot];
+            var t = Paths.Nearest(pts[((i % pts.Length) + pts.Length) % pts.Length]);
+            return TileCenter(t);
+        }
+
+        public NpcPlace Place(Npc n, string spot, string activity)
+        {
+            if (OutdoorSpots.ContainsKey(spot))
+            {
+                int i = personIndex.TryGetValue(n.npcId, out var k) ? k : 0;
+                if (activity == "walk") i += n.wander;
+                return new NpcPlace { here = true, at = SpotPoint(spot, i) };
+            }
+            return new NpcPlace { here = false, door = DoorStep(spot) };
         }
 
         /// The district a tile belongs to ("" for the avenues and the square).
@@ -177,6 +232,7 @@ namespace Farrowgate
         {
             base.OnNewDay();
             Pedlar();
+            foreach (var p in people) p.Snap();
         }
 
         /// The town wall: stone all round, towers at the corners and by the gate.
@@ -253,8 +309,8 @@ namespace Farrowgate
             });
         }
 
-        /// People about the town. Phase 4 gives each a name, a home and a day;
-        /// for now they cross the town on its avenues, and the gate has its guards.
+        /// The gate's guards. The town's people, each with a name, a home and a
+        /// day of their own, come from data/npcs.json (Residents, above).
         void Townsfolk()
         {
             var guard = new Look { gender = 0, build = 2, skin = 3, hair = 1, hairColor = 0, top = 6, topColor = 7, pants = 4, pantsColor = 6, hat = 2, gloves = 1 };
@@ -262,33 +318,6 @@ namespace Farrowgate
             var guard2 = guard.Clone();
             guard2.skin = 6;
             AddNow(new Traveller(g, "Gate guard", guard2, new List<Vec2> { gateAt + new Vec2(30, -56) }, new[] { "Road been quiet? Good.", "Night watch lights the lamps at dusk. Don't mind the smoke." }, 0f));
-            var routes = new[]
-            {
-                new List<Vec2> { TileCenter(MidX, H - 5), TileCenter(MidX, 36), TileCenter(MidX, 18), TileCenter(MidX, 10) },
-                new List<Vec2> { TileCenter(4, AvenueY + 1), TileCenter(15, AvenueY + 1), TileCenter(26, AvenueY + 1) },
-                new List<Vec2> { TileCenter(57, 6), TileCenter(57, 16), TileCenter(57, 28), TileCenter(57, 40), TileCenter(57, 50) },
-                new List<Vec2> { TileCenter(14, 15), TileCenter(14, 20), TileCenter(14, 28), TileCenter(14, 39) },
-                new List<Vec2> { TileCenter(45, AvenueY + 1), TileCenter(56, AvenueY + 1), TileCenter(W - 5, AvenueY + 1) },
-            };
-            var looks = new[]
-            {
-                new Look { gender = 1, build = 1, skin = 2, hair = 5, hairColor = 6, top = 2, topColor = 1, pants = 6, pantsColor = 8 },
-                new Look { gender = 0, build = 1, skin = 4, hair = 3, hairColor = 2, top = 4, topColor = 4, pants = 2, pantsColor = 7, hat = 0 },
-                new Look { gender = 1, build = 2, skin = 7, hair = 9, hairColor = 0, top = 7, topColor = 6, pants = 3, pantsColor = 2 },
-                new Look { gender = 0, build = 0, skin = 0, hair = 6, hairColor = 4, top = 5, topColor = 9, pants = 1, pantsColor = 3, back = 0 },
-                new Look { gender = 1, build = 0, skin = 5, hair = 10, hairColor = 3, top = 8, topColor = 0, pants = 5, pantsColor = 1, hat = 1 },
-            };
-            string[] names = { "Wren", "Osric", "Bea", "Hollis", "Marta" };
-            var lines = new[]
-            {
-                new[] { "Fresh bread at the square every morning. Gone by ten.", "The fountain's older than the walls, they say." },
-                new[] { "Busy day. Always a busy day.", "If you're new, the Guild on the north side hands out the work." },
-                new[] { "My sister lives on the east lanes. Nicest houses in the outer city.", "Lamps make the place feel safe, don't they?" },
-                new[] { "Hammer, tongs, sparks. You'll hear the smiths before you see them.", "The tailor's measuring tape is older than me." },
-                new[] { "The clinic's on the east side, if you're bleeding. You look like you might be, later.", "The post cart leaves every evening, rain or shine." },
-            };
-            for (int i = 0; i < routes.Length; i++)
-                AddNow(new Traveller(g, names[i], looks[i], routes[i], lines[i], 24f + i * 3f));
         }
     }
 }

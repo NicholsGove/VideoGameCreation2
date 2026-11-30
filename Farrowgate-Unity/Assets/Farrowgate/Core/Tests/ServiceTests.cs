@@ -38,14 +38,35 @@ namespace Farrowgate
             return r;
         }
 
-        static Town T(Rig r) => (Town)r.g.Map;
+        /// The town's street (walking out of whatever room the player is in first).
+        static Town T(Rig r)
+        {
+            if (r.g.Map is Interior room)
+            {
+                r.ClosePanels();
+                r.g.WalkTo("town", "door:" + room.key);
+                r.WaitIdle();
+            }
+            return (Town)r.g.Map;
+        }
 
-        /// Use a building's door, as the player standing at it would.
+        /// Go in at a building's door and speak to its keeper at the counter, as
+        /// the player would. A door that is shut leaves the player in the street.
         static void Door(Rig r, string key)
         {
-            var b = T(r).buildings[key];
-            r.g.Map.player.pos = b.DoorAt + new Vec2(0, 8);
-            b.Interact(r.g.Map.player);
+            if (!(r.g.Map is Interior here && here.key == key))
+            {
+                var b = T(r).buildings[key];
+                r.g.Map.player.pos = b.DoorAt + new Vec2(0, 8);
+                b.Interact(r.g.Map.player);
+                r.WaitIdle();
+            }
+            r.ClosePanels();
+            if (!(r.g.Map is Interior room) || room.key != key) return;
+            var k = room.Keeper();
+            if (k == null) return;
+            room.player.pos = k.pos + new Vec2(0, 20);
+            k.Interact(room.player);
         }
 
         static MenuButton Button(Rig r, string startsWith)
@@ -109,6 +130,7 @@ namespace Farrowgate
             Rig.Check(g.Panel is ShopPanel && g.Counter == "general_store", "the trade is the shop");
             g.ClosePanel();
             Rig.Check(g.Panel == null && g.Counter == "", "closing it leaves the counter");
+            T(r);
             g.W.time = 23f;
             Door(r, "general_store");
             Rig.Check(g.Panel == null && g.Counter == "", "at eleven at night the store is shut");
@@ -123,7 +145,7 @@ namespace Farrowgate
                 var d = Services.Def(g, bd.id);
                 if (d == null)
                 {
-                    Rig.Check(T(r).buildings[bd.id].Prompt() == "Read the sign", bd.id + " has a sign, not a counter");
+                    Rig.Check(Interior.Exists(g, bd.id), bd.id + " has no counter, but a room to walk into");
                     continue;
                 }
                 g.W.time = (d.from + d.to) * 0.5f % 24f;
@@ -300,7 +322,7 @@ namespace Farrowgate
             Button(r, "Rent a room").act();
             r.WaitIdle();
             Rig.Check(g.W.day == day + 1 && P.tallies == 180, "a room for 20 sleeps to the next day (day " + g.W.day + ")");
-            Rig.Check(g.Map is Town, "waking in town, not at the farm");
+            Rig.Check(g.Map is Interior inn && inn.key == "tavern", "waking at the inn in town, not at the farm");
             P.hp = 10;
             Door(r, "tavern");
             Button(r, "Hot meal").act();

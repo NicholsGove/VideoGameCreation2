@@ -540,19 +540,52 @@ namespace Farrowgate
         }
     }
 
+    /// Where a person's schedule puts them, as one map sees it: here (and
+    /// where to stand), or elsewhere through a door (and where that door is).
+    public struct NpcPlace
+    {
+        public bool here;
+        public Vec2 at;         // where to stand, when here
+        public Vec2 door;       // the way out of this map toward the spot, when not
+    }
+
+    /// A map that hosts townsfolk (the town, a room in it) tells them where
+    /// each of their spots is, and finds them a way there.
+    public interface INpcHost
+    {
+        NpcPlace Place(Npc n, string spot, string activity);
+        PathGrid Paths { get; }
+    }
+
     /// A settlement NPC, driven entirely by its entry in data/npcs.json:
     /// appearance, daily schedule, dialogue and quest. The map supplies named
     /// spots ("stall", "campfire", "hut") that the schedule refers to.
     /// Drawn with the same layered sprite as the player.
+    ///
+    /// On the farm the spots are a fixed list and Dee walks straight to them.
+    /// In Farrowgate the map is a host: a spot may be a building, so a person
+    /// walks to its door and goes in (and comes out of it again later), and
+    /// the way there is found round whatever stands in between.
     public sealed class Npc : Entity
     {
         public readonly string npcId;
         public NpcDef def;
         readonly Dictionary<string, Vec2> spots;
+        readonly INpcHost host;
         public string activity = "rest";
         string spotName = "";
         public bool visible = true;
         CharAnim sprite;
+
+        /// In Farrowgate: gone through a door, off this map for now (pos is that door).
+        public bool inside;
+        /// Which of a spot's points someone strolling is heading for.
+        public int wander;
+        float wanderWait;
+        List<Vec2> path;
+        int pathAt;
+        Vec2 pathTo = new Vec2(-9999, -9999);
+        public const float TownSpeed = 34f;
 
         public Npc(string id, Dictionary<string, Vec2> spots)
         {
@@ -561,6 +594,23 @@ namespace Farrowgate
             steps = true;
             interactable = true;
             interactRadius = 30f;
+        }
+
+        public Npc(string id, INpcHost host) : this(id, (Dictionary<string, Vec2>)null)
+        {
+            this.host = host;
+            interactRadius = 26f;
+        }
+
+        public string FirstName => def != null ? FirstOf(def.name) : npcId;
+        public string Spot => spotName;
+
+        /// "Mother Sorrel" is Sorrel to her face; "Old Finn" is Finn; "Hob Fenwick" is Hob.
+        public static string FirstOf(string name)
+        {
+            var parts = name.Split(' ');
+            if (parts.Length > 1 && (parts[0] == "Mother" || parts[0] == "Old" || parts[0] == "Mistress")) return parts[1];
+            return parts[0];
         }
 
         public override void Start()
@@ -582,18 +632,38 @@ namespace Farrowgate
                 }
         }
 
+        /// Put them where the schedule says, at once (a map being built, a night slept through).
         public void Snap()
         {
             UpdateSlot();
+            path = null;
+            pathTo = new Vec2(-9999, -9999);
+            if (host != null)
+            {
+                var pl = host.Place(this, spotName, activity);
+                inside = !pl.here;
+                pos = pl.here ? pl.at : pl.door;
+                visible = !inside && activity != "sleep";
+                return;
+            }
             if (spots.TryGetValue(spotName, out var p)) pos = p;
             visible = activity != "sleep";
         }
 
-        public bool AtSpot() => spots.TryGetValue(spotName, out var p) && pos.DistanceTo(p) < 4f;
+        public bool AtSpot()
+        {
+            if (host != null)
+            {
+                var pl = host.Place(this, spotName, activity);
+                return pl.here && !inside && pos.DistanceTo(pl.at) < 4f;
+            }
+            return spots.TryGetValue(spotName, out var p) && pos.DistanceTo(p) < 4f;
+        }
 
         public override void Step(float dt)
         {
             UpdateSlot();
+            if (host != null) { HostStep(dt); return; }
             if (!spots.TryGetValue(spotName, out var target)) return;
             Vec2 to = target - pos;
             if (to.Length() > 2f)
@@ -614,18 +684,101 @@ namespace Farrowgate
             sprite.Step(dt);
         }
 
+        void HostStep(float dt)
+        {
+            var place = host.Place(this, spotName, activity);
+            var target = place.here ? place.at : place.door;
+            if (inside)
+            {
+                // still behind a door: stay there until the day calls them out (here, or to another door)
+                if (!place.here && pos.DistanceTo(place.door) < 3f) { visible = false; return; }
+                inside = false;
+            }
+            if (target.DistanceTo(pathTo) > 0.5f)
+            {
+                pathTo = target;
+                path = host.Paths != null ? host.Paths.Find(pos, target) : null;
+                if (path == null) path = new List<Vec2> { target };
+                pathAt = 0;
+            }
+            var pl = map.player;
+            bool near = pl != null && pl.pos.DistanceTo(pos) < 30f;
+            if (pathAt < path.Count && !near)
+            {
+                var wp = path[pathAt];
+                var to = wp - pos;
+                float d = to.Length();
+                if (d < 1.5f) pathAt++;
+                else
+                {
+                    pos += to / d * Math.Min(d, TownSpeed * dt);
+                    sprite.Face(to);
+                    sprite.Play("walk");
+                }
+                visible = true;
+            }
+            else if (pathAt >= path.Count)
+            {
+                if (!place.here)
+                {
+                    // through the door
+                    inside = true;
+                    visible = false;
+                    return;
+                }
+                visible = activity != "sleep";
+                sprite.Play("idle");
+                if (pl != null && pl.pos.DistanceTo(pos) < 60f) sprite.Face(pl.pos - pos);
+                else sprite.Face(Vec2.Down);
+                if (activity == "walk")
+                {
+                    // a stroll: stand a while, then on to the next point of the spot
+                    wanderWait += dt;
+                    if (wanderWait > 9f + (id % 5) * 2f) { wanderWait = 0f; wander++; }
+                }
+            }
+            else
+            {
+                // stopped for someone in the way
+                sprite.Play("idle");
+                sprite.Face(pl.pos - pos);
+            }
+            sprite.Step(dt);
+        }
+
         public override bool CanInteract() => visible;
-        public override string Prompt() => "Talk to " + def.name.Split(' ')[0];
-        public override void Interact(Player p) { g.OpenDialogue(this); }
+        public override string Prompt() => "Talk to " + FirstName;
+
+        /// A keeper at work opens their counter; anyone else (or a keeper off duty) talks.
+        public override void Interact(Player p)
+        {
+            if (KeepsCounter())
+            {
+                Services.Open(g, def.keeps, Services.TitleOf(def.keeps), this);
+                return;
+            }
+            g.OpenDialogue(this);
+        }
+
+        public bool KeepsCounter()
+        {
+            if (def.keeps == "" || activity != "work") return false;
+            var d = Services.Def(g, def.keeps);
+            return d != null && Services.IsOpen(g, d) && map is Interior room && room.key == def.keeps;
+        }
+
         public bool ShopOpen() => activity == "shop" && AtSpot();
 
         public override void Draw(Frame f)
         {
             if (!visible) return;
             sprite.Draw(f.world, pos);
+            // Dee's name is always shown; in town, only for whoever the player is close to
+            var pl = map.player;
+            if (host != null && (pl == null || pl.pos.DistanceTo(pos) > 56f)) return;
             f.world.layer = Layers.EntityUi;
             f.world.key = 0;
-            f.world.TextCentered(def.name.Split(' ')[0], MathF.Round(pos.x), MathF.Round(pos.y) - 50, Rgba.Hex("f5f0df"));
+            f.world.TextCentered(FirstName, MathF.Round(pos.x), MathF.Round(pos.y) - 50, Rgba.Hex("f5f0df"));
         }
     }
 }

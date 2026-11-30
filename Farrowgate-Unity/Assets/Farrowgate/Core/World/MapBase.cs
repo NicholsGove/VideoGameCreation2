@@ -424,7 +424,7 @@ namespace Farrowgate
             camera = new Vec2(MathF.Round(cx), MathF.Round(cy));
             f.cam = camera;
             f.lightSheet = art.Light;
-            f.ambient = DayColor(g.Hour()) * baseTint * weather;
+            f.ambient = Ambient() * weather;
             weather = Rgba.White;
 
             var r = f.world;
@@ -500,6 +500,9 @@ namespace Farrowgate
             statuses.Draw(f);
             bullets.Draw(f);
         }
+
+        /// The light over the whole map before lamps and fires: the sky's, unless the map is indoors.
+        protected virtual Rgba Ambient() => DayColor(g.Hour()) * baseTint;
 
         // Hooks the player calls. Maps override the ones they support.
         protected virtual void DrawOverlay(Frame f) { }

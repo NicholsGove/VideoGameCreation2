@@ -45,7 +45,7 @@ The brief is the "Village, Outer City & Inner City Expansion" prompt. This file 
 | 1 | The farm's east exit, the Farrow Road (terrain, a stream and bridge, signposts, travellers), Farrowgate's walls, gates, streets, market square and district layout, and the map-to-map connections | Done |
 | 2 | Farrowgate's buildings: five districts in their own styles, with doors | Done (exteriors; the doors open in Phases 3 and 4) |
 | 3 | Shops and services: General Store, Farmer's Market, Bank, Travelling Merchant, Blacksmith, Gunsmith, Carpenter, Tailor, Enchanter, Jeweller, Tavern and Inn, Clinic, Post Office, Fishing Hut, Adventurer's Guild, Bounty Office, Training Grounds, Library, Magic Academy, Alchemist, Town Hall | Done (counters; walk-in interiors come with Phase 4) |
-| 4 | House interiors, named residents with homes, jobs, schedules, path-finding and dialogue | |
+| 4 | House interiors, named residents with homes, jobs, schedules, path-finding and dialogue | Done |
 | 5 | The Northern Forest, the Golden Gates, their guards and the "Prove Your Worth" quest, with the gates opening | |
 | 6 | The Grand Capital: its districts, upgraded services, the palace (closed until the story allows) | |
 | 7 | Economy: restocking, supply and demand, merchant relationships, and village development | |
@@ -137,7 +137,46 @@ A trade's door opens its counter: the keeper's name and words, and what can be d
   - The old-save test checks a save without the town loads with an empty account.
   - Result: 148 tests and 106 smoke checks pass, run through `Tools/corerun`.
 - **Not yet:**
-  - **Walk-in interiors and named residents with schedules are Phase 4.** The keepers are named at their counters but are not yet people in the street.
+  - **Walk-in interiors and named residents with schedules are Phase 4** (now done: see below).
   - **Restocking, supply and demand and merchant relationships are Phase 7.** Today the stock does not run out, and trust discounts are Dee's alone.
-  - **Some buildings have no trade.** The stables, the glasshouse, the barn and the houses only have a sign, and the stables sign says plainly that no horses are for hire (mounts are planned, not built).
+  - **Some buildings have no trade.** The stables, the glasshouse, the barn and the houses only had a sign (Phase 4 gives each a room and the people who live or work there), and the stables sign says plainly that no horses are for hire (mounts are planned, not built).
   - **There is no Auction House.** It was left out rather than shown as a fake.
+
+## Phase 4 record (30 November 2026)
+
+Every building in Farrowgate has a room to walk into, and the town has 27 named people, each with a home, a job and a day of their own. They are the game's existing NPCs (the same `Npc`, `npcs.json` format, trust and `DialoguePanel` as Dee), not a second system.
+
+- **Data:**
+  - `data/interiors.json`: each room's size, floor, wall, furniture, and the spots people use (the keeper's place behind the counter, work places, seats). Each piece of furniture has its footprint, and the fires, candles, the cauldron and the rune table their light.
+  - `data/npcs.d/townsfolk.json`: the townsfolk in the `npcs.json` format, with three new fields: `where` ("town"), `home` and `keeps` (the trade they keep). Each has a look, a whole day of schedule, trust levels with talk at each, and words off duty.
+  - Every trade's keeper (named in `services.json`) is one of them. Five of them are the walkers who used to cross the town on fixed routes (Wren, Osric, Bea, Hollis, Marta), now with names, homes and jobs; their old lines are kept.
+- **Code:**
+  - `World/Interior.cs`: the room as a map of its own, entered through the building's door and left by it. It is lit from inside (warm by day, lamp-lit at night), with windows that show the day outside.
+  - `World/PathGrid.cs`: finding a way on foot (A* on the map's tiles, then pulled straight), for the town and every room.
+  - `World/Props.cs`: `Npc` takes either a list of spots (the farm, unchanged) or a host map (the town, a room). In Farrowgate, a spot can be a building: they walk to its door and go in, and come out of it again when their day moves on.
+  - `World/Town.cs`: the townsfolk, the places out of doors their days take them (the square, the market stalls, the fields, the pond, the training yard, the east lanes), and arriving on a building's step when coming out of it.
+  - `World/Settlement.cs`: a building's door leads inside. A trade's door opens in its hours. A home's opens while someone there is awake ("Knock" otherwise, and it says whether they are asleep or out).
+  - `Ui/Panels.cs`, `Game/Services.cs`: speaking to a keeper at work opens their counter, with "Talk with ..." first. Off duty, or anyone else, opens the talk: first words on meeting, then talk by trust, raised once a day and saved like Dee's.
+  - `World/MapBase.cs`: one new hook, `Ambient()`, so a room can have its own light.
+  - Art: `Tools/artgen/packs/interiors.py` draws 4 floors, 4 walls, and 44 pieces of furniture (some animated: fires, the forge, the cauldron, the rune table, the horses).
+- **Changes to existing behaviour:**
+  - A trade's door no longer opens its counter directly. The player walks in and speaks to the keeper, which opens the same counter.
+  - The inn's room now wakes the player at the inn.
+  - The four tests that used a door as a counter now walk in and speak to the keeper.
+  - Dee and the farm are unchanged: she keeps her own spots, walks straight to them, and keeps her trade and requests. The trust label now counts each person's own levels (Dee's is still 3).
+- **Tests:** `Tests/TownsfolkTests.cs`, 6 tests.
+  - Every person has a real home and a whole day in real places, with talk at every trust level. Every keeper is at their counter for all of their trade's hours. Every building is somebody's home or work.
+  - Every room has its art and draws by day and night, and every spot in it is clear and reached from the door. Walking out of the door is the street.
+  - Every door and outdoor place is reached on foot from the gate. A tick of the town at its busiest hour costs about 0.02 ms.
+  - People come out of their doors, walk across town without passing through walls, and go in where they are going. Strollers move on, and a night slept through puts everyone where the morning has them.
+  - A keeper serves in hours and walks out when the trade shuts; off duty they just talk. Homes open only to someone awake.
+  - First words, trust once a day, kept in the save. Dee is still the farm's own, and no townsfolk are on the farm.
+  - Result: 154 tests and 106 smoke checks pass, run through `Tools/corerun`. Pictures were taken of the rooms and streets (`run.ps1 -Shots`, shots r01 to r12) and looked at.
+- **Not yet:**
+  - **Positions while away are not simulated.** When the player arrives on a map, people are already where their schedule says (or walking out of a door if their hour has just turned). They are not shown half-way along a walk that began while the player was elsewhere.
+  - **People stand rather than sit or lie down.** There is no sitting or sleeping pose in the character art; sleepers are out of sight.
+  - **The gate guards are still the two posted travellers.** They belong with the gates in Phase 5.
+  - **The two keepers who never close (Mags at the inn, Dr. Moore at the clinic) are always at work.** Their lines say so.
+  - **Gifts, friendship events and merchant discounts from trust are Phase 7.**
+  - **A save made indoors resumes at the farm**, like a save in town (Phase 8).
+  - **Not tried in the Unity editor or a built copy**, because the editor's licence still needs renewing.
