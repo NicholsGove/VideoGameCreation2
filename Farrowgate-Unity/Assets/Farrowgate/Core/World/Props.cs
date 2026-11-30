@@ -555,6 +555,9 @@ namespace Farrowgate
     {
         NpcPlace Place(Npc n, string spot, string activity);
         PathGrid Paths { get; }
+        /// How far someone walks elsewhere (the streets) before their way from one
+        /// spot to the other reaches this map; 0 when the whole way is here.
+        float Lead(string fromSpot, string toSpot);
     }
 
     /// A settlement NPC, driven entirely by its entry in data/npcs.json:
@@ -584,6 +587,8 @@ namespace Farrowgate
         float wanderWait;
         List<Vec2> path;
         int pathAt;
+        /// Still on their way here through the streets: they come in at the door at this time (W.time).
+        float due;
         Vec2 pathTo = new Vec2(-9999, -9999);
         public const float TownSpeed = 34f;
 
@@ -643,11 +648,61 @@ namespace Farrowgate
                 var pl = host.Place(this, spotName, activity);
                 inside = !pl.here;
                 pos = pl.here ? pl.at : pl.door;
+                due = 0f;
+                MidWalk(pl);
                 visible = !inside && activity != "sleep";
                 return;
             }
             if (spots.TryGetValue(spotName, out var p)) pos = p;
             visible = activity != "sleep";
+        }
+
+        /// The day moved them on a little while ago and the player has only just come:
+        /// put them where they would be by now on their way from the last spot to
+        /// this one (or, if the way here starts in the streets, keep them out until
+        /// they would reach the door).
+        void MidWalk(NpcPlace to)
+        {
+            float h = g.Hour();
+            int n = def.schedule.Count, cur = -1;
+            for (int i = 0; i < n; i++) if (h >= def.schedule[i].from && h < def.schedule[i].to) { cur = i; break; }
+            if (cur < 0 || n < 2) return;
+            var prev = def.schedule[(cur - 1 + n) % n];
+            if (prev.spot == spotName) return;
+            float walked = Mth.Fmod(h - def.schedule[cur].from + 24f, 24f) * Game.HourSeconds * TownSpeed;
+            var from = host.Place(this, prev.spot, prev.activity);
+            Vec2 a, b;
+            if (from.here) { a = from.at; b = to.here ? to.at : to.door; }
+            else if (to.here) { a = from.door; b = to.at; walked -= host.Lead(prev.spot, spotName); }
+            else if (from.door.DistanceTo(to.door) > 3f) { a = from.door; b = to.door; }
+            else return;
+            if (walked < 0f)
+            {
+                // not here yet: due at the door when the streets are behind them
+                inside = true;
+                pos = a;
+                due = g.W.time - walked / TownSpeed / Game.HourSeconds;
+                return;
+            }
+            var way = host.Paths != null ? host.Paths.Find(a, b) : null;
+            if (way == null) return;
+            var at = a;
+            for (int i = 0; i < way.Count; i++)
+            {
+                float seg = at.DistanceTo(way[i]);
+                if (walked < seg)
+                {
+                    // part-way along this leg: carry on from here
+                    pos = at.Lerp(way[i], walked / seg);
+                    inside = false;
+                    path = way;
+                    pathAt = i;
+                    pathTo = b;
+                    return;
+                }
+                walked -= seg;
+                at = way[i];
+            }
         }
 
         public bool AtSpot()
@@ -690,8 +745,10 @@ namespace Farrowgate
             var target = place.here ? place.at : place.door;
             if (inside)
             {
-                // still behind a door: stay there until the day calls them out (here, or to another door)
+                // still behind a door: stay there until the day calls them out (here, or to another door),
+                // or, on their way here through the streets, until they reach it
                 if (!place.here && pos.DistanceTo(place.door) < 3f) { visible = false; return; }
+                if (place.here && g.W.time < due) { visible = false; return; }
                 inside = false;
             }
             if (target.DistanceTo(pathTo) > 0.5f)

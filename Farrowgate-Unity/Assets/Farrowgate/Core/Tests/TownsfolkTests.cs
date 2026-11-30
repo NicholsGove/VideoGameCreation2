@@ -18,6 +18,7 @@ namespace Farrowgate
             Add("rooms: every building has one; its furniture and floor exist, every spot inside is reached from the door, it draws by day and night", Rooms);
             Add("townsfolk: every door and every place out of doors can be reached on foot from the gate", Streets);
             Add("townsfolk: through the day they come out of their doors, walk the streets, and go in where they are going", Walking);
+            Add("townsfolk: arriving while someone is on their way finds them part-way there, and a room fills as they reach it", MidWalk);
             Add("rooms: a keeper serves at the counter in hours, and walks out when the trade shuts; a home opens only to someone awake", Keepers);
             Add("townsfolk: the first words are an introduction, talk raises trust once a day, and it is kept in the save; Dee is as she was", Talking);
             return t;
@@ -203,6 +204,38 @@ namespace Farrowgate
             Rig.Check(g.ProblemCount == 0, "no errors (" + g.LastProblem + ")");
         }
 
+        static void MidWalk(IFiles files)
+        {
+            // Ada leaves Lark Rooms at five for the Market Hall; the player comes into town a few minutes later
+            var r = InTown(files, 9, 5.08f);
+            var g = r.g;
+            var town = (Town)g.Map;
+            var ada = Person(town, "ada");
+            float fromHome = ada.pos.DistanceTo(town.DoorStep("house_lark")), toHall = ada.pos.DistanceTo(town.DoorStep("market_hall"));
+            Rig.Check(ada.visible && !ada.inside && fromHome > 60f && toHall > 30f, "Ada is out in the street, part-way to the Market Hall (" + fromHome + " from home, " + toHall + " to go)");
+            Rig.Check(!town.physics.Blocked(ada.pos, 2f), "and on open ground");
+            for (int i = 0; i < 2000 && !ada.inside; i++) r.Frames(1);
+            Rig.Check(ada.inside && ada.pos.DistanceTo(town.DoorStep("market_hall")) < 4f, "she carries on and goes in");
+            // the hall itself, just after five: she is still in the streets, then comes in at the door
+            g.W.time = 5.02f;
+            g.LoadMap("interior:market_hall");
+            var hall = (Interior)g.Map;
+            hall.player.pos = new Vec2(-400, -400);
+            var ada2 = Person(hall, "ada");
+            Rig.Check(ada2.inside && !ada2.visible, "a moment after five Ada has not reached the hall yet");
+            int waited = 0;
+            while (!ada2.visible && waited < 1500) { r.Frames(1); waited++; }
+            Rig.Check(ada2.visible && ada2.pos.DistanceTo(hall.doorAt) < 24f && waited > 60, "she comes in at the door when the walk would bring her (" + waited + " frames)");
+            for (int i = 0; i < 900 && !ada2.AtSpot(); i++) r.Frames(1);
+            Rig.Check(ada2.AtSpot(), "and goes behind her counter");
+            // someone whose hour turned long ago is simply where they were going
+            g.W.time = 9f;
+            g.WalkTo("town", "south_gate");
+            r.WaitIdle();
+            Rig.Check(Person((Town)g.Map, "ada").inside, "by nine she is long since in the hall");
+            Rig.Check(g.ProblemCount == 0, "no errors (" + g.LastProblem + ")");
+        }
+
         static void Keepers(IFiles files)
         {
             var r = InTown(files, 5, 19.8f);
@@ -236,7 +269,11 @@ namespace Farrowgate
             r.WaitIdle();
             var inn = (Interior)g.Map;
             var hob2 = Person(inn, "hob");
-            Rig.Check(hob2 != null && hob2.visible && hob2.Spot == "tavern", "Hob is at the tavern in the evening");
+            var stand = inn.player.pos;
+            inn.player.pos = new Vec2(-400, -400);                    // out of the doorway while he comes in
+            for (int i = 0; i < 2000 && !(hob2.visible && hob2.AtSpot()); i++) r.Frames(1);
+            inn.player.pos = stand;
+            Rig.Check(hob2 != null && hob2.visible && hob2.Spot == "tavern", "Hob walks over to the tavern for the evening");
             inn.player.pos = hob2.pos + new Vec2(0, 18);
             hob2.Interact(inn.player);
             Rig.Check(g.Panel is DialoguePanel, "off duty he just talks");

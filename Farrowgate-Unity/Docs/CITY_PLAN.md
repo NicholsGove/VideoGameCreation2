@@ -173,7 +173,7 @@ Every building in Farrowgate has a room to walk into, and the town has 27 named 
   - First words, trust once a day, kept in the save. Dee is still the farm's own, and no townsfolk are on the farm.
   - Result: 154 tests and 106 smoke checks pass, run through `Tools/corerun`. Pictures were taken of the rooms and streets (`run.ps1 -Shots`, shots r01 to r12) and looked at.
 - **Not yet:**
-  - **Positions while away are not simulated.** When the player arrives on a map, people are already where their schedule says (or walking out of a door if their hour has just turned). They are not shown half-way along a walk that began while the player was elsewhere.
+  - ~~Positions while away are not simulated.~~ Done after the first commit: arriving while someone is on their way finds them part-way along it (`Npc.MidWalk`), and a room they are heading for stays empty until the streets would bring them to its door (`INpcHost.Lead`). Tested by `townsfolk: arriving while someone is on their way...`; 155 tests pass.
   - **People stand rather than sit or lie down.** There is no sitting or sleeping pose in the character art; sleepers are out of sight.
   - **The gate guards are still the two posted travellers.** They belong with the gates in Phase 5.
   - **The two keepers who never close (Mags at the inn, Dr. Moore at the clinic) are always at work.** Their lines say so.

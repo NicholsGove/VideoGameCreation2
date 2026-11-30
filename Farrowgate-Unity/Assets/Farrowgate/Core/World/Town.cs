@@ -91,6 +91,23 @@ namespace Farrowgate
             return TileCenter(t);
         }
 
+        /// The whole way between two spots is in the streets.
+        public float Lead(string fromSpot, string toSpot) => 0f;
+
+        /// Roughly where a spot is in town (a building's step, or the first point of a
+        /// place out of doors), for working out walks from inside a room.
+        public static Vec2 ApproxPoint(string spot)
+        {
+            foreach (var b in Buildings)
+                if (b.id == spot)
+                {
+                    float w = (b.x1 - b.x0 + 1) * T;
+                    return new Vec2((b.x0 + b.x1 + 1) * T * 0.5f + (b.door - 0.5f) * (w - 4f), (b.y1 + 1) * T + 6f);
+                }
+            if (OutdoorSpots.TryGetValue(spot, out var pts)) return new Vec2(pts[0].x * T + T / 2, pts[0].y * T + T / 2);
+            return new Vec2((MidX + 1) * T, (H - 4) * T);
+        }
+
         public NpcPlace Place(Npc n, string spot, string activity)
         {
             if (OutdoorSpots.ContainsKey(spot))

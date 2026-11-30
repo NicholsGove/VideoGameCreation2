@@ -213,6 +213,11 @@ namespace Farrowgate
             return new NpcPlace { here = true, at = new Vec2(t.x * T, t.y * T) };
         }
 
+        /// Coming here, the streets come first: roughly the way from where they were to this door
+        /// (a little longer than a straight line, for the corners).
+        public float Lead(string fromSpot, string toSpot) =>
+            fromSpot == key ? 0f : Town.ApproxPoint(fromSpot).DistanceTo(Town.ApproxPoint(key)) * 1.3f;
+
         public Npc Keeper()
         {
             foreach (var p in people) if (p.def.keeps == key) return p;
