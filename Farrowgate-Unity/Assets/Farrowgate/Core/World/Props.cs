@@ -622,6 +622,7 @@ namespace Farrowgate
         {
             def = g.Data.npcs[npcId];
             sprite = new CharAnim(g.Art) { look = def.appearance };
+            if (def.armor.Count > 0) sprite.armor = def.armor;
             Snap();
         }
 

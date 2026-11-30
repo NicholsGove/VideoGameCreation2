@@ -971,6 +971,7 @@ namespace Farrowgate
             {
                 case "road": Map = new Road(this); break;
                 case "town": Map = new Town(this); break;
+                case "forest": Map = new Forest(this); break;
                 default:
                     if (kind.StartsWith("interior:") && Interior.Exists(this, kind.Substring(9)))
                     {

@@ -159,13 +159,15 @@ namespace Farrowgate
     /// A street lamp: lit from dusk to dawn.
     public sealed class StreetLamp : Entity
     {
+        public string sprite = "street_lamp";
+
         public override void Start()
         {
             body = Collider.Rect(pos.x, pos.y - 1, 4f, 3f, Collider.World, this);
             map.physics.AddStatic(body);
         }
 
-        public override void Draw(Frame f) { f.world.Prop("street_lamp", pos.x, pos.y, map.Darkness() > 0.3f ? 1 : 0); }
+        public override void Draw(Frame f) { f.world.Prop(sprite, pos.x, pos.y, map.Darkness() > 0.3f ? 1 : 0); }
     }
 
     /// Someone on the road: walks a route from end to end and back, says a
@@ -193,6 +195,8 @@ namespace Farrowgate
         }
 
         public int Leg => next;
+        /// Armour shown over the look (the Golden Gates' guards).
+        public Dictionary<string, string> Armor { set { sprite.armor = value; } }
 
         public override void Step(float dt)
         {

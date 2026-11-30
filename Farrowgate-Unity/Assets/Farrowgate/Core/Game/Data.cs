@@ -181,6 +181,8 @@ namespace Farrowgate
         /// and the trade they keep (a key of data/services.json; "" for none).
         public string where = "farm", home = "", keeps = "";
         public Look appearance;
+        /// Armour worn over the look (slot -> item id), as the player's is shown.
+        public Dictionary<string, string> armor = new Dictionary<string, string>();
         public List<ScheduleSlot> schedule = new List<ScheduleSlot>();
         public List<int> trustThresholds = new List<int>();
         public Dictionary<int, List<string>> talk = new Dictionary<int, List<string>>();
@@ -197,6 +199,19 @@ namespace Farrowgate
         public string id, offer, remind, done, needFlag = "", flag = "";
         public int trust, rewardTallies, rewardTrust;
         public Dictionary<string, int> need = new Dictionary<string, int>();
+        /// More than one deed: each flag that must be set, with what it is called in the talk.
+        public readonly List<KeyValuePair<string, string>> needFlags = new List<KeyValuePair<string, string>>();
+        /// What the player asks to be given it ("" for the usual "Anything else I can do?"),
+        /// a flag that must be set before it is offered at all, and one set when it is taken on.
+        public string ask = "", after = "", offerFlag = "";
+
+        /// Every deed the request asks for has been done.
+        public bool DeedsDone(Game g)
+        {
+            if (needFlag != "" && !g.Flag(needFlag)) return false;
+            foreach (var kv in needFlags) if (!g.Flag(kv.Key)) return false;
+            return true;
+        }
     }
 
     /// A floor boss: numbers, words and rewards. What it does in a fight is
@@ -397,6 +412,8 @@ namespace Farrowgate
                     where = o.Str("where", "farm"), home = o.Str("home"), keeps = o.Str("keeps"),
                     appearance = Look.FromJson(o.Obj("appearance")),
                 };
+                var ar = o.Obj("armor");
+                if (ar != null) foreach (var a in ar) n.armor[a.Key] = (string)a.Value;
                 foreach (var s in o.Arr("schedule"))
                 {
                     var so = (JObj)s;
@@ -431,8 +448,10 @@ namespace Farrowgate
                         {
                             id = so.Str("id"), offer = so.Str("offer"), remind = so.Str("remind"), done = so.Str("done"), needFlag = so.Str("need_flag"),
                             flag = so.Str("flag"), trust = so.Int("trust"), rewardTallies = so.Int("reward_tallies"), rewardTrust = so.Int("reward_trust"),
-                            need = Counts(so.Obj("need")),
+                            need = Counts(so.Obj("need")), ask = so.Str("ask"), after = so.Str("after"), offerFlag = so.Str("offer_flag"),
                         });
+                        var nf = so.Obj("need_flags");
+                        if (nf != null) foreach (var f in nf) n.chain[n.chain.Count - 1].needFlags.Add(new KeyValuePair<string, string>(f.Key, (string)f.Value));
                     }
                 npcs[kv.Key] = n;
             }

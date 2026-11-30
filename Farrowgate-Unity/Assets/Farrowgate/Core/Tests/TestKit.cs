@@ -175,6 +175,7 @@ namespace Farrowgate
             all.AddRange(WorldTests.All());
             all.AddRange(ServiceTests.All());
             all.AddRange(TownsfolkTests.All());
+            all.AddRange(GateTests.All());
             return all;
         }
     }

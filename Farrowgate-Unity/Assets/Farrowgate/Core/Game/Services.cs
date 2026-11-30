@@ -256,6 +256,7 @@ namespace Farrowgate
         /// Called once a day, as the new day starts.
         public static void NewDay(Game g)
         {
+            Contracts.RankFlags(g);
             var t = g.W.town;
             if (t.interestDay >= g.W.day) return;
             t.interestDay = g.W.day;

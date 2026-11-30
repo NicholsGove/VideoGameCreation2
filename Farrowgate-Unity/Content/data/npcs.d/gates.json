@@ -1,0 +1,88 @@
+{
+ "varric": {
+  "name": "Varric Holm",
+  "role": "Gatekeeper",
+  "where": "forest",
+  "home": "",
+  "keeps": "",
+  "appearance": {
+   "gender": 0,
+   "build": 2,
+   "skin": 4,
+   "face": 1,
+   "iris": 4,
+   "hair": 2,
+   "hair_color": 7,
+   "top": 6,
+   "top_color": 7,
+   "pants": 4,
+   "pants_color": 6,
+   "shoes": 3,
+   "shoes_color": 6,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": 1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "armor": {
+   "helmet": "muster_captain_helm",
+   "chest": "muster_captain_chest",
+   "gloves": "muster_captain_gloves",
+   "pants": "muster_captain_legs",
+   "boots": "muster_captain_boots"
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 24,
+    "spot": "gate",
+    "activity": "work"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Halt. These are the Golden Gates of the Grand Capital, and they do not open for every farmer with mud on their boots. Entry is by leave of the Crown, and I am the Crown's leave.",
+    "The capital keeps its own. If you want in, you'll need to show you belong."
+   ],
+   "1": [
+    "You're persistent. I'll give you that.",
+    "My guards have stood this post in rain and snow. They'd like to see you earn it."
+   ],
+   "2": [
+    "I've watched a hundred climbers turn back at these gates. You didn't.",
+    "Inside, the guilds pay in gold, not tallies. Mind you don't forget Farrowgate."
+   ]
+  },
+  "rest": [
+   "The gates are yours now. Walk tall in there.",
+   "The guards change at dawn and dusk. The gates never sleep."
+  ],
+  "chain": [
+   {
+    "id": "Prove Your Worth",
+    "ask": "What would it take to pass?",
+    "offer_flag": "gate_quest",
+    "offer": "Three things, and none of them are gold. Earn Copper rank at the Adventurers' Guild in Farrowgate. Beat Grafter Wyle, keeper of the fifth floor of the Cuttings. And bring me a writ of standing from Farrowgate's Deputy Mayor. Do all three, and come back to me.",
+    "remind": "Copper rank at the Guild, Grafter Wyle beaten, and a writ from the Deputy Mayor. Come back when you have all three.",
+    "done": "Copper at the Guild. Grafter Wyle in the ground. The Deputy Mayor's own seal. ...Well. The Crown keeps its word. Open the gates!",
+    "need": {},
+    "need_flags": {
+     "rank_guild_copper": "Copper rank at the Adventurers' Guild",
+     "boss_grafter_dead": "Grafter Wyle, keeper of floor 5, beaten",
+     "writ_of_farrowgate": "A writ of standing from the Deputy Mayor"
+    },
+    "flag": "capital_access",
+    "trust": 0,
+    "reward_trust": 3,
+    "reward_tallies": 250
+   }
+  ]
+ }
+}

@@ -46,7 +46,7 @@ The brief is the "Village, Outer City & Inner City Expansion" prompt. This file 
 | 2 | Farrowgate's buildings: five districts in their own styles, with doors | Done (exteriors; the doors open in Phases 3 and 4) |
 | 3 | Shops and services: General Store, Farmer's Market, Bank, Travelling Merchant, Blacksmith, Gunsmith, Carpenter, Tailor, Enchanter, Jeweller, Tavern and Inn, Clinic, Post Office, Fishing Hut, Adventurer's Guild, Bounty Office, Training Grounds, Library, Magic Academy, Alchemist, Town Hall | Done (counters; walk-in interiors come with Phase 4) |
 | 4 | House interiors, named residents with homes, jobs, schedules, path-finding and dialogue | Done |
-| 5 | The Northern Forest, the Golden Gates, their guards and the "Prove Your Worth" quest, with the gates opening | |
+| 5 | The Northern Forest, the Golden Gates, their guards and the "Prove Your Worth" quest, with the gates opening | Done (the way through into the capital comes with Phase 6) |
 | 6 | The Grand Capital: its districts, upgraded services, the palace (closed until the story allows) | |
 | 7 | Economy: restocking, supply and demand, merchant relationships, and village development | |
 | 8 | Saves for all of it, resuming where the player was, performance and a full test pass | |
@@ -180,3 +180,57 @@ Every building in Farrowgate has a room to walk into, and the town has 27 named 
   - **Gifts, friendship events and merchant discounts from trust are Phase 7.**
   - **A save made indoors resumes at the farm**, like a save in town (Phase 8).
   - **Not tried in the Unity editor or a built copy**, because the editor's licence still needs renewing.
+
+## Phase 5 record (30 November 2026)
+
+The way north. The world is now one walk end to end: the farm's east hedge, the Farrow Road, Farrowgate (in at the south gate, out at the new north gate), the Northern Forest, and the Golden Gates at its far end.
+
+- **Farrowgate's north gate** (`World/Town.cs`): a gap in the north wall at the top of the main avenue, with its gatehouse and a signpost.
+- **The Northern Forest** (`World/Forest.cs`, 48x64 tiles):
+  - A winding trail from the town to the gates, over a stream crossed only at its bridge.
+  - Dense pines, great oaks, birches, ferns, mushrooms (some glowing at night), flowers, berry bushes, logs, stumps and mossy rocks.
+  - Light through the canopy by day; fireflies, glowing mushrooms and the gates' lamps and braziers by night.
+  - Deer and rabbits that graze near their own spot and move away from the player; birds crossing the sky. A pilgrim and a courier walk the trail.
+  - Six forage spots (herbs, glowcaps, resin), each picked once a day; the day is saved (`TownState.forage`).
+  - A hidden glade, reached between the trees with no trail to show it, and a small cave. Each has a chest found once (saved as a flag).
+- **The Golden Gates:**
+  - Golden leaves in a marble gatehouse, with pillars and the royal crest, set in a white marble wall that runs the width of the forest.
+  - Towers at either side and at each end. Statues, braziers, banners and topiaries, a garden court, and blue royal lamps along a marble road.
+  - Beyond the wall is white stone and the capital's own towers. As the player comes up to the gates the view lifts to take them in.
+  - Two guards posted before the gates and a third walking the wall, all in the Crown's plate.
+- **Prove Your Worth** (on the game's existing request chain, the same one as Dee's, in `npcs.json`):
+  - The gatekeeper, Varric Holm (`data/npcs.d/gates.json`), stops the player the first time they come up to the gates.
+  - Asked what it would take, he sets three deeds:
+    - Copper rank at the Adventurers' Guild (3 contracts);
+    - beating Grafter Wyle, the keeper of floor 5;
+    - a writ of standing from Farrowgate's Deputy Mayor.
+  - The writ is Garrick's own request: eight sunwheat and eight potatoes for the town's stores. It is only offered once the gatekeeper has asked for it.
+  - Turned in before all three are done, he refuses, listing what is done and what is not.
+  - Done, he grants leave and 250 tallies. When the talk closes, the gates swing open through every frame, with the view drawn to them. They stay open after a reload, and nobody stops the player again.
+  - The guards keep their posts and their patrol afterwards. The Journal lists it under Main and the requests under People.
+- **Additions to existing systems:**
+  - A chain step can now:
+    - ask for several deeds by name (`need_flags`);
+    - have its own question (`ask`);
+    - wait for a flag before it is offered (`after`);
+    - set a flag when taken on (`offer_flag`).
+  - Dee's steps use none of these, and are unchanged.
+  - Guild and Bounty ranks set a flag when reached (`rank_guild_copper` and so on). This is set again each morning, so older saves catch up.
+  - NPCs and travellers can wear armour.
+  - Street lamps can use another lamp's art.
+- **Art:** `Tools/artgen/packs/forest.py`:
+  - the marble road tiles;
+  - forest trees and plants, deer, rabbits and birds, the cave and the chest;
+  - the gates (4 frames, shut to open), the wall, towers, statues, banners, braziers, lamps and garden pieces.
+- **Tests:** `Tests/GateTests.cs`, 5 tests.
+  - Walking farm to forest and back.
+  - The trail, the bridge, and the hidden places all reached on foot.
+  - Drawing by day and night, the animals, forage and chests, saved.
+  - The whole request: stopped, set, refused, the writ.
+  - The gates opening, staying open after a reload, and the guards.
+  - Result: 160 tests and 106 smoke checks pass through `Tools/corerun`. Pictures (shots f01 to f09) were taken and looked at.
+- **Not yet:**
+  - **The way through the open gates.** It leads into the Grand Capital, which is Phase 6. Until then, the open gates show the capital's road beyond, but the threshold cannot be crossed.
+  - **No monsters in the forest.** It was kept calm; "clearing monsters from the forests" belongs with village development in Phase 7.
+  - **No forest sounds of their own.** The farm's day and night music plays.
+  - **Not tried in the Unity editor or a built copy** (the licence).

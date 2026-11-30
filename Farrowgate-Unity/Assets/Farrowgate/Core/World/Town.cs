@@ -18,7 +18,7 @@ namespace Farrowgate
         public const int W = 72, H = 58;
         public const int MidX = 35;                                  // the N-S avenue is columns 35 and 36
         public const int AvenueY = 27;                               // the E-W avenue is rows 27 and 28
-        static readonly EdgeGap SouthGap = new EdgeGap('S', MidX, MidX + 1);
+        static readonly EdgeGap SouthGap = new EdgeGap('S', MidX, MidX + 1), NorthGap = new EdgeGap('N', MidX, MidX + 1);
 
         public sealed class Plot
         {
@@ -28,12 +28,13 @@ namespace Farrowgate
 
         public static readonly string[] Districts = { "commerce", "crafting", "residential", "agri", "adventure" };
         public readonly List<Plot> plots = new List<Plot>();
-        public Vec2 fountainAt, gateAt;
+        public Vec2 fountainAt, gateAt, northGateAt;
 
         public Town(Game g) : base(g)
         {
-            BaseSetup(W, H, 2, SouthGap);
+            BaseSetup(W, H, 2, SouthGap, NorthGap);
             ExitThrough(SouthGap, "road", "north", "The Farrow Road");
+            ExitThrough(NorthGap, "forest", "south", "The Northern Forest");
             Layout();
             PaintSurfaces();
             Walls();
@@ -48,6 +49,7 @@ namespace Farrowgate
             // in through the south gate, or out of a door onto its step
             var spawn = new Vec2((MidX + 1) * T, (H - 4) * T);
             if (g.ArriveAt.StartsWith("door:") && buildings.TryGetValue(g.ArriveAt.Substring(5), out var from)) spawn = from.DoorAt + new Vec2(0, 10);
+            if (g.ArriveAt == "north_gate") spawn = new Vec2((MidX + 1) * T, 4 * T);
             SpawnPlayer(spawn);
         }
 
@@ -258,7 +260,7 @@ namespace Farrowgate
             float top = 2 * T - 2, bottom = H * T - 2;
             for (float x = 16; x < W * T - 8; x += 32)
             {
-                AddDecor("town_wall_h", new Vec2(x, top));
+                if (Math.Abs(x - (MidX + 1) * T) > 56) AddDecor("town_wall_h", new Vec2(x, top));
                 if (Math.Abs(x - (MidX + 1) * T) > 56) AddDecor("town_wall_h", new Vec2(x, bottom));
             }
             for (float y = 2 * T + 30; y < H * T - 8; y += 32)
@@ -274,6 +276,12 @@ namespace Farrowgate
             foreach (float side in new[] { -34f, 34f })
                 physics.AddStatic(Collider.Rect(gateAt.x + side, gateAt.y - 20, 28f, 40f, Collider.World, null));
             Sign("signpost", new Vec2((MidX - 1) * T, (H - 4) * T), "Farrowgate. The market square is straight ahead; the districts lie round it.");
+            // the north gate, out to the Northern Forest and the Golden Gates beyond it
+            northGateAt = new Vec2((MidX + 1) * T, top);
+            AddDecor("town_gate", northGateAt);
+            foreach (float side in new[] { -34f, 34f })
+                physics.AddStatic(Collider.Rect(northGateAt.x + side, northGateAt.y - 20, 28f, 40f, Collider.World, null));
+            Sign("signpost", new Vec2((MidX + 3) * T, 4 * T), "North: the Northern Forest, and the Golden Gates of the Grand Capital beyond it.");
         }
 
         /// The market square: the fountain, benches, flowers and the first stalls.

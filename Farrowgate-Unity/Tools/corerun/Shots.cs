@@ -89,6 +89,20 @@ static class Shots
                 then = gm => { foreach (var e in gm.Map.entities) if (e is Npc n && n.npcId == "bram") { gm.Map.player.pos = n.pos + new Vec2(0, 18); gm.OpenDialogue(n); break; } } },
             new Shot { name = "r11_square_people", kind = "town", arrive = "south_gate", hour = 13.5f, where = m => T(m).fountainAt + new Vec2(0, 40) },
             new Shot { name = "r12_lanes_morning", kind = "town", arrive = "south_gate", hour = 6.6f, where = m => m.TileCenter(50, 30) },
+            // Phase 5: the way north
+            new Shot { name = "f01_town_north_gate", kind = "town", arrive = "north_gate", hour = 10 },
+            new Shot { name = "f02_forest_entry", kind = "forest", arrive = "south", hour = 9 },
+            new Shot { name = "f03_forest_bridge", kind = "forest", arrive = "south", hour = 14, where = m => m.TileCenter(Forest.PathX(43), 45) },
+            new Shot { name = "f04_forest_glade", kind = "forest", arrive = "south", hour = 16, where = m => m.TileCenter(7, 33) },
+            new Shot { name = "f05_forest_night", kind = "forest", arrive = "south", hour = 22.5f, where = m => m.TileCenter(Forest.PathX(30), 30) },
+            new Shot { name = "f06_gates_shut", kind = "forest", arrive = "south", hour = 11, where = m => ((Forest)m).gateAt + new Vec2(0, 120),
+                then = gm => gm.SetFlag("gate_hailed") },
+            new Shot { name = "f07_gates_halt", kind = "forest", arrive = "south", hour = 12, where = m => ((Forest)m).gateAt + new Vec2(0, 150),
+                then = gm => { gm.W.flags.Remove("gate_hailed"); gm.Map.player.pos = ((Forest)gm.Map).gateAt + new Vec2(0, 80); } },
+            new Shot { name = "f08_gates_dusk", kind = "forest", arrive = "south", hour = 20, where = m => ((Forest)m).gateAt + new Vec2(0, 110),
+                then = gm => gm.SetFlag("gate_hailed") },
+            new Shot { name = "f09_gates_open", kind = "forest", arrive = "south", hour = 12, where = m => ((Forest)m).gateAt + new Vec2(0, 110),
+                then = gm => { gm.ClosePanel(); gm.SetFlag("capital_access"); } },
         };
         var frame = new Frame(g.Art);
         foreach (var s in list)
@@ -98,6 +112,7 @@ static class Shots
             g.W.time = s.hour;
             g.WalkTo(s.kind, s.arrive);
             for (int i = 0; i < 300 && g.Busy; i++) Frames(1);
+            if (g.Panel != null) g.ClosePanel();
             if (s.where != null)
             {
                 var p = s.where(g.Map);
@@ -105,7 +120,7 @@ static class Shots
             }
             g.W.time = s.hour;
             s.then?.Invoke(g);
-            Frames(30);
+            Frames(s.name == "f09_gates_open" ? 240 : 30);
             if (s.last != null) { s.last(g); Frames(1); }
             g.BuildFrame(frame, 480, 270);
             Write(g, frame, Path.Combine(outDir, s.name + ".json"), outDir);

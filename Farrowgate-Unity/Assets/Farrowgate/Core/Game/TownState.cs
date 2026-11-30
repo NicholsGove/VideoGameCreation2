@@ -24,6 +24,7 @@ namespace Farrowgate
         public readonly Dictionary<string, int> done = new Dictionary<string, int>(); // board -> contracts completed
         public readonly HashSet<string> read = new HashSet<string>();              // library books read
         public readonly Dictionary<string, int> fish = new Dictionary<string, int>(); // fish id -> how many caught
+        public readonly Dictionary<string, int> forage = new Dictionary<string, int>(); // forage spot -> the day it was last picked
 
         public int Done(string board) => done.TryGetValue(board, out var n) ? n : 0;
 
@@ -36,7 +37,7 @@ namespace Farrowgate
             {
                 { "bank", bank }, { "interest_day", interestDay }, { "last_interest", lastInterest }, { "lesson_day", lessonDay },
                 { "contract_week", contractWeek }, { "active", act }, { "taken", Save.Strings(taken) }, { "done", Save.Counts(done) },
-                { "read", Save.Strings(read) }, { "fish", Save.Counts(fish) },
+                { "read", Save.Strings(read) }, { "fish", Save.Counts(fish) }, { "forage", Save.Counts(forage) },
             };
         }
 
@@ -64,6 +65,7 @@ namespace Farrowgate
             foreach (var kv in Data.Counts(o.Obj("done"))) t.done[kv.Key] = Math.Max(0, kv.Value);
             foreach (var s in Save.StringList(o.Arr("read"))) t.read.Add(s);
             foreach (var kv in Data.Counts(o.Obj("fish"))) t.fish[kv.Key] = Math.Max(0, kv.Value);
+            foreach (var kv in Data.Counts(o.Obj("forage"))) t.forage[kv.Key] = Math.Max(0, kv.Value);
             return t;
         }
     }

@@ -744,7 +744,7 @@ namespace Farrowgate
             else if (state.step < def.chain.Count)
             {
                 var st = def.chain[state.step];
-                if (!state.stepActive && g.TrustLevel(npc.npcId) >= st.trust) options.Add("Anything else I can do?");
+                if (!state.stepActive && g.TrustLevel(npc.npcId) >= st.trust && (st.after == "" || g.Flag(st.after))) options.Add(st.ask != "" ? st.ask : "Anything else I can do?");
                 else if (state.stepActive) options.Add("About what you asked for" + StepProgress(st));
             }
             options.Add("Goodbye");
@@ -770,7 +770,7 @@ namespace Farrowgate
             else if (picked.StartsWith("Trade")) Say("Shop's shut. Come by the stall in the morning.");
             else if (picked.StartsWith("Need a hand")) QuestOffer();
             else if (picked.StartsWith("About that")) TurnIn();
-            else if (picked.StartsWith("Anything else")) StepOffer();
+            else if (picked.StartsWith("Anything else") || (state.step < def.chain.Count && picked == def.chain[state.step].ask)) StepOffer();
             else if (picked.StartsWith("About what you asked")) StepTurnIn();
             else g.ClosePanel();
         }
@@ -805,6 +805,7 @@ namespace Farrowgate
             var parts = new List<string>();
             foreach (var kv in st.need) parts.Add(g.Data.NameOf(kv.Key) + " " + Math.Min(g.P.Total(kv.Key), kv.Value) + "/" + kv.Value);
             if (st.needFlag != "") parts.Add(g.Flag(st.needFlag) ? "done the deed" : "a deed to do");
+            foreach (var kv in st.needFlags) parts.Add(kv.Value + (g.Flag(kv.Key) ? ": done" : ": not yet"));
             return parts.Count > 0 ? " (" + string.Join(", ", parts) + ")" : "";
         }
 
@@ -816,6 +817,7 @@ namespace Farrowgate
             var st = npc.def.chain[state.step];
             if (g.TrustLevel(npc.npcId) < st.trust) { Say("Not yet. Get to know me a little first."); return; }
             state.stepActive = true;
+            if (st.offerFlag != "") g.SetFlag(st.offerFlag);
             Say(st.offer);
             g.RequestSave();
         }
@@ -826,7 +828,7 @@ namespace Farrowgate
             var state = g.NpcMemory(npc.npcId);
             if (!state.stepActive || state.step >= npc.def.chain.Count) return;
             var st = npc.def.chain[state.step];
-            if ((st.needFlag != "" && !g.Flag(st.needFlag)) || !g.P.HasAll(st.need)) { Say(st.remind); return; }
+            if (!st.DeedsDone(g) || !g.P.HasAll(st.need)) { Say(st.remind + StepProgress(st)); return; }
             g.P.Pay(st.need);
             state.stepActive = false;
             state.step++;

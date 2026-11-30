@@ -32,6 +32,16 @@ namespace Farrowgate
                 case "Main":
                     E("Now", g.Objective(), "Active");
                     E("The climb", "Deepest floor cleared: " + P.highestFloor + " of " + D.FloorCount + ".", P.highestFloor >= D.FloorCount ? "Done" : "Active");
+                    // the way to the Grand Capital, through the Golden Gates
+                    if (D.npcs.TryGetValue("varric", out var gk) && gk.chain.Count > 0)
+                    {
+                        var pw = gk.chain[0];
+                        var parts = new List<string>();
+                        foreach (var kv in pw.needFlags) parts.Add(kv.Value + (g.Flag(kv.Key) ? " (done)" : ""));
+                        if (g.Flag(pw.flag)) E(pw.id, "The Golden Gates are open to you.", "Done");
+                        else if (g.Flag(pw.offerFlag)) E(pw.id, "For the gatekeeper at the Golden Gates: " + string.Join("; ", parts) + ".", "Active");
+                        else E("The Golden Gates", g.Flag("gate_hailed") ? "Ask the gatekeeper what it would take to pass." : "North of Farrowgate, through the forest.", "Active");
+                    }
                     E("The Endless", g.Flag("endless_unlocked") ? "Deepest Endless floor: " + P.endlessBest + ". It goes on as far as you can." : "Clear floor " + D.FloorCount + " to open it.",
                         g.Flag("endless_unlocked") ? "Repeatable" : "Locked");
                     break;
@@ -68,6 +78,19 @@ namespace Farrowgate
                     break;
                 case "People":
                 {
+                    // the requests of the town's people and the gatekeeper (Dee's are below)
+                    foreach (var nd in D.npcs.Values)
+                    {
+                        if (nd.id == "dee" || nd.chain.Count == 0 || !g.W.npc.TryGetValue(nd.id, out var ms)) continue;
+                        for (int i = 0; i < nd.chain.Count; i++)
+                        {
+                            var s = nd.chain[i];
+                            if (i > ms.step) break;
+                            string state = i < ms.step ? "Done" : ms.stepActive ? "Active" : "Locked";
+                            if (state == "Locked") continue;
+                            E(Npc.FirstOf(nd.name) + ": " + s.id, state == "Done" ? s.done : s.remind, state);
+                        }
+                    }
                     if (!D.npcs.TryGetValue("dee", out var dee) || !g.W.npc.TryGetValue("dee", out var st)) break;
                     E("Dee: trust " + g.TrustLevel("dee"), "Talk to her each day; help with what she asks.", "Repeatable");
                     E("Dee's loading press", st.quest == 2 ? "Done." : st.quest == 1 ? dee.questRemind : "Ask her if she needs a hand.", st.quest == 2 ? "Done" : "Active");

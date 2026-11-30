@@ -112,6 +112,7 @@ namespace Farrowgate
             if (!Complete(g, c)) return "Not finished yet: " + Progress(g, c) + " of " + c.need + ".";
             g.W.town.active.Remove(c);
             g.W.town.done[c.board] = g.W.town.Done(c.board) + 1;
+            RankFlags(g);
             g.P.tallies += c.pay;
             g.P.AddXp(c.xp);
             g.Sfx("coin");
@@ -126,6 +127,18 @@ namespace Farrowgate
             g.W.town.active.Remove(c);
             g.Changed();
             g.RequestSave();
+        }
+
+        /// A flag for every rank reached on every board ("rank_guild_copper"), so other
+        /// requests (the Golden Gates) can ask for one. Set again each morning for older saves.
+        public static void RankFlags(Game g)
+        {
+            foreach (var bd in g.Data.services.boards.Values)
+            {
+                int n = g.W.town.Done(bd.id);
+                foreach (var kv in bd.ranks)
+                    if (kv.Key > 0 && n >= kv.Key) g.SetFlag("rank_" + bd.id + "_" + kv.Value.ToLowerInvariant());
+            }
         }
 
         public static string Rank(Game g, string board)
