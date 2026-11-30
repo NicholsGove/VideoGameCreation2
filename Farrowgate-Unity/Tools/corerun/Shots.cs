@@ -103,6 +103,20 @@ static class Shots
                 then = gm => gm.SetFlag("gate_hailed") },
             new Shot { name = "f09_gates_open", kind = "forest", arrive = "south", hour = 12, where = m => ((Forest)m).gateAt + new Vec2(0, 110),
                 then = gm => { gm.ClosePanel(); gm.SetFlag("capital_access"); } },
+            // Phase 6: the Grand Capital
+            new Shot { name = "c01_capital_gate", kind = "capital", arrive = "gate", hour = 10 },
+            new Shot { name = "c02_capital_plaza", kind = "capital", arrive = "gate", hour = 13, where = m => ((Capital)m).fountainAt + new Vec2(0, 60) },
+            new Shot { name = "c03_capital_canal", kind = "capital", arrive = "gate", hour = 11, where = m => m.TileCenter(Capital.MidX, Capital.CanalY + 4) },
+            new Shot { name = "c04_capital_palace", kind = "capital", arrive = "gate", hour = 15, where = m => ((Capital)m).buildings["palace"].DoorAt + new Vec2(0, 60) },
+            new Shot { name = "c05_capital_gardens", kind = "capital", arrive = "gate", hour = 8, where = m => m.TileCenter(13, 11) },
+            new Shot { name = "c06_capital_crafting", kind = "capital", arrive = "gate", hour = 14, where = m => m.TileCenter(13, 33) },
+            new Shot { name = "c07_capital_night", kind = "capital", arrive = "gate", hour = 22, where = m => ((Capital)m).fountainAt + new Vec2(0, 60) },
+            new Shot { name = "c08_throne_room", kind = "interior:palace", arrive = "door", hour = 12, then = gm => gm.P.highestFloor = 12 },
+            new Shot { name = "c09_auction", kind = "interior:auction", arrive = "door", hour = 12,
+                then = gm => { gm.P.AddItem("rootglass", 3); gm.OpenPanelObject(new AuctionPanel()); } },
+            new Shot { name = "c10_crown_bank", kind = "interior:crown_bank", arrive = "door", hour = 12 },
+            new Shot { name = "c11_mansion", kind = "interior:mansion_valcourt", arrive = "door", hour = 16 },
+            new Shot { name = "c12_arena", kind = "capital", arrive = "gate", hour = 17, where = m => m.TileCenter(29, 50) },
         };
         var frame = new Frame(g.Art);
         foreach (var s in list)

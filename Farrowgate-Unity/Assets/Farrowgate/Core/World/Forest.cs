@@ -55,7 +55,7 @@ namespace Farrowgate
             Trees();
             Secrets();
             Life();
-            SpawnPlayer(TileCenter(GapX, H - 3) + new Vec2(8, 0));
+            SpawnPlayer(g.ArriveAt == "capital" ? gateAt + new Vec2(0, 34) : TileCenter(GapX, H - 3) + new Vec2(8, 0));
         }
 
         // ------------------------------------------------------------ the land
@@ -97,7 +97,8 @@ namespace Farrowgate
             physics.AddStatic(Collider.Rect((gateAt.x - 42) * 0.5f, wallY * 0.5f - 8, gateAt.x - 42, wallY + 16, Collider.World, null));
             float rx = gateAt.x + 42;
             physics.AddStatic(Collider.Rect((rx + W * T) * 0.5f, wallY * 0.5f - 8, W * T - rx, wallY + 16, Collider.World, null));
-            gate = AddNow(new GoldenGate { pos = gateAt });
+            gate = AddNow(new GoldenGate { pos = gateAt, onOpened = OpenTheWay });
+            if (g.Flag(AccessFlag)) OpenTheWay();
             // the capital's own towers rising behind the wall, and its banners
             foreach (float x in new[] { 6f, 13f, 35f, 42f })
                 AddDecor("marble_tower", new Vec2(x * T, (WallRow - 3) * T));
@@ -237,6 +238,13 @@ namespace Farrowgate
             for (int i = 0; i < 3; i++) critters.Add(AddNow(new Critter("bird") { pos = new Vec2(-40 - i * 300, (20 + i * 14) * T), home = new Vec2(0, (20 + i * 14) * T) }));
         }
 
+        /// Through the open gates: walking into the arch is walking into the Grand Capital.
+        void OpenTheWay()
+        {
+            foreach (var x in exits) if (x.kind == "capital") return;
+            exits.Add(new MapExit { area = new RectF(gateAt.x - 28, gateAt.y - 44, 56, 30), kind = "capital", arrive = "gate", label = "The Grand Capital" });
+        }
+
         public NpcPlace Place(Npc n, string spot, string activity) =>
             new NpcPlace { here = true, at = gateAt + new Vec2(62, 34) };
 
@@ -297,13 +305,15 @@ namespace Farrowgate
         }
     }
 
-    /// The Golden Gates: shut, swinging open (the player sees it happen), or open.
-    /// Beyond them is the Grand Capital; the way through is built with it.
+    /// The Golden Gates: shut, swinging open (the player sees it happen), or open,
+    /// and then the way into the Grand Capital. The capital's side of them always stands open.
     public sealed class GoldenGate : Entity
     {
         float t = -1f;
+        public bool solid = true, alwaysOpen;
         public bool Opening => t >= 0f && t < OpenTime;
-        public bool IsOpen => g.Flag(Forest.AccessFlag) && !Opening;
+        public bool IsOpen => (alwaysOpen || g.Flag(Forest.AccessFlag)) && !Opening;
+        public Action onOpened;
         public const float OpenTime = 3f;
 
         public GoldenGate() { steps = true; }
@@ -311,9 +321,16 @@ namespace Farrowgate
 
         public override void Start()
         {
-            // the leaves fill the arch; the threshold stays solid until the capital is built beyond it
+            // shut, the leaves fill the arch
+            if (!solid || IsOpen) return;
             body = Collider.Rect(pos.x, pos.y - 8f, 84f, 16f, Collider.World, this);
             map.physics.AddStatic(body);
+        }
+
+        void Unbar()
+        {
+            if (body != null) { map.physics.RemoveStatic(body); body = null; }
+            onOpened?.Invoke();
         }
 
         public void BeginOpen()
@@ -329,14 +346,14 @@ namespace Farrowgate
             if (t >= 0f && t < OpenTime)
             {
                 t += dt;
-                if (t >= OpenTime) g.Sfx("levelup", 0.8f, -6f);
+                if (t >= OpenTime) { g.Sfx("levelup", 0.8f, -6f); Unbar(); }
             }
         }
 
         public int Frame()
         {
             if (t >= 0f) return Math.Min(3, (int)(t / OpenTime * 4f));
-            return g.Flag(Forest.AccessFlag) ? 3 : 0;
+            return alwaysOpen || g.Flag(Forest.AccessFlag) ? 3 : 0;
         }
 
         public override void Draw(Frame f) { f.world.Prop("golden_gate", pos.x, pos.y, Frame()); }

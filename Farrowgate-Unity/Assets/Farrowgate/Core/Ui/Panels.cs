@@ -197,13 +197,16 @@ namespace Farrowgate
         /// At home with a forge: roll the extra properties again (after asking, with the price shown).
         void ReforgeButton(Gui ui, GearInst inst, ref float ax, float ay, ref Action after)
         {
-            if (inst == null || g.InRegion || inst.affixes.Count == 0 || !g.W.buildings.Exists(b => b.type == "forge")) return;
+            // at home with a forge, or at a counter that reforges (the Archmage's Tower)
+            var counter = g.AtFarm ? null : Services.Def(g, g.Counter);
+            bool here = g.AtFarm ? g.W.buildings.Exists(b => b.type == "forge") : counter != null && counter.reforge > 0;
+            if (inst == null || g.InRegion || inst.affixes.Count == 0 || !here) return;
             const string label = "Reforge";
             if (!ui.Button(new RectF(NextX(ui, label, ref ax), ay, ui.TextButtonWidth(label), Gui.ButtonH), label)) return;
             after = () => g.OpenPanelObject(new MenuPanel
             {
                 title = "Reforge " + g.Data.NameOf(inst.id) + "?", width = 250,
-                text = "Its extra properties are rolled again; the new ones replace the old, for better or worse. Its rank, upgrades, trait, curse and enchantment stay.\n\nCost: " + g.CostText(Gear.ReforgeCost(inst)) + ".",
+                text = "Its extra properties are rolled again; the new ones replace the old, for better or worse. Its rank, upgrades, trait, curse and enchantment stay.\n\nCost: " + g.CostText(Gear.ReforgeCost(inst)) + (counter != null ? ", and the house's " + counter.reforge + " tallies" : "") + ".",
                 buttons = new List<MenuButton>
                 {
                     new MenuButton("Reforge it", () => { if (!g.P.Reforge(inst, out var why)) g.Toast(why); g.OpenPanelObject(new InventoryPanel()); }),

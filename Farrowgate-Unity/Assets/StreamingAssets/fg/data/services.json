@@ -191,6 +191,167 @@
    ],
    "shop": "fishing",
    "line": "Buy a rod, cast off the jetty at the pond, and bring me what bites. Different fish come up at different hours."
+  },
+  "chancery": {
+   "keeper": "Chancellor Odile Marchbank",
+   "kind": "notices",
+   "open": [
+    9,
+    17
+   ],
+   "line": "The Crown's notices: every house of trade in the capital and its hours, and word from the palace."
+  },
+  "master_smith": {
+   "keeper": "Master Torvald Ironwright",
+   "kind": "counter",
+   "open": [
+    7,
+    19
+   ],
+   "line": "Steel worth the name, for those who have been deep enough to need it. My forge is yours for forty a piece.",
+   "shop": "royal_smith",
+   "station": "forge",
+   "station_fee": 40
+  },
+  "legend_gunsmith": {
+   "keeper": "Isembard Quell",
+   "kind": "counter",
+   "open": [
+    8,
+    19
+   ],
+   "line": "Brannoch stops at the fourth refit. I don't. Six, if your purse and your nerve hold.",
+   "shop": "royal_guns"
+  },
+  "grand_enchanter": {
+   "keeper": "Archmage Sylvane",
+   "kind": "enchanter",
+   "open": [
+    10,
+    22
+   ],
+   "line": "Enchantments laid for sixty, and I can reforge what is already enchanted: new properties, for better or worse.",
+   "fee": 60,
+   "reforge": 120
+  },
+  "master_jeweller": {
+   "keeper": "Perrin Goldleaf",
+   "kind": "counter",
+   "open": [
+    9,
+    18
+   ],
+   "line": "Charms cut for the capital. Two of mine you will find nowhere south of the gates.",
+   "shop": "royal_jewels"
+  },
+  "royal_tailor": {
+   "keeper": "Madame Celestine",
+   "kind": "counter",
+   "open": [
+    9,
+    19
+   ],
+   "line": "Armour cut to measure from the finest sets in the realm, for those the keepers have tested.",
+   "shop": "royal_tailor"
+  },
+  "rare_materials": {
+   "keeper": "Quartermaster Hesk",
+   "kind": "counter",
+   "open": [
+    8,
+    20
+   ],
+   "line": "What the keepers of the Cuttings leave behind, bought and sold. I pay a quarter over the street price.",
+   "shop": "royal_materials"
+  },
+  "royal_guild": {
+   "keeper": "Lord-Captain Aldous Crane",
+   "kind": "contracts",
+   "open": [
+    7,
+    22
+   ],
+   "line": "The Royal Guild takes on what Farrowgate's cannot. Deeper floors, better pay, and ranks that mean something at court.",
+   "board": "royal"
+  },
+  "elite_bounty": {
+   "keeper": "Huntmistress Vex",
+   "kind": "contracts",
+   "open": [
+    8,
+    21
+   ],
+   "line": "The keepers below the tenth floor, and the brutes that guard their halls. The Crown pays double for proof.",
+   "board": "elite"
+  },
+  "high_academy": {
+   "keeper": "High Magister Orlaith",
+   "kind": "academy",
+   "open": [
+    8,
+    18
+   ],
+   "line": "One lesson a day, worth two and a half of Farrowgate's. And here, unlike anywhere but your own farm, a chosen branch can be unlearned.",
+   "lesson_mult": 2.5,
+   "respec": true
+  },
+  "emporium": {
+   "keeper": "Benedict Thorne",
+   "kind": "counter",
+   "open": [
+    8,
+    20
+   ],
+   "line": "Supplies for the long descent, in quantities a farmer's satchel has never seen.",
+   "shop": "royal_emporium"
+  },
+  "crown_bank": {
+   "keeper": "Treasurer Valen Price",
+   "kind": "bank",
+   "open": [
+    9,
+    17
+   ],
+   "line": "Your Farrowgate account is honoured here: the banks are one. A royal account pays three in the hundred, up to a hundred and fifty a day.",
+   "royal_account": 1000
+  },
+  "auction": {
+   "keeper": "Auctioneer Mirabel Cask",
+   "kind": "auction",
+   "open": [
+    10,
+    18
+   ],
+   "line": "Consign what you will; the capital's traders bid on it overnight. Or bid yourself on today's lots."
+  },
+  "curios": {
+   "keeper": "Old Zephyrine",
+   "kind": "curios",
+   "open": [
+    9,
+    18
+   ],
+   "line": "Curios of the realm. What's on my shelves today won't be there tomorrow, and what will be, I don't know yet."
+  },
+  "armoury": {
+   "keeper": "Armourer Gideon Stroud",
+   "kind": "counter",
+   "open": [
+    8,
+    19
+   ],
+   "line": "Plate and mail from the deepest keepers' own patterns. Beaten, not bought, they say. Well: bought, here.",
+   "shop": "royal_armoury"
+  },
+  "manor_larkspur": {
+   "keeper": "Steward Pim",
+   "kind": "property",
+   "open": [
+    8,
+    20
+   ],
+   "line": "Larkspur Manor: four rooms, a garden, a strongroom that opens onto your farm's own stores, and a bed that is yours. Six thousand tallies.",
+   "price": 6000
   }
  },
  "rumours": [
@@ -564,6 +725,213 @@
      "floor": 16
     }
    ]
+  },
+  "royal": {
+   "title": "Royal Guild contracts",
+   "per_week": 3,
+   "max_active": 2,
+   "ranks": [
+    [
+     0,
+     "Unsworn"
+    ],
+    [
+     3,
+     "Sworn"
+    ],
+    [
+     8,
+     "Knight-Errant"
+    ],
+    [
+     15,
+     "Paladin"
+    ],
+    [
+     25,
+     "Champion"
+    ]
+   ],
+   "pool": [
+    {
+     "enemy": "yard_raider",
+     "n": [
+      8,
+      14
+     ],
+     "pay": 22,
+     "floor": 8
+    },
+    {
+     "enemy": "raider_gunner",
+     "n": [
+      6,
+      12
+     ],
+     "pay": 23,
+     "floor": 8
+    },
+    {
+     "enemy": "scrap_brute",
+     "n": [
+      3,
+      6
+     ],
+     "pay": 50,
+     "floor": 8
+    },
+    {
+     "enemy": "rivet_turret",
+     "n": [
+      5,
+      9
+     ],
+     "pay": 27,
+     "floor": 8
+    },
+    {
+     "enemy": "cave_lurker",
+     "n": [
+      6,
+      10
+     ],
+     "pay": 27,
+     "floor": 12
+    },
+    {
+     "enemy": "flicker",
+     "n": [
+      6,
+      10
+     ],
+     "pay": 27,
+     "floor": 12
+    },
+    {
+     "enemy": "brood_mother",
+     "n": [
+      3,
+      6
+     ],
+     "pay": 43,
+     "floor": 12
+    },
+    {
+     "enemy": "stone_warden",
+     "n": [
+      4,
+      7
+     ],
+     "pay": 40,
+     "floor": 16
+    },
+    {
+     "enemy": "gate_caster",
+     "n": [
+      5,
+      9
+     ],
+     "pay": 34,
+     "floor": 16
+    }
+   ]
+  },
+  "elite": {
+   "title": "Elite bounties",
+   "per_week": 3,
+   "max_active": 2,
+   "ranks": [
+    [
+     0,
+     "Unknown"
+    ],
+    [
+     2,
+     "Marked"
+    ],
+    [
+     6,
+     "Dreaded"
+    ],
+    [
+     12,
+     "Mythic"
+    ]
+   ],
+   "pool": [
+    {
+     "kind": "mini",
+     "n": [
+      2,
+      3
+     ],
+     "pay": 320,
+     "floor": 10
+    },
+    {
+     "kind": "mini",
+     "n": [
+      3,
+      4
+     ],
+     "pay": 380,
+     "floor": 14
+    },
+    {
+     "kind": "boss",
+     "boss": "wickerwife",
+     "pay": 960,
+     "floor": 8
+    },
+    {
+     "kind": "boss",
+     "boss": "gantry",
+     "pay": 1080,
+     "floor": 9
+    },
+    {
+     "kind": "boss",
+     "boss": "captain",
+     "pay": 1160,
+     "floor": 10
+    },
+    {
+     "kind": "boss",
+     "boss": "furnace_choir",
+     "pay": 1240,
+     "floor": 11
+    },
+    {
+     "kind": "boss",
+     "boss": "switchback",
+     "pay": 1320,
+     "floor": 12
+    },
+    {
+     "kind": "boss",
+     "boss": "tessel",
+     "pay": 1440,
+     "floor": 13
+    },
+    {
+     "kind": "boss",
+     "boss": "sporefather",
+     "pay": 1520,
+     "floor": 14
+    },
+    {
+     "kind": "boss",
+     "boss": "echo",
+     "pay": 1600,
+     "floor": 15
+    },
+    {
+     "kind": "boss",
+     "boss": "rootwyrm",
+     "pay": 1720,
+     "floor": 16
+    }
+   ]
   }
  },
  "fishing": {
@@ -710,5 +1078,174 @@
     "floor": 0
    }
   ]
+ },
+ "royal_merchant": {
+  "name": "Ysolde of the Silk Road",
+  "every": 4,
+  "offset": 2,
+  "count": 4,
+  "markup": 1.3,
+  "pool": [
+   {
+    "weapon": "shotgun_auto",
+    "price": 1400,
+    "floor": 6
+   },
+   {
+    "weapon": "energy_lamp",
+    "price": 1700,
+    "floor": 8
+   },
+   {
+    "item": "charm_gate_key",
+    "price": 1200,
+    "floor": 10
+   },
+   {
+    "item": "tessel_silk",
+    "n": 1,
+    "price": 700,
+    "floor": 13
+   },
+   {
+    "item": "wyrm_scale",
+    "n": 1,
+    "price": 820,
+    "floor": 16
+   },
+   {
+    "item": "medkit",
+    "n": 6,
+    "price": 220
+   },
+   {
+    "item": "tonic_vigor",
+    "n": 4,
+    "price": 240
+   },
+   {
+    "item": "rootglass",
+    "n": 6,
+    "price": 260,
+    "floor": 8
+   },
+   {
+    "weapon": "melee_long_count",
+    "price": 5200,
+    "floor": 12
+   }
+  ]
+ },
+ "curios": {
+  "count": 4,
+  "markup": 1.5,
+  "pool": [
+   {
+    "item": "still_shard",
+    "n": 1,
+    "floor": 15
+   },
+   {
+    "item": "keystone",
+    "n": 1,
+    "floor": 17
+   },
+   {
+    "item": "almanac_leaf",
+    "n": 1,
+    "floor": 18
+   },
+   {
+    "item": "vane_medal",
+    "n": 1,
+    "floor": 10
+   },
+   {
+    "item": "choir_slag",
+    "n": 1,
+    "floor": 11
+   },
+   {
+    "item": "switch_whistle",
+    "n": 1,
+    "floor": 12
+   },
+   {
+    "item": "gantry_lamp",
+    "n": 1,
+    "floor": 9
+   },
+   {
+    "item": "ember_heart",
+    "n": 1,
+    "floor": 8
+   },
+   {
+    "item": "bell_bronze",
+    "n": 1,
+    "floor": 7
+   },
+   {
+    "item": "leech_tooth",
+    "n": 1,
+    "floor": 6
+   },
+   {
+    "item": "graft_tape",
+    "n": 1,
+    "floor": 5
+   },
+   {
+    "item": "rare_metal",
+    "n": 5
+   },
+   {
+    "item": "rootglass",
+    "n": 4
+   },
+   {
+    "item": "glowcap",
+    "n": 8
+   },
+   {
+    "item": "chitin",
+    "n": 6
+   },
+   {
+    "item": "sinew",
+    "n": 6
+   },
+   {
+    "item": "charm_first_root",
+    "n": 1,
+    "floor": 19
+   }
+  ]
+ },
+ "auction": {
+  "fee": 0.1,
+  "min": 0.9,
+  "max": 1.6,
+  "lots": 4,
+  "lot_markup": 1.15,
+  "lot_pool": [
+   "still_shard",
+   "wyrm_scale",
+   "keystone",
+   "father_spore",
+   "tessel_silk",
+   "switch_whistle",
+   "choir_slag",
+   "vane_medal",
+   "rare_metal",
+   "rootglass"
+  ]
+ },
+ "arena": {
+  "seconds": 10,
+  "per_level": 34,
+  "base": 120,
+  "reward": 180,
+  "xp": 60
  }
 }

@@ -47,6 +47,13 @@ def floor(kind, seed):
             b.hline(x0, x1, y1, STONE, 2)
             b.vline(x1, y0, y1, STONE, 2)
             b.px(x0, y0, STONE, 5)
+    elif kind == 'marble':
+        b.rect(0, 0, 15, 15, BONE, 5)
+        for (x0, y0) in ((0, 0), (8, 8)):
+            b.rect(x0, y0, x0 + 7, y0 + 7, BONE, 4)
+        b.hline(0, 15, 7, BRASS, 3)
+        b.vline(7, 0, 15, BRASS, 3)
+        b.line(2 + seed, 10, 5 + seed, 13, STONE, 4)
     elif kind == 'tile':
         for ty in range(2):
             for tx in range(2):
@@ -81,6 +88,13 @@ def wall(kind, row):
         if row == 1:
             b.hline(0, 15, 7, WOOD, 2)
             b.hline(0, 15, 8, WOOD, 3)
+    elif kind == 'royal':
+        b.rect(0, 0, 15, 15, DENIM, 3)
+        b.vline(0, 0, 15, BRASS, 3)
+        if row == 1:
+            b.rect(6, 4, 9, 11, BRASS, 4)                          # a gold fleur on blue
+            b.px(7, 3, BRASS, 5)
+            b.px(8, 3, BRASS, 5)
     elif kind == 'panel':
         b.rect(0, 0, 15, 15, WOOD, 2)
         for x in (0, 8):
@@ -612,11 +626,61 @@ def fish_tub():
     return done(b, s)
 
 
+def throne():
+    b, s = piece(44, 52, (21, 1.5))
+    box(s, 8, 2, 35, 36, BRASS, 4)                               # the high back
+    s.rect(12, 6, 31, 34, RED, 3)
+    s.rect(19, 10, 24, 16, BRASS, 5)
+    for x in (8, 14, 20, 26, 32):
+        s.px(x + 1, 0, BRASS, 5)
+        s.vline(x + 1, 0, 2, BRASS, 4)
+    box(s, 4, 32, 39, 40, BRASS, 3)                              # the seat and arms
+    s.rect(10, 34, 33, 38, RED, 4)
+    box(s, 2, 40, 41, 49, BONE, 4)                               # the dais
+    s.hline(2, 41, 44, BRASS, 3)
+    return done(b, s)
+
+
+def pillar():
+    b, s = piece(18, 60, (8, 1.5))
+    box(s, 2, 52, 15, 58, BONE, 4)
+    s.rect(4, 6, 13, 52, BONE, 5)
+    s.vline(13, 6, 52, BONE, 3)
+    for x in (6, 9, 11):
+        s.vline(x, 8, 50, BONE, 4)
+    box(s, 1, 0, 16, 6, BRASS, 4)
+    return done(b, s)
+
+
+def podium():
+    b, s = piece(28, 30, (13, 1.5))
+    box(s, 3, 8, 24, 27, WOOD, 3)
+    s.rect(5, 12, 22, 14, BRASS, 4)
+    box(s, 0, 4, 27, 8, WOOD, 4)
+    s.rect(18, 0, 21, 4, WOOD, 2)                                # the gavel
+    s.rect(16, 0, 23, 1, WOOD, 3)
+    return done(b, s)
+
+
+def grand_bed():
+    b, s = piece(38, 40, (18, 2))
+    box(s, 1, 1, 36, 10, WOOD, 3)
+    for x in (1, 33):
+        s.rect(x, 0, x + 3, 37, WOOD, 2)
+        s.px(x + 1, 0, BRASS, 5)
+    box(s, 3, 9, 34, 37, LINEN, 4)
+    box(s, 5, 10, 16, 14, LINEN, 5)
+    box(s, 21, 10, 32, 14, LINEN, 5)
+    box(s, 3, 16, 34, 35, DENIM, 3)
+    s.hline(3, 34, 16, BRASS, 4)
+    return done(b, s)
+
+
 def build(pack):
-    for kind in ('wood', 'stone', 'tile', 'straw'):
+    for kind in ('wood', 'stone', 'tile', 'straw', 'marble'):
         for i in range(3):
             pack.tile('ifloor_%s_%d' % (kind, i), floor(kind, i), HOUSE)
-    for kind in ('plaster', 'stone', 'timber', 'panel'):
+    for kind in ('plaster', 'stone', 'timber', 'panel', 'royal'):
         for row in range(3):
             pack.tile('iwall_%s_%d' % (kind, row), wall(kind, row), HOUSE)
     pack.tile('iedge', edge(), HOUSE)
@@ -670,3 +734,7 @@ def build(pack):
     one('candle_stand', candle_stand(), (5, 22))
     one('net_wall', net_wall(), (17, 21))
     one('fish_tub', fish_tub(), (13, 16))
+    one('throne', throne(), (22, 50))
+    one('pillar', pillar(), (9, 58))
+    one('podium', podium(), (14, 28))
+    one('grand_bed', grand_bed(), (19, 38))

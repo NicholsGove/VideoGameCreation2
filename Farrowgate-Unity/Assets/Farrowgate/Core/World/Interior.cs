@@ -87,6 +87,8 @@ namespace Farrowgate
         public readonly string key;
         public readonly InteriorDef def;
         public readonly string title;
+        /// The settlement it stands in ("town", "capital"): its people, and the street outside.
+        public readonly string settlement;
         /// Just inside the door: where the player stands on coming in, and where people come and go.
         public readonly Vec2 doorAt;
         public readonly List<Npc> people = new List<Npc>();
@@ -99,12 +101,22 @@ namespace Farrowgate
 
         public static bool Exists(Game g, string key) => g.Data.interiors.rooms.ContainsKey(key);
 
+        /// The palace stays shut until the main story has come far enough: the keeper of the tenth floor beaten.
+        public const int PalaceFloor = 10;
+        public static bool PalaceOpen(Game g) => g.P != null && g.P.highestFloor >= PalaceFloor;
+
         /// Whether the door opens now: a trade while it is open, anywhere else
         /// while someone who is there is awake to answer. `why` says why not.
         public static bool CanEnter(Game g, string key, out string why)
         {
             why = "";
-            string title = Services.TitleOf(key);
+            string title = Settlements.TitleOf(key);
+            string where = Settlements.MapOf(key);
+            if (key == "palace" && !PalaceOpen(g))
+            {
+                why = "The palace guards cross their halberds. \"The Crown receives those it has summoned, and it summons those who have beaten the keeper of the " + PalaceFloor + "th floor.\"";
+                return false;
+            }
             var sd = Services.Def(g, key);
             if (sd != null)
             {
@@ -116,7 +128,7 @@ namespace Farrowgate
             float h = g.Hour();
             foreach (var n in g.Data.npcs.Values)
             {
-                if (n.where != "town") continue;
+                if (n.where != where) continue;
                 foreach (var s in n.schedule)
                     if (h >= s.from && h < s.to && s.spot == key)
                     {
@@ -132,11 +144,13 @@ namespace Farrowgate
         {
             this.key = key;
             def = g.Data.interiors.rooms[key];
-            title = Services.TitleOf(key);
+            title = Settlements.TitleOf(key);
+            settlement = Settlements.MapOf(key);
+            if (settlement == "") settlement = "town";
             int w = def.w, h = def.h;
             var gap = new EdgeGap('S', w / 2 - 1, w / 2);
             BaseSetup(w, h, 1, gap);
-            ExitThrough(gap, "town", "door:" + key, "Farrowgate");
+            ExitThrough(gap, settlement, "door:" + key, settlement == "capital" ? "The Grand Capital" : "Farrowgate");
             Paint(gap);
             // the back wall stands up the top three rows; nobody walks into it
             physics.AddStatic(Collider.Rect(w * T * 0.5f, (3 * T + 2) * 0.5f, w * T, 3 * T + 2, Collider.World, null));
@@ -183,7 +197,7 @@ namespace Farrowgate
             var ids = new List<string>();
             foreach (var kv in g.Data.npcs)
             {
-                if (kv.Value.where != "town") continue;
+                if (kv.Value.where != settlement) continue;
                 foreach (var s in kv.Value.schedule)
                     if (s.spot == key) { ids.Add(kv.Key); break; }
             }
@@ -216,7 +230,7 @@ namespace Farrowgate
         /// Coming here, the streets come first: roughly the way from where they were to this door
         /// (a little longer than a straight line, for the corners).
         public float Lead(string fromSpot, string toSpot) =>
-            fromSpot == key ? 0f : Town.ApproxPoint(fromSpot).DistanceTo(Town.ApproxPoint(key)) * 1.3f;
+            fromSpot == key ? 0f : Settlements.ApproxPoint(settlement, fromSpot).DistanceTo(Settlements.ApproxPoint(settlement, key)) * 1.3f;
 
         public Npc Keeper()
         {

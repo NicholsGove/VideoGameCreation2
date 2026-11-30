@@ -46,8 +46,8 @@ The brief is the "Village, Outer City & Inner City Expansion" prompt. This file 
 | 2 | Farrowgate's buildings: five districts in their own styles, with doors | Done (exteriors; the doors open in Phases 3 and 4) |
 | 3 | Shops and services: General Store, Farmer's Market, Bank, Travelling Merchant, Blacksmith, Gunsmith, Carpenter, Tailor, Enchanter, Jeweller, Tavern and Inn, Clinic, Post Office, Fishing Hut, Adventurer's Guild, Bounty Office, Training Grounds, Library, Magic Academy, Alchemist, Town Hall | Done (counters; walk-in interiors come with Phase 4) |
 | 4 | House interiors, named residents with homes, jobs, schedules, path-finding and dialogue | Done |
-| 5 | The Northern Forest, the Golden Gates, their guards and the "Prove Your Worth" quest, with the gates opening | Done (the way through into the capital comes with Phase 6) |
-| 6 | The Grand Capital: its districts, upgraded services, the palace (closed until the story allows) | |
+| 5 | The Northern Forest, the Golden Gates, their guards and the "Prove Your Worth" quest, with the gates opening | Done |
+| 6 | The Grand Capital: its districts, upgraded services, the palace (closed until the story allows) | Done |
 | 7 | Economy: restocking, supply and demand, merchant relationships, and village development | |
 | 8 | Saves for all of it, resuming where the player was, performance and a full test pass | |
 
@@ -230,7 +230,67 @@ The way north. The world is now one walk end to end: the farm's east hedge, the 
   - The gates opening, staying open after a reload, and the guards.
   - Result: 160 tests and 106 smoke checks pass through `Tools/corerun`. Pictures (shots f01 to f09) were taken and looked at.
 - **Not yet:**
-  - **The way through the open gates.** It leads into the Grand Capital, which is Phase 6. Until then, the open gates show the capital's road beyond, but the threshold cannot be crossed.
+  - ~~The way through the open gates.~~ Done in Phase 6: walking into the open arch walks into the Grand Capital.
   - **No monsters in the forest.** It was kept calm; "clearing monsters from the forests" belongs with village development in Phase 7.
   - **No forest sounds of their own.** The farm's day and night music plays.
+  - **Not tried in the Unity editor or a built copy** (the licence).
+
+## Phase 6 record (30 November 2026)
+
+Through the open Golden Gates is the Grand Capital (`World/Capital.cs`, 72x64 tiles). The world is now one walk end to end: farm, Farrow Road, Farrowgate, Northern Forest, Golden Gates, Grand Capital.
+
+- **Shared code:** Farrowgate and the capital now share one base, `World/SettlementMap.cs`: buildings, residents, doors, places out of doors and paths. A registry (`Settlements`) says which settlement a building is in. Rooms, counters, notices and the townsfolk use it, so none of it is copied.
+- **The capital:**
+  - White marble streets with gold seams, and a canal crossed only on a grand bridge and two side bridges.
+  - A plaza with a great fountain, statues and royal lamps.
+  - The royal gardens: flower beds, topiaries, hedges and a fountain.
+  - Banners, and marble walls with the Golden Gates standing open from the inside.
+  - Royal guards in the Crown's plate at the palace doors and the gate, and one walking the grand avenue.
+- **Districts and their trades** (each building has its own art, a room, and a keeper who is one of the capital's people, with a day of their own):
+  - **Royal:**
+    - **The palace:** shut until the keeper of floor 10 is beaten (the main story), then open while the court is awake. Its throne room holds Queen Aurelia and her steward. Her request, "The Crown's Commission", is to beat the Gatewright (floor 17); it pays 3000 tallies and makes the player Champion of the Realm.
+    - **The Chancery:** the capital's notices, the palace's status and the royal merchant's days.
+  - **Grand Crafting:**
+    - **Master smith:** deep-floor blades, including two legendaries not sold elsewhere, and the forge for 40.
+    - **Legendary gunsmith:** guns not sold elsewhere, and refits to tier 6 (Brannoch's stop at 4).
+    - **Grand enchanter:** enchanting for 60, and reforging (once the farm's forge only) for its usual cost plus 120.
+    - **Master jeweller:** two charms not sold elsewhere.
+    - **Royal tailor and the Armoury Royal:** armour pieces from every keeper's set, opening as the player passes each keeper.
+    - **Rare materials:** keepers' materials bought at 25% over and sold.
+  - **Royal Commerce:**
+    - **The emporium:** supplies by the crate.
+    - **The Crown Bank:** one account with Farrowgate's. A royal account (1000) pays 3% a day up to 150, instead of 2% up to 40.
+    - **The auction house:** stacks consigned in the day sell overnight for 90% to 160% of their value, less a 10% fee, and are collected in the morning. Four lots a day can be bid on, once each. It is offline: the bidders are the capital's traders, as the brief allows.
+    - **Curios:** a new shelf every day.
+    - **Ysolde of the Silk Road:** a stall in the plaza every fourth day, with things sold nowhere else.
+  - **Royal Adventurers:**
+    - **The Royal Guild:** deeper contracts at 1.8 times the pay, with its own ranks, Unsworn to Champion.
+    - **The Elite Bounty Office:** keepers from floor 8 down and hall guardians, at double pay.
+    - **The High Academy:** a lesson worth two and a half of Farrowgate's, once a day and separate from it. A chosen branch can be unlearned here, which was once the farm's alone.
+    - **The Royal Arena:** a bell starts the day's challenge: so much damage to the dummies in ten seconds, scaled by level, for a purse and experience.
+  - **Noble:**
+    - **Larkspur Manor:** 6000. Once bought, a bed that sleeps to morning in the capital, and a strongroom that opens onto the farm's own storage.
+    - **Valcourt House and Ashgrove House:** Lady Seraphine, Lord Edric and the Duchess Maren, with their own talk and relationships. Seraphine's request: fish from Farrowgate's pond. The Duchess's: rootglass and forest glowcaps.
+- **The outer city stays useful:**
+  - Its shops are unchanged and sell the basics.
+  - The capital's stock is gated deep.
+  - Farrowgate's lessons and boards run alongside the capital's.
+  - The two banks are one account.
+  - Its farm produce, fish and forage feed the capital's requests.
+- **Data:** `data/services.d/capital.json`, `shop.d/capital.json`, `npcs.d/capital.json` and `interiors.d/capital.json`, merged by the existing fragment export.
+- **Art:**
+  - `Tools/artgen/packs/capital.py`: the capital's buildings in marble, blue and gold; the palace with its domes and wings; the great fountain, bridges, flower beds and the arena bell.
+  - `packs/interiors.py` gains a marble floor, a royal wall, the throne, pillars, the auctioneer's podium and a grand bed.
+- **Saved** (`TownState`): the royal account, the manor, each academy's lesson day, the arena, consignments, proceeds, the night's sales and the lots bought.
+- **Tests:** `Tests/CapitalTests.cs`, 5 tests.
+  - The gates both ways, every door and place reached on foot, and the bridges.
+  - Every room and keeper, and every counter button pressed.
+  - The palace and the requests.
+  - The shops, reforge, respec, the royal account and the manor.
+  - The auction, curios, the merchant, the arena, and the save.
+  - Result: 165 tests and 106 smoke checks pass through `Tools/corerun`. Pictures (shots c01 to c12) were looked at.
+- **Not yet:**
+  - **Harder enemies around the capital, new class abilities, and special boss challenges.** The capital adds harder contracts, deeper stock and the Gatewright commission, but no new monsters or abilities.
+  - **The auction house is single-player.** Its bidders are the capital's traders; there are no other players.
+  - **Mounts** (planned since Phase 3). The capital has no stables.
   - **Not tried in the Unity editor or a built copy** (the licence).

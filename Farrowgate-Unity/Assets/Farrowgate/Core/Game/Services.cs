@@ -16,6 +16,46 @@ namespace Farrowgate
         public string id = "", keeper = "", kind = "", shop = "", station = "", board = "", line = "";
         public float from, to = 24f;
         public int fee, stationFee, room, meal;
+        /// The capital's additions: a reforge at the enchanter, a royal account at the bank,
+        /// a larger lesson and respec at the academy, a price on a property.
+        public int reforge, royalAccount, price;
+        public float lessonMult = 1f;
+        public bool respec;
+    }
+
+    /// A travelling merchant who keeps a stall on certain days.
+    public sealed class MerchantDef
+    {
+        public string name = "";
+        public int every = 4, offset, count = 4;
+        public float markup = 1.3f;
+        public readonly List<ShopEntry> pool = new List<ShopEntry>();
+
+        public static MerchantDef FromJson(JObj me)
+        {
+            var m = new MerchantDef();
+            if (me == null) return m;
+            m.name = me.Str("name");
+            m.every = Math.Max(1, me.Int("every", 4));
+            m.offset = me.Int("offset");
+            m.count = Math.Max(1, me.Int("count", 4));
+            m.markup = me.Float("markup", 1.3f);
+            foreach (var e in me.ArrOrNew("pool"))
+                if (e is JObj eo) m.pool.Add(new ShopEntry { item = eo.Str("item"), weapon = eo.Str("weapon"), n = eo.Int("n", 1), price = eo.Int("price"), floor = eo.Int("floor") });
+            return m;
+        }
+    }
+
+    public sealed class AuctionDef
+    {
+        public float fee = 0.1f, min = 0.9f, max = 1.6f, lotMarkup = 1.15f;
+        public int lots = 4;
+        public readonly List<string> lotPool = new List<string>();
+    }
+
+    public sealed class ArenaDef
+    {
+        public int seconds = 10, perLevel = 34, baseDamage = 120, reward = 180, xp = 60;
     }
 
     public sealed class BookDef { public string id = "", title = "", text = ""; public int xp; }
@@ -48,6 +88,9 @@ namespace Farrowgate
         public int merchantEvery = 3, merchantCount = 5;
         public float merchantMarkup = 1.4f;
         public readonly List<ShopEntry> merchantPool = new List<ShopEntry>();
+        public MerchantDef royalMerchant = new MerchantDef(), curios = new MerchantDef();
+        public AuctionDef auction = new AuctionDef();
+        public ArenaDef arena = new ArenaDef();
 
         public static ServiceData FromJson(JObj o, List<string> problems)
         {
@@ -62,6 +105,8 @@ namespace Farrowgate
                         id = kv.Key, keeper = s.Str("keeper"), kind = s.Str("kind"), shop = s.Str("shop"), station = s.Str("station"),
                         board = s.Str("board"), line = s.Str("line"), fee = s.Int("fee"), stationFee = s.Int("station_fee"),
                         room = s.Int("room"), meal = s.Int("meal"),
+                        reforge = s.Int("reforge"), royalAccount = s.Int("royal_account"), price = s.Int("price"),
+                        lessonMult = s.Float("lesson_mult", 1f), respec = s.Bool("respec"),
                     };
                     var open = s.Arr("open");
                     if (open != null && open.Count == 2) { def.from = open.Float(0); def.to = open.Float(1); }
@@ -99,6 +144,27 @@ namespace Farrowgate
                     d.fish.Add(new FishPick { id = fo.Str("id"), from = h != null ? h.Float(0) : 0f, to = h != null ? h.Float(1) : 24f, weight = Math.Max(1, fo.Int("weight", 1)) });
                 }
             }
+            d.royalMerchant = MerchantDef.FromJson(o.Obj("royal_merchant"));
+            d.curios = MerchantDef.FromJson(o.Obj("curios"));
+            var au = o.Obj("auction");
+            if (au != null)
+            {
+                d.auction.fee = au.Float("fee", 0.1f);
+                d.auction.min = au.Float("min", 0.9f);
+                d.auction.max = au.Float("max", 1.6f);
+                d.auction.lots = Math.Max(1, au.Int("lots", 4));
+                d.auction.lotMarkup = au.Float("lot_markup", 1.15f);
+                foreach (var x in au.ArrOrNew("lot_pool")) d.auction.lotPool.Add((string)x);
+            }
+            var ar = o.Obj("arena");
+            if (ar != null)
+            {
+                d.arena.seconds = Math.Max(3, ar.Int("seconds", 10));
+                d.arena.perLevel = ar.Int("per_level", 34);
+                d.arena.baseDamage = ar.Int("base", 120);
+                d.arena.reward = ar.Int("reward", 180);
+                d.arena.xp = ar.Int("xp", 60);
+            }
             var me = o.Obj("merchant");
             if (me != null)
             {
@@ -113,7 +179,7 @@ namespace Farrowgate
         }
     }
 
-    public static class Services
+    public static partial class Services
     {
         public static ServiceDef Def(Game g, string key) => g.Data.services.services.TryGetValue(key, out var d) ? d : null;
 
@@ -129,11 +195,7 @@ namespace Farrowgate
         public static string Hours(ServiceDef d) => d.to - d.from >= 24f ? "open day and night" : "open " + Clock(d.from) + " to " + Clock(d.to);
 
         /// The name on a building's sign ("" for a key with no building).
-        public static string TitleOf(string key)
-        {
-            foreach (var b in Town.Buildings) if (b.id == key) return b.title;
-            return "";
-        }
+        public static string TitleOf(string key) => Settlements.TitleOf(key);
 
         /// The keeper was spoken to at their counter (or, before there were rooms
         /// to walk into, the door was used). Opens the counter, or says why not.
@@ -171,9 +233,14 @@ namespace Farrowgate
                     break;
                 case "bank":
                     b.Add(new MenuButton("Your account", () => g.OpenPanelObject(new BankPanel())));
+                    if (d.royalAccount > 0)
+                    {
+                        if (g.W.town.royalAccount) text += "\n\nYours is a royal account: three in the hundred each morning, up to " + RoyalInterestCap + ".";
+                        else b.Add(new MenuButton("Open a royal account (" + d.royalAccount + ")", () => { if (!OpenRoyalAccount(g, d, out var w)) g.Toast(w); g.ClosePanel(); }));
+                    }
                     break;
                 case "notices":
-                    b.Add(new MenuButton("Read the notices", () => g.OpenPanelObject(NoticeBoard(g))));
+                    b.Add(new MenuButton("Read the notices", () => g.OpenPanelObject(NoticeBoard(g, Settlements.MapOf(d.id)))));
                     break;
                 case "contracts":
                     b.Add(new MenuButton(g.Data.services.boards.TryGetValue(d.board, out var bd) ? bd.title : "The board", () => g.OpenPanelObject(new ContractsPanel(d.board))));
@@ -184,14 +251,32 @@ namespace Farrowgate
                     break;
                 case "academy":
                     {
-                        int cost = LessonCost(g);
-                        string why = LessonBlock(g);
-                        text += "\n\nToday's lesson: " + cost + " tallies for " + LessonXp(g) + " experience." + (why != "" ? "\n" + why : "");
-                        b.Add(new MenuButton("Take the lesson", () => { if (!TakeLesson(g, out var w)) g.Toast(w); g.ClosePanel(); }));
+                        int cost = LessonCost(g, d);
+                        string why = LessonBlock(g, d);
+                        text += "\n\nToday's lesson: " + cost + " tallies for " + LessonXp(g, d) + " experience." + (why != "" ? "\n" + why : "");
+                        b.Add(new MenuButton("Take the lesson", () => { if (!TakeLesson(g, d, out var w)) g.Toast(w); g.ClosePanel(); }));
+                        if (d.respec && g.P.powers.awakened && g.P.powers.ActiveClass != "" && g.Data.powers.classes.ContainsKey(g.P.powers.ActiveClass)) b.Add(new MenuButton("Unlearn a branch", () => g.OpenPanelObject(new ClassPanel())));
                     }
                     break;
                 case "enchanter":
                     b.Add(new MenuButton("Lay an enchantment", () => g.OpenPanelObject(new EnchanterPanel())));
+                    if (d.reforge > 0) b.Add(new MenuButton("Reforge gear", () => g.OpenPanelObject(new InventoryPanel())));
+                    break;
+                case "auction":
+                    b.Add(new MenuButton("The auction", () => g.OpenPanelObject(new AuctionPanel())));
+                    if (g.W.town.auctionLog.Count > 0) text += "\n\nLast night: " + string.Join("; ", g.W.town.auctionLog) + ".";
+                    break;
+                case "curios":
+                    b.Add(new MenuButton("Today's shelf", () => g.OpenShop("curios", "shop", CuriosStock(g))));
+                    break;
+                case "property":
+                    if (g.W.town.manor)
+                    {
+                        text = d.keeper + ": \"Welcome home.\"";
+                        b.Add(new MenuButton("Sleep until morning", () => { g.ClosePanel(); g.Sleep(); }));
+                        b.Add(new MenuButton("Open the strongroom", () => g.OpenPanelObject(new StoragePanel())));
+                    }
+                    else b.Add(new MenuButton("Buy the manor (" + d.price + ")", () => { if (!BuyProperty(g, d, out var w)) g.Toast(w); g.ClosePanel(); }));
                     break;
                 case "inn":
                     b.Add(new MenuButton("Rent a room (" + d.room + ")", () => RentRoom(g, d)));
@@ -216,8 +301,11 @@ namespace Farrowgate
 
         // ------------------------------------------------------------ the notice board
 
-        static Panel NoticeBoard(Game g)
+        static Panel NoticeBoard(Game g) => NoticeBoard(g, "town");
+
+        static Panel NoticeBoard(Game g, string map)
         {
+            if (map == "capital") return CapitalNotices(g);
             var lines = new List<string>();
             foreach (var bd in Town.Buildings)
             {
@@ -260,7 +348,8 @@ namespace Farrowgate
             var t = g.W.town;
             if (t.interestDay >= g.W.day) return;
             t.interestDay = g.W.day;
-            t.lastInterest = InterestFor(t.bank);
+            t.lastInterest = InterestFor(g, t.bank);
+            NightSales(g);
             t.bank += t.lastInterest;
         }
 
@@ -289,23 +378,35 @@ namespace Farrowgate
 
         // ------------------------------------------------------------ the Academy
 
-        public static int LessonCost(Game g) => 25 + 15 * g.P.level;
-        public static int LessonXp(Game g) => Math.Max(10, g.P.XpNeeded() / 4);
-
-        public static string LessonBlock(Game g)
+        /// A lesson's price and worth: Farrowgate's Academy's, or a grander one's (lesson_mult).
+        public static int LessonCost(Game g, ServiceDef d = null)
         {
-            if (g.W.town.lessonDay >= g.W.day) return "You have had today's lesson. Come back tomorrow.";
-            if (g.P.tallies < LessonCost(g)) return "You cannot pay for it.";
+            float m = d != null ? d.lessonMult : 1f;
+            return Mth.RoundToInt((25 + 15 * g.P.level) * (m > 1f ? m * 1.6f : 1f));
+        }
+
+        public static int LessonXp(Game g, ServiceDef d = null) => Math.Max(10, Mth.RoundToInt(g.P.XpNeeded() / 4 * (d != null ? d.lessonMult : 1f)));
+
+        static int LessonDay(Game g, ServiceDef d) =>
+            d == null || d.id == "academy" ? g.W.town.lessonDay : g.W.town.lessons.TryGetValue(d.id, out var day) ? day : 0;
+
+        public static string LessonBlock(Game g, ServiceDef d = null)
+        {
+            if (LessonDay(g, d) >= g.W.day) return "You have had today's lesson. Come back tomorrow.";
+            if (g.P.tallies < LessonCost(g, d)) return "You cannot pay for it.";
             return "";
         }
 
-        public static bool TakeLesson(Game g, out string why)
+        public static bool TakeLesson(Game g, out string why) => TakeLesson(g, null, out why);
+
+        public static bool TakeLesson(Game g, ServiceDef d, out string why)
         {
-            why = LessonBlock(g);
+            why = LessonBlock(g, d);
             if (why != "") return false;
-            g.P.tallies -= LessonCost(g);
-            int xp = LessonXp(g);
-            g.W.town.lessonDay = g.W.day;
+            g.P.tallies -= LessonCost(g, d);
+            int xp = LessonXp(g, d);
+            if (d == null || d.id == "academy") g.W.town.lessonDay = g.W.day;
+            else g.W.town.lessons[d.id] = g.W.day;
             g.P.AddXp(xp);
             g.Sfx("levelup", 0.6f, -6f);
             g.Toast("An hour with the Magister: " + xp + " experience.");

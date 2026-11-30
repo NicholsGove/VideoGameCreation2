@@ -1,0 +1,1779 @@
+{
+ "odile": {
+  "name": "Odile Marchbank",
+  "role": "Chancellor",
+  "where": "capital",
+  "home": "chancery",
+  "keeps": "chancery",
+  "appearance": {
+   "gender": 1,
+   "build": 0,
+   "skin": 5,
+   "face": 3,
+   "iris": 7,
+   "hair": 1,
+   "hair_color": 8,
+   "top": 6,
+   "top_color": 0,
+   "pants": 0,
+   "pants_color": 5,
+   "shoes": 2,
+   "shoes_color": 6,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 7,
+    "spot": "chancery",
+    "activity": "sleep"
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "spot": "chancery",
+    "activity": "home"
+   },
+   {
+    "from": 8,
+    "to": 17,
+    "spot": "chancery",
+    "activity": "work"
+   },
+   {
+    "from": 17,
+    "to": 20,
+    "spot": "gardens",
+    "activity": "rest"
+   },
+   {
+    "from": 20,
+    "to": 24,
+    "spot": "chancery",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Chancellor Marchbank. If the Crown has said it, it is on my board.",
+    "The palace receives the summoned only. Be worth summoning."
+   ],
+   "1": [
+    "You are spoken of in the chancery. Kindly, mostly.",
+    "The Queen reads every report from the Cuttings herself."
+   ],
+   "2": [
+    "Between us: the Crown is more frightened of the deep floors than it lets the court see.",
+    "If you are ever summoned, bow, but not too low. She dislikes flattery."
+   ]
+  },
+  "rest": [
+   "The chancery is closed. So is my patience.",
+   "The gardens at dusk are the only quiet place in the capital."
+  ]
+ },
+ "torvald": {
+  "name": "Torvald Ironwright",
+  "role": "Master smith",
+  "where": "capital",
+  "home": "master_smith",
+  "keeps": "master_smith",
+  "appearance": {
+   "gender": 0,
+   "build": 2,
+   "skin": 4,
+   "face": 3,
+   "iris": 4,
+   "hair": 3,
+   "hair_color": 4,
+   "top": 2,
+   "top_color": 11,
+   "pants": 3,
+   "pants_color": 0,
+   "shoes": 4,
+   "shoes_color": 3,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 5,
+    "spot": "master_smith",
+    "activity": "sleep"
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "spot": "master_smith",
+    "activity": "home"
+   },
+   {
+    "from": 6,
+    "to": 19,
+    "spot": "master_smith",
+    "activity": "work"
+   },
+   {
+    "from": 19,
+    "to": 22,
+    "spot": "arena",
+    "activity": "rest"
+   },
+   {
+    "from": 22,
+    "to": 24,
+    "spot": "master_smith",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Ironwright. Bram Anvilson trained under my father. Tell him I said his welds are adequate.",
+    "My blades are for the deep floors. Up here they're just expensive."
+   ],
+   "1": [
+    "Your edge has seen real work. Good.",
+    "Forty a piece at my forge. Worth it."
+   ],
+   "2": [
+    "I made the gate guards' halberds. Never once been used in anger. Best work I've done.",
+    "Bring me a keeper's steel someday. I'd like to see what they're made of."
+   ]
+  },
+  "rest": [
+   "The forge is cooling. So am I.",
+   "I watch the arena of an evening. Bad form, most of them."
+  ]
+ },
+ "isembard": {
+  "name": "Isembard Quell",
+  "role": "Legendary gunsmith",
+  "where": "capital",
+  "home": "legend_gunsmith",
+  "keeps": "legend_gunsmith",
+  "appearance": {
+   "gender": 0,
+   "build": 1,
+   "skin": 6,
+   "face": 3,
+   "iris": 1,
+   "hair": 0,
+   "hair_color": 8,
+   "top": 7,
+   "top_color": 7,
+   "pants": 3,
+   "pants_color": 6,
+   "shoes": 2,
+   "shoes_color": 1,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "legend_gunsmith",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "spot": "legend_gunsmith",
+    "activity": "home"
+   },
+   {
+    "from": 7,
+    "to": 19,
+    "spot": "legend_gunsmith",
+    "activity": "work"
+   },
+   {
+    "from": 19,
+    "to": 22,
+    "spot": "plaza",
+    "activity": "rest"
+   },
+   {
+    "from": 22,
+    "to": 24,
+    "spot": "legend_gunsmith",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Quell. I take a gun past what its maker thought it could do.",
+    "Six refits. Most guns don't survive the fifth. Yours might."
+   ],
+   "1": [
+    "Nessa Brannoch sends her regards. She also sends her bills.",
+    "Clean barrels, dry powder, steady hands. In that order."
+   ],
+   "2": [
+    "The Quietus on my wall has killed three keepers. Not with me holding it.",
+    "If you ever find a gun the Cuttings made by themselves, bring it here first."
+   ]
+  },
+  "rest": [
+   "Shop's shut. Ask me about rifling tomorrow.",
+   "The plaza fountain is the only thing in this city that isn't for sale."
+  ]
+ },
+ "sylvane": {
+  "name": "Sylvane",
+  "role": "Archmage",
+  "where": "capital",
+  "home": "grand_enchanter",
+  "keeps": "grand_enchanter",
+  "appearance": {
+   "gender": 1,
+   "build": 2,
+   "skin": 3,
+   "face": 0,
+   "iris": 6,
+   "hair": 4,
+   "hair_color": 7,
+   "top": 0,
+   "top_color": 7,
+   "pants": 1,
+   "pants_color": 10,
+   "shoes": 1,
+   "shoes_color": 3,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 8,
+    "spot": "grand_enchanter",
+    "activity": "sleep"
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "spot": "grand_enchanter",
+    "activity": "home"
+   },
+   {
+    "from": 9,
+    "to": 22,
+    "spot": "grand_enchanter",
+    "activity": "work"
+   },
+   {
+    "from": 22,
+    "to": 23,
+    "spot": "gardens",
+    "activity": "rest"
+   },
+   {
+    "from": 23,
+    "to": 24,
+    "spot": "grand_enchanter",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Archmage Sylvane. Lirael in Farrowgate was my student. She'll have told you I was difficult.",
+    "An enchantment is a promise. A reforge is breaking one."
+   ],
+   "1": [
+    "The runes like you. I can't say that of many.",
+    "Sixty to lay, a hundred and twenty to reforge. The Crown taxes magic too."
+   ],
+   "2": [
+    "The gates are warded with my own hand. You felt it, walking through.",
+    "Lirael is the better enchanter now. Don't tell her."
+   ]
+  },
+  "rest": [
+   "The tower is closed. Magic rests too.",
+   "The garden roses answer to no rune. I find that restful."
+  ]
+ },
+ "perrin": {
+  "name": "Perrin Goldleaf",
+  "role": "Master jeweller",
+  "where": "capital",
+  "home": "master_jeweller",
+  "keeps": "master_jeweller",
+  "appearance": {
+   "gender": 0,
+   "build": 2,
+   "skin": 5,
+   "face": 0,
+   "iris": 6,
+   "hair": 2,
+   "hair_color": 6,
+   "top": 6,
+   "top_color": 5,
+   "pants": 5,
+   "pants_color": 0,
+   "shoes": 2,
+   "shoes_color": 2,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 7,
+    "spot": "master_jeweller",
+    "activity": "sleep"
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "spot": "master_jeweller",
+    "activity": "home"
+   },
+   {
+    "from": 8,
+    "to": 18,
+    "spot": "master_jeweller",
+    "activity": "work"
+   },
+   {
+    "from": 18,
+    "to": 21,
+    "spot": "plaza",
+    "activity": "rest"
+   },
+   {
+    "from": 21,
+    "to": 24,
+    "spot": "master_jeweller",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Goldleaf. Corwen Ashby sends people to me when he can't find a stone. You were sent.",
+    "The Gate Key and the First Root are cut here and nowhere else."
+   ],
+   "1": [
+    "Your eye is improving. You looked at the right case first.",
+    "A charm should be worn, not hoarded."
+   ],
+   "2": [
+    "I made the Queen's coronation ring. It's too big. She's never said.",
+    "Corwen has a ring he won't sell. I made it. Ask him why."
+   ]
+  },
+  "rest": [
+   "The cases are locked till morning.",
+   "Lamplight and gold. I never tire of it."
+  ]
+ },
+ "celestine": {
+  "name": "Celestine",
+  "role": "Royal tailor",
+  "where": "capital",
+  "home": "royal_tailor",
+  "keeps": "royal_tailor",
+  "appearance": {
+   "gender": 1,
+   "build": 2,
+   "skin": 0,
+   "face": 0,
+   "iris": 2,
+   "hair": 1,
+   "hair_color": 8,
+   "top": 3,
+   "top_color": 7,
+   "pants": 2,
+   "pants_color": 5,
+   "shoes": 3,
+   "shoes_color": 4,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 7,
+    "spot": "royal_tailor",
+    "activity": "sleep"
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "spot": "royal_tailor",
+    "activity": "home"
+   },
+   {
+    "from": 8,
+    "to": 19,
+    "spot": "royal_tailor",
+    "activity": "work"
+   },
+   {
+    "from": 19,
+    "to": 22,
+    "spot": "plaza",
+    "activity": "rest"
+   },
+   {
+    "from": 22,
+    "to": 24,
+    "spot": "royal_tailor",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Madame Celestine. I dress the court, and those the keepers have tested.",
+    "Mistress Thimble taught me to sew. I taught myself to charge for it."
+   ],
+   "1": [
+    "You stand better than when you first came in. The armour does that.",
+    "Silk from the thirteenth floor. Tessel's own. Don't ask how I get it."
+   ],
+   "2": [
+    "The Queen wears my work under her robes. Mail, not silk.",
+    "One day I'll make you something no keeper has worn. One day."
+   ]
+  },
+  "rest": [
+   "Closed, darling. Even needles sleep.",
+   "The plaza in the evening: the best-dressed hour in the realm."
+  ]
+ },
+ "hesk": {
+  "name": "Hesk",
+  "role": "Quartermaster of rare materials",
+  "where": "capital",
+  "home": "rare_materials",
+  "keeps": "rare_materials",
+  "appearance": {
+   "gender": 0,
+   "build": 1,
+   "skin": 5,
+   "face": 0,
+   "iris": 7,
+   "hair": 7,
+   "hair_color": 1,
+   "top": 4,
+   "top_color": 5,
+   "pants": 0,
+   "pants_color": 0,
+   "shoes": 0,
+   "shoes_color": 3,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "rare_materials",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "spot": "rare_materials",
+    "activity": "home"
+   },
+   {
+    "from": 7,
+    "to": 20,
+    "spot": "rare_materials",
+    "activity": "work"
+   },
+   {
+    "from": 20,
+    "to": 23,
+    "spot": "arena",
+    "activity": "rest"
+   },
+   {
+    "from": 23,
+    "to": 24,
+    "spot": "rare_materials",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Quartermaster Hesk. If a keeper dropped it, I trade in it.",
+    "I pay a quarter over the street for materials. The street doesn't know what it has."
+   ],
+   "1": [
+    "You bring in the good stuff. The court smiths fight over it.",
+    "Still shards from the fifteenth floor. Handle with gloves."
+   ],
+   "2": [
+    "I was a climber once. Got to the ninth floor and decided I liked counting better.",
+    "The keystone in my back room hums at night. I keep it anyway."
+   ]
+  },
+  "rest": [
+   "Ledgers closed. Ask tomorrow.",
+   "Arena's good sport of an evening. Cheap, too."
+  ]
+ },
+ "aldous": {
+  "name": "Aldous Crane",
+  "role": "Lord-Captain of the Royal Guild",
+  "where": "capital",
+  "home": "royal_guild",
+  "keeps": "royal_guild",
+  "appearance": {
+   "gender": 0,
+   "build": 2,
+   "skin": 0,
+   "face": 3,
+   "iris": 6,
+   "hair": 0,
+   "hair_color": 6,
+   "top": 6,
+   "top_color": 4,
+   "pants": 5,
+   "pants_color": 0,
+   "shoes": 3,
+   "shoes_color": 10,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 5,
+    "spot": "royal_guild",
+    "activity": "sleep"
+   },
+   {
+    "from": 5,
+    "to": 6,
+    "spot": "royal_guild",
+    "activity": "home"
+   },
+   {
+    "from": 6,
+    "to": 22,
+    "spot": "royal_guild",
+    "activity": "work"
+   },
+   {
+    "from": 22,
+    "to": 23,
+    "spot": "arena",
+    "activity": "rest"
+   },
+   {
+    "from": 23,
+    "to": 24,
+    "spot": "royal_guild",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Lord-Captain Crane. The Royal Guild takes the contracts Farrowgate's cannot.",
+    "Rowan Hale sent you? Good man. Too cautious."
+   ],
+   "1": [
+    "Sworn, then Knight-Errant. The ranks mean something at court.",
+    "The arena outside is ours. Use it."
+   ],
+   "2": [
+    "I went down to the fourteenth floor once. I came back. That's the whole story I tell.",
+    "When you make Champion, the Queen will know your name. That's not always a gift."
+   ]
+  },
+  "rest": [
+   "The guild hall's closed. The arena isn't.",
+   "Swing, step, breathe. Rowan learned that from me."
+  ]
+ },
+ "vex": {
+  "name": "Vex",
+  "role": "Huntmistress",
+  "where": "capital",
+  "home": "elite_bounty",
+  "keeps": "elite_bounty",
+  "appearance": {
+   "gender": 1,
+   "build": 2,
+   "skin": 0,
+   "face": 3,
+   "iris": 3,
+   "hair": 8,
+   "hair_color": 6,
+   "top": 7,
+   "top_color": 7,
+   "pants": 2,
+   "pants_color": 5,
+   "shoes": 1,
+   "shoes_color": 6,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "elite_bounty",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "spot": "elite_bounty",
+    "activity": "home"
+   },
+   {
+    "from": 7,
+    "to": 21,
+    "spot": "elite_bounty",
+    "activity": "work"
+   },
+   {
+    "from": 21,
+    "to": 23,
+    "spot": "plaza",
+    "activity": "rest"
+   },
+   {
+    "from": 23,
+    "to": 24,
+    "spot": "elite_bounty",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Huntmistress Vex. Warden Kesh in Farrowgate is my sister. She has the better eye. I have the bigger purse.",
+    "The Crown pays double for keepers below the tenth floor."
+   ],
+   "1": [
+    "Marked. You're on my board now. Not as a target.",
+    "Proof is simple. The Crown hears of it. It always hears."
+   ],
+   "2": [
+    "Kesh lost an eye to a hall guardian. I lost a sister to the fourteenth floor. We both still hunt.",
+    "When you beat the Gatewright, come and tell me how. I'll buy."
+   ]
+  },
+  "rest": [
+   "Off the hunt for tonight.",
+   "I watch people in the plaza. Habit."
+  ]
+ },
+ "orlaith": {
+  "name": "Orlaith",
+  "role": "High Magister",
+  "where": "capital",
+  "home": "high_academy",
+  "keeps": "high_academy",
+  "appearance": {
+   "gender": 1,
+   "build": 1,
+   "skin": 0,
+   "face": 0,
+   "iris": 3,
+   "hair": 5,
+   "hair_color": 2,
+   "top": 6,
+   "top_color": 3,
+   "pants": 0,
+   "pants_color": 5,
+   "shoes": 5,
+   "shoes_color": 6,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "high_academy",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "spot": "high_academy",
+    "activity": "home"
+   },
+   {
+    "from": 7,
+    "to": 18,
+    "spot": "high_academy",
+    "activity": "work"
+   },
+   {
+    "from": 18,
+    "to": 21,
+    "spot": "gardens",
+    "activity": "rest"
+   },
+   {
+    "from": 21,
+    "to": 24,
+    "spot": "high_academy",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "High Magister Orlaith. Ilse Varr was my best student. Yours too, I gather.",
+    "Here, a chosen branch can be unlearned. Choose more carefully next time."
+   ],
+   "1": [
+    "You listen. In the capital, that's rarer still.",
+    "A lesson here is worth two and a half of Farrowgate's. It costs it, too."
+   ],
+   "2": [
+    "The arts came out of the Cuttings, some of them. I teach that, quietly.",
+    "If you ever doubt a choice, come back. That's what this place is for."
+   ]
+  },
+  "rest": [
+   "The Academy is closed. The questions keep.",
+   "The gardens are where I do my thinking."
+  ]
+ },
+ "benedict": {
+  "name": "Benedict Thorne",
+  "role": "Merchant of the Emporium",
+  "where": "capital",
+  "home": "emporium",
+  "keeps": "emporium",
+  "appearance": {
+   "gender": 0,
+   "build": 2,
+   "skin": 3,
+   "face": 1,
+   "iris": 7,
+   "hair": 4,
+   "hair_color": 2,
+   "top": 4,
+   "top_color": 7,
+   "pants": 3,
+   "pants_color": 6,
+   "shoes": 3,
+   "shoes_color": 8,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "emporium",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "spot": "emporium",
+    "activity": "home"
+   },
+   {
+    "from": 7,
+    "to": 20,
+    "spot": "emporium",
+    "activity": "work"
+   },
+   {
+    "from": 20,
+    "to": 23,
+    "spot": "plaza",
+    "activity": "rest"
+   },
+   {
+    "from": 23,
+    "to": 24,
+    "spot": "emporium",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Benedict Thorne, the Gilded Emporium. Hob Fenwick sells by the piece. I sell by the crate.",
+    "Medkits by the five, shells by the thirty. The deep floors are hungry."
+   ],
+   "1": [
+    "You buy like someone who means to come back. I respect that.",
+    "Hob and I trade letters. Mostly complaints."
+   ],
+   "2": [
+    "My grandfather ran a stall in Farrowgate square. I still keep his scales.",
+    "If you see Hob, tell him his prices are too low. He'll know what I mean."
+   ]
+  },
+  "rest": [
+   "The Emporium is shut. Even I have to count sometimes.",
+   "The plaza at night: all the money in the realm walking past."
+  ]
+ },
+ "valen": {
+  "name": "Valen Price",
+  "role": "Treasurer of the Crown Bank",
+  "where": "capital",
+  "home": "crown_bank",
+  "keeps": "crown_bank",
+  "appearance": {
+   "gender": 0,
+   "build": 1,
+   "skin": 7,
+   "face": 2,
+   "iris": 3,
+   "hair": 10,
+   "hair_color": 5,
+   "top": 5,
+   "top_color": 7,
+   "pants": 3,
+   "pants_color": 10,
+   "shoes": 2,
+   "shoes_color": 10,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 7,
+    "spot": "crown_bank",
+    "activity": "sleep"
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "spot": "crown_bank",
+    "activity": "home"
+   },
+   {
+    "from": 8,
+    "to": 17,
+    "spot": "crown_bank",
+    "activity": "work"
+   },
+   {
+    "from": 17,
+    "to": 20,
+    "spot": "chancery",
+    "activity": "rest"
+   },
+   {
+    "from": 20,
+    "to": 24,
+    "spot": "crown_bank",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Treasurer Price. Your Farrowgate account is honoured here. One bank, two doors.",
+    "A royal account pays three in the hundred, up to a hundred and fifty a day."
+   ],
+   "1": [
+    "Your balance is becoming interesting.",
+    "Isolde Vane in Farrowgate is the most careful clerk I've ever trained."
+   ],
+   "2": [
+    "The Crown borrows from this bank. Don't tell the Crown I said so.",
+    "Money is just trust with numbers on it."
+   ]
+  },
+  "rest": [
+   "The vault is sealed till morning.",
+   "The chancery's lamps burn late. So do I."
+  ]
+ },
+ "mirabel": {
+  "name": "Mirabel Cask",
+  "role": "Auctioneer",
+  "where": "capital",
+  "home": "auction",
+  "keeps": "auction",
+  "appearance": {
+   "gender": 1,
+   "build": 0,
+   "skin": 7,
+   "face": 3,
+   "iris": 1,
+   "hair": 1,
+   "hair_color": 8,
+   "top": 0,
+   "top_color": 3,
+   "pants": 6,
+   "pants_color": 10,
+   "shoes": 3,
+   "shoes_color": 3,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 8,
+    "spot": "auction",
+    "activity": "sleep"
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "spot": "auction",
+    "activity": "home"
+   },
+   {
+    "from": 9,
+    "to": 18,
+    "spot": "auction",
+    "activity": "work"
+   },
+   {
+    "from": 18,
+    "to": 21,
+    "spot": "plaza",
+    "activity": "rest"
+   },
+   {
+    "from": 21,
+    "to": 24,
+    "spot": "auction",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Mirabel Cask. Consign tonight, the traders bid overnight, collect in the morning.",
+    "Today's lots are on the board. Bid if you dare."
+   ],
+   "1": [
+    "Your consignments sell well. The traders know your name.",
+    "A tenth of the hammer price is mine. That's the whole of my fee."
+   ],
+   "2": [
+    "When the realm has more climbers, I'll take bids from other halls too. One day.",
+    "I once sold a keeper's tooth for the price of a house. The buyer cried."
+   ]
+  },
+  "rest": [
+   "No bids after hours.",
+   "Watching the plaza tells me what will sell tomorrow."
+  ]
+ },
+ "zephyrine": {
+  "name": "Old Zephyrine",
+  "role": "Dealer in curios",
+  "where": "capital",
+  "home": "curios",
+  "keeps": "curios",
+  "appearance": {
+   "gender": 1,
+   "build": 2,
+   "skin": 4,
+   "face": 1,
+   "iris": 0,
+   "hair": 0,
+   "hair_color": 2,
+   "top": 5,
+   "top_color": 10,
+   "pants": 3,
+   "pants_color": 7,
+   "shoes": 1,
+   "shoes_color": 7,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 7,
+    "spot": "curios",
+    "activity": "sleep"
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "spot": "curios",
+    "activity": "home"
+   },
+   {
+    "from": 8,
+    "to": 18,
+    "spot": "curios",
+    "activity": "work"
+   },
+   {
+    "from": 18,
+    "to": 21,
+    "spot": "gardens",
+    "activity": "rest"
+   },
+   {
+    "from": 21,
+    "to": 24,
+    "spot": "curios",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Zephyrine. Curios of the realm. What's here today won't be tomorrow.",
+    "Everything on my shelves came up out of the Cuttings at least once."
+   ],
+   "1": [
+    "You've a nose for it. Most only have a purse.",
+    "Come every morning. I never know what I'll have either."
+   ],
+   "2": [
+    "The almanac leaf on my top shelf still turns its own pages. I don't read it.",
+    "Ysolde of the Silk Road buys from me. Then sells it back to me. We both profit."
+   ]
+  },
+  "rest": [
+   "The shop's shut, dear. Curios need their rest.",
+   "The roses here grow from cuttings I brought up from the twelfth floor. Hush."
+  ]
+ },
+ "gideon": {
+  "name": "Gideon Stroud",
+  "role": "Armourer Royal",
+  "where": "capital",
+  "home": "armoury",
+  "keeps": "armoury",
+  "appearance": {
+   "gender": 0,
+   "build": 2,
+   "skin": 7,
+   "face": 1,
+   "iris": 5,
+   "hair": 7,
+   "hair_color": 6,
+   "top": 5,
+   "top_color": 3,
+   "pants": 4,
+   "pants_color": 5,
+   "shoes": 3,
+   "shoes_color": 6,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "armoury",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "spot": "armoury",
+    "activity": "home"
+   },
+   {
+    "from": 7,
+    "to": 19,
+    "spot": "armoury",
+    "activity": "work"
+   },
+   {
+    "from": 19,
+    "to": 22,
+    "spot": "arena",
+    "activity": "rest"
+   },
+   {
+    "from": 22,
+    "to": 24,
+    "spot": "armoury",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Armourer Stroud. Plate and mail from the keepers' own patterns.",
+    "You'll find a set here for every keeper you've beaten. Not one you haven't."
+   ],
+   "1": [
+    "That armour of yours has been somewhere. I can tell from the dents.",
+    "Muster Captain's plate: the gate guards wear it. You can too."
+   ],
+   "2": [
+    "Every set here is a keeper's pattern, copied. The originals are yours by right, if you beat them.",
+    "I'd trade my best plate for a look at the First Arch."
+   ]
+  },
+  "rest": [
+   "The armoury's barred.",
+   "The arena of an evening. Good for business."
+  ]
+ },
+ "pim": {
+  "name": "Pim",
+  "role": "Estate steward",
+  "where": "capital",
+  "home": "manor_larkspur",
+  "keeps": "manor_larkspur",
+  "appearance": {
+   "gender": 0,
+   "build": 1,
+   "skin": 3,
+   "face": 0,
+   "iris": 5,
+   "hair": 5,
+   "hair_color": 8,
+   "top": 2,
+   "top_color": 11,
+   "pants": 5,
+   "pants_color": 10,
+   "shoes": 3,
+   "shoes_color": 6,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "manor_larkspur",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "spot": "manor_larkspur",
+    "activity": "home"
+   },
+   {
+    "from": 7,
+    "to": 20,
+    "spot": "manor_larkspur",
+    "activity": "work"
+   },
+   {
+    "from": 20,
+    "to": 23,
+    "spot": "gardens",
+    "activity": "rest"
+   },
+   {
+    "from": 23,
+    "to": 24,
+    "spot": "manor_larkspur",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Steward Pim, for Larkspur Manor. The house is for sale, and very fine.",
+    "Six thousand. The strongroom opens onto your farm's own stores."
+   ],
+   "1": [
+    "You're looking at it again. I can tell when someone's in love with a house.",
+    "The garden comes with it. The roses don't need you, but they like company."
+   ],
+   "2": [
+    "The last owners were climbers too. They went down past the sixteenth floor and sent word to sell.",
+    "Whoever lives here, I keep it. It's my house too, in a way."
+   ]
+  },
+  "rest": [
+   "The manor is shut for the night. Unless it's yours.",
+   "I walk the gardens of an evening. Professional interest."
+  ]
+ },
+ "seraphine": {
+  "name": "Seraphine Valcourt",
+  "role": "Lady of House Valcourt",
+  "where": "capital",
+  "home": "mansion_valcourt",
+  "keeps": "",
+  "appearance": {
+   "gender": 1,
+   "build": 1,
+   "skin": 5,
+   "face": 0,
+   "iris": 6,
+   "hair": 9,
+   "hair_color": 6,
+   "top": 3,
+   "top_color": 3,
+   "pants": 3,
+   "pants_color": 7,
+   "shoes": 0,
+   "shoes_color": 1,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 8,
+    "spot": "mansion_valcourt",
+    "activity": "sleep"
+   },
+   {
+    "from": 8,
+    "to": 11,
+    "spot": "mansion_valcourt",
+    "activity": "home"
+   },
+   {
+    "from": 11,
+    "to": 14,
+    "spot": "gardens",
+    "activity": "walk"
+   },
+   {
+    "from": 14,
+    "to": 21,
+    "spot": "mansion_valcourt",
+    "activity": "home"
+   },
+   {
+    "from": 21,
+    "to": 24,
+    "spot": "mansion_valcourt",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Lady Seraphine Valcourt. You must be the farmer who climbs. How novel.",
+    "House Valcourt keeps the finest table in the capital. Fish, mostly."
+   ],
+   "1": [
+    "You're less dull than the courtiers. That's a compliment.",
+    "Edric thinks you're a rumour. I told him I'd met you."
+   ],
+   "2": [
+    "My great-grandmother was a farmer. We don't say so at court.",
+    "If you ever want an invitation to court, I can make it happen. Eventually."
+   ]
+  },
+  "rest": [
+   "At home, at last. Do sit.",
+   "The gardens are better company than the court."
+  ],
+  "chain": [
+   {
+    "id": "A Table for House Valcourt",
+    "ask": "Can I do anything for House Valcourt?",
+    "offer": "Our winter supper wants fish no capital monger has: two eels and two carp, fresh from Farrowgate's pond. Bring them and the Valcourts will owe you.",
+    "remind": "Two eels and two carp, from the pond at Farrowgate.",
+    "done": "Splendid. Edric will pretend he caught them. Here, for your trouble, and our thanks.",
+    "need": {
+     "fish_eel": 2,
+     "fish_carp": 2
+    },
+    "flag": "valcourt_supper",
+    "trust": 0,
+    "reward_trust": 3,
+    "reward_tallies": 600
+   }
+  ]
+ },
+ "edric": {
+  "name": "Edric Valcourt",
+  "role": "Lord of House Valcourt",
+  "where": "capital",
+  "home": "mansion_valcourt",
+  "keeps": "",
+  "appearance": {
+   "gender": 0,
+   "build": 0,
+   "skin": 2,
+   "face": 3,
+   "iris": 2,
+   "hair": 10,
+   "hair_color": 1,
+   "top": 2,
+   "top_color": 4,
+   "pants": 6,
+   "pants_color": 5,
+   "shoes": 5,
+   "shoes_color": 0,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 9,
+    "spot": "mansion_valcourt",
+    "activity": "sleep"
+   },
+   {
+    "from": 9,
+    "to": 13,
+    "spot": "mansion_valcourt",
+    "activity": "home"
+   },
+   {
+    "from": 13,
+    "to": 18,
+    "spot": "plaza",
+    "activity": "walk"
+   },
+   {
+    "from": 18,
+    "to": 22,
+    "spot": "mansion_valcourt",
+    "activity": "home"
+   },
+   {
+    "from": 22,
+    "to": 24,
+    "spot": "mansion_valcourt",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Lord Edric Valcourt. Seraphine says you're real. I'm still deciding.",
+    "The Valcourts have sat at the Queen's left hand for nine generations."
+   ],
+   "1": [
+    "You're real, then. Very well.",
+    "The Duchess Ashgrove thinks we're upstarts. Nine generations."
+   ],
+   "2": [
+    "I went into the Cuttings once. First floor. A hog chased me out. Seraphine doesn't know.",
+    "Duchess Maren is the only one at court who scares me. Don't tell her."
+   ]
+  },
+  "rest": [
+   "Evening. Mind the carpets.",
+   "The plaza is where one is seen. I'm being seen."
+  ]
+ },
+ "maren": {
+  "name": "Maren Ashgrove",
+  "role": "Duchess of Ashgrove",
+  "where": "capital",
+  "home": "mansion_ashgrove",
+  "keeps": "",
+  "appearance": {
+   "gender": 1,
+   "build": 1,
+   "skin": 5,
+   "face": 2,
+   "iris": 0,
+   "hair": 4,
+   "hair_color": 8,
+   "top": 8,
+   "top_color": 10,
+   "pants": 1,
+   "pants_color": 0,
+   "shoes": 4,
+   "shoes_color": 9,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "mansion_ashgrove",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 9,
+    "spot": "gardens",
+    "activity": "walk"
+   },
+   {
+    "from": 9,
+    "to": 17,
+    "spot": "mansion_ashgrove",
+    "activity": "home"
+   },
+   {
+    "from": 17,
+    "to": 20,
+    "spot": "gardens",
+    "activity": "walk"
+   },
+   {
+    "from": 20,
+    "to": 24,
+    "spot": "mansion_ashgrove",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Duchess Maren Ashgrove. You have the look of somebody who has been underground.",
+    "My gardens are the oldest in the capital. The Valcourts' are the newest. Draw your own conclusions."
+   ],
+   "1": [
+    "You're welcome in my garden. That is not said lightly.",
+    "The Queen is my goddaughter. She has my temper."
+   ],
+   "2": [
+    "The rootglass in my glasshouse grows from a cutting off the sixteenth floor. Don't tell the Archmage.",
+    "I knew your farm's last tenant. He climbed, too. He did not come back."
+   ]
+  },
+  "rest": [
+   "Home. Sit, if you can bear the dogs.",
+   "I walk my gardens at dusk, as I have for sixty years."
+  ],
+  "chain": [
+   {
+    "id": "The Duchess's Glasshouse",
+    "ask": "Your gardens are remarkable. Do they want for anything?",
+    "offer": "My rootglass vines are failing. Bring me three rootglass from the deep floors and two glowcaps from the Northern Forest, and I'll show you something no one else has seen.",
+    "remind": "Three rootglass and two glowcaps. The vines are waiting.",
+    "done": "There. Look: they're turning already. Take this, and come walk the gardens with me whenever you like.",
+    "need": {
+     "rootglass": 3,
+     "glowcap": 2
+    },
+    "flag": "ashgrove_glasshouse",
+    "trust": 1,
+    "reward_trust": 3,
+    "reward_tallies": 800
+   }
+  ]
+ },
+ "aurelia": {
+  "name": "Queen Aurelia",
+  "role": "Queen of the Realm",
+  "where": "capital",
+  "home": "palace",
+  "keeps": "",
+  "appearance": {
+   "gender": 1,
+   "build": 2,
+   "skin": 3,
+   "face": 3,
+   "iris": 0,
+   "hair": 5,
+   "hair_color": 5,
+   "top": 7,
+   "top_color": 10,
+   "pants": 5,
+   "pants_color": 5,
+   "shoes": 3,
+   "shoes_color": 6,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 7,
+    "spot": "palace",
+    "activity": "sleep"
+   },
+   {
+    "from": 7,
+    "to": 9,
+    "spot": "palace",
+    "activity": "home"
+   },
+   {
+    "from": 9,
+    "to": 21,
+    "spot": "palace",
+    "activity": "work"
+   },
+   {
+    "from": 21,
+    "to": 24,
+    "spot": "palace",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "So you are the climber. The Crown has watched you since you came through the gates.",
+    "The Cuttings grow. Every season deeper. The realm needs those who go down and come back."
+   ],
+   "1": [
+    "You've done more for this realm than half my court.",
+    "My godmother, the Duchess, approves of you. That has never happened before."
+   ],
+   "2": [
+    "When I was a girl, I wanted to climb. Crowns are heavier than packs.",
+    "The First Arch is where it all began. Someday someone must go to the bottom of it."
+   ]
+  },
+  "rest": [
+   "The court has gone home. Speak freely.",
+   "Even a queen must stop sometimes."
+  ],
+  "chain": [
+   {
+    "id": "The Crown's Commission",
+    "ask": "Is there a service I can do the Crown?",
+    "offer_flag": "crown_commission",
+    "offer": "There is. The Gatewright holds the seventeenth floor, and holds it against us. Beat it, and come back. The Crown will remember.",
+    "remind": "The Gatewright, keeper of the seventeenth floor. The Crown waits.",
+    "done": "It is done, then. Kneel. ...Rise, Champion of the Realm. The capital is yours as much as mine.",
+    "need": {},
+    "need_flags": {
+     "boss_gatewright_dead": "The Gatewright, keeper of floor 17, beaten"
+    },
+    "flag": "royal_champion",
+    "trust": 0,
+    "reward_trust": 3,
+    "reward_tallies": 3000
+   }
+  ]
+ },
+ "ambrose": {
+  "name": "Ambrose",
+  "role": "Royal steward",
+  "where": "capital",
+  "home": "palace",
+  "keeps": "",
+  "appearance": {
+   "gender": 0,
+   "build": 1,
+   "skin": 3,
+   "face": 3,
+   "iris": 6,
+   "hair": 5,
+   "hair_color": 2,
+   "top": 5,
+   "top_color": 5,
+   "pants": 6,
+   "pants_color": 5,
+   "shoes": 4,
+   "shoes_color": 2,
+   "hat": -1,
+   "mask": -1,
+   "back": -1,
+   "gloves": -1,
+   "outfit": "",
+   "show_armor": true
+  },
+  "schedule": [
+   {
+    "from": 0,
+    "to": 6,
+    "spot": "palace",
+    "activity": "sleep"
+   },
+   {
+    "from": 6,
+    "to": 22,
+    "spot": "palace",
+    "activity": "work"
+   },
+   {
+    "from": 22,
+    "to": 24,
+    "spot": "palace",
+    "activity": "sleep"
+   }
+  ],
+  "trust_thresholds": [
+   0,
+   4,
+   10
+  ],
+  "talk": {
+   "0": [
+    "Ambrose, steward of the palace. You are summoned; you may approach the throne.",
+    "Bow, but not too low. Her Majesty dislikes flattery."
+   ],
+   "1": [
+    "You're becoming a familiar face in the throne room.",
+    "The Chancellor speaks well of you. The Chancellor speaks well of no one."
+   ],
+   "2": [
+    "I served the Queen's mother. This one is better. Don't repeat that.",
+    "If the Crown asks something of you, it means it."
+   ]
+  },
+  "rest": [
+   "The court is closed for the evening.",
+   "Even stewards sit down. Rarely."
+  ]
+ }
+}

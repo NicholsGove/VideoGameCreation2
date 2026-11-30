@@ -535,5 +535,855 @@
   "sell_mult": {
    "produce": 1.3
   }
+ },
+ "royal_smith": {
+  "title": "Ironwright, Master Smith",
+  "buy": [
+   {
+    "weapon": "melee_sword",
+    "price": 1000,
+    "floor": 8
+   },
+   {
+    "weapon": "melee_sledge",
+    "price": 700,
+    "floor": 6
+   },
+   {
+    "weapon": "melee_vespers",
+    "price": 6800,
+    "floor": 14
+   },
+   {
+    "weapon": "melee_executioners_edge",
+    "price": 9400,
+    "floor": 18
+   },
+   {
+    "item": "rare_metal",
+    "price": 80,
+    "n": 2
+   },
+   {
+    "item": "copper_ore",
+    "price": 26,
+    "n": 4
+   }
+  ],
+  "gear_upgrades": true,
+  "sell_types": [
+   "material"
+  ],
+  "sell_gear": true,
+  "sell_mult": {
+   "material": 1.1
+  }
+ },
+ "royal_guns": {
+  "title": "Quell, Legendary Gunsmith",
+  "buy": [
+   {
+    "weapon": "shotgun_auto",
+    "price": 1250,
+    "floor": 6
+   },
+   {
+    "weapon": "mg_belt",
+    "price": 1400,
+    "floor": 8
+   },
+   {
+    "weapon": "energy_lamp",
+    "price": 1500,
+    "floor": 9
+   },
+   {
+    "weapon": "exp_nailer",
+    "price": 980,
+    "floor": 7
+   },
+   {
+    "weapon": "sniper_quietus",
+    "price": 8800,
+    "floor": 16
+   },
+   {
+    "item": "ammo_shell",
+    "price": 60,
+    "n": 20
+   },
+   {
+    "item": "ammo_rifle",
+    "price": 70,
+    "n": 40
+   }
+  ],
+  "upgrades": {
+   "damage": [
+    {
+     "tallies": 140,
+     "scrap": 5
+    },
+    {
+     "tallies": 360,
+     "scrap": 10
+    },
+    {
+     "tallies": 700,
+     "scrap": 14,
+     "copper_ore": 6
+    },
+    {
+     "tallies": 1200,
+     "scrap": 18,
+     "rare_metal": 2
+    },
+    {
+     "tallies": 2400,
+     "rare_metal": 5,
+     "vane_medal": 1
+    },
+    {
+     "tallies": 4200,
+     "rare_metal": 8,
+     "still_shard": 1
+    }
+   ],
+   "barrel": {
+    "tallies": 130,
+    "copper_ore": 4
+   },
+   "magazine": {
+    "tallies": 150,
+    "scrap": 5
+   }
+  },
+  "sell_gear": true
+ },
+ "royal_jewels": {
+  "title": "Goldleaf, Master Jeweller",
+  "buy": [
+   {
+    "item": "charm_storm_cup",
+    "price": 330,
+    "floor": 8
+   },
+   {
+    "item": "charm_bell_shard",
+    "price": 300,
+    "floor": 7
+   },
+   {
+    "item": "charm_gate_key",
+    "price": 1100,
+    "floor": 12
+   },
+   {
+    "item": "charm_first_root",
+    "price": 2600,
+    "floor": 18
+   }
+  ],
+  "sell_ids": [
+   "charm_horseshoe",
+   "charm_ledger_clip",
+   "charm_whetstone",
+   "charm_tally_bead",
+   "charm_mainspring",
+   "charm_hares_foot",
+   "charm_stitchleaf",
+   "charm_rootglass",
+   "charm_bell_shard",
+   "charm_storm_cup",
+   "charm_gate_key",
+   "charm_first_root"
+  ]
+ },
+ "royal_tailor": {
+  "title": "Madame Celestine",
+  "buy": [
+   {
+    "item": "crowkeeper_helm",
+    "price": 416,
+    "floor": 3
+   },
+   {
+    "item": "crowkeeper_chest",
+    "price": 560,
+    "floor": 3
+   },
+   {
+    "item": "crowkeeper_gloves",
+    "price": 344,
+    "floor": 3
+   },
+   {
+    "item": "crowkeeper_legs",
+    "price": 416,
+    "floor": 3
+   },
+   {
+    "item": "crowkeeper_boots",
+    "price": 416,
+    "floor": 3
+   },
+   {
+    "item": "signalman_helm",
+    "price": 1392,
+    "floor": 13
+   },
+   {
+    "item": "signalman_chest",
+    "price": 1752,
+    "floor": 13
+   },
+   {
+    "item": "signalman_gloves",
+    "price": 1248,
+    "floor": 13
+   },
+   {
+    "item": "signalman_legs",
+    "price": 1392,
+    "floor": 13
+   },
+   {
+    "item": "signalman_boots",
+    "price": 1320,
+    "floor": 13
+   },
+   {
+    "item": "silkstep_helm",
+    "price": 1468,
+    "floor": 14
+   },
+   {
+    "item": "silkstep_chest",
+    "price": 1828,
+    "floor": 14
+   },
+   {
+    "item": "silkstep_gloves",
+    "price": 1324,
+    "floor": 14
+   },
+   {
+    "item": "silkstep_legs",
+    "price": 1540,
+    "floor": 14
+   },
+   {
+    "item": "silkstep_boots",
+    "price": 1396,
+    "floor": 14
+   },
+   {
+    "item": "sporeskin_helm",
+    "price": 1544,
+    "floor": 15
+   },
+   {
+    "item": "sporeskin_chest",
+    "price": 1904,
+    "floor": 15
+   },
+   {
+    "item": "sporeskin_gloves",
+    "price": 1400,
+    "floor": 15
+   },
+   {
+    "item": "sporeskin_legs",
+    "price": 1616,
+    "floor": 15
+   },
+   {
+    "item": "sporeskin_boots",
+    "price": 1544,
+    "floor": 15
+   },
+   {
+    "item": "stillwater_helm",
+    "price": 1692,
+    "floor": 16
+   },
+   {
+    "item": "stillwater_chest",
+    "price": 2052,
+    "floor": 16
+   },
+   {
+    "item": "stillwater_gloves",
+    "price": 1476,
+    "floor": 16
+   },
+   {
+    "item": "stillwater_legs",
+    "price": 1692,
+    "floor": 16
+   },
+   {
+    "item": "stillwater_boots",
+    "price": 1620,
+    "floor": 16
+   },
+   {
+    "item": "chronicler_helm",
+    "price": 1920,
+    "floor": 19
+   },
+   {
+    "item": "chronicler_chest",
+    "price": 2352,
+    "floor": 19
+   },
+   {
+    "item": "chronicler_gloves",
+    "price": 1776,
+    "floor": 19
+   },
+   {
+    "item": "chronicler_legs",
+    "price": 1992,
+    "floor": 19
+   },
+   {
+    "item": "chronicler_boots",
+    "price": 1848,
+    "floor": 19
+   }
+  ],
+  "sell_types": [
+   "armor"
+  ]
+ },
+ "royal_armoury": {
+  "title": "The Armoury Royal",
+  "buy": [
+   {
+    "item": "harrowhide_helm",
+    "price": 340,
+    "floor": 2
+   },
+   {
+    "item": "harrowhide_gloves",
+    "price": 268,
+    "floor": 2
+   },
+   {
+    "item": "harrowhide_legs",
+    "price": 340,
+    "floor": 2
+   },
+   {
+    "item": "harrowhide_boots",
+    "price": 340,
+    "floor": 2
+   },
+   {
+    "item": "wallowhide_helm",
+    "price": 492,
+    "floor": 4
+   },
+   {
+    "item": "wallowhide_chest",
+    "price": 708,
+    "floor": 4
+   },
+   {
+    "item": "wallowhide_gloves",
+    "price": 420,
+    "floor": 4
+   },
+   {
+    "item": "wallowhide_legs",
+    "price": 564,
+    "floor": 4
+   },
+   {
+    "item": "wallowhide_boots",
+    "price": 492,
+    "floor": 4
+   },
+   {
+    "item": "galvanic_helm",
+    "price": 640,
+    "floor": 5
+   },
+   {
+    "item": "galvanic_chest",
+    "price": 856,
+    "floor": 5
+   },
+   {
+    "item": "galvanic_gloves",
+    "price": 496,
+    "floor": 5
+   },
+   {
+    "item": "galvanic_legs",
+    "price": 640,
+    "floor": 5
+   },
+   {
+    "item": "galvanic_boots",
+    "price": 640,
+    "floor": 5
+   },
+   {
+    "item": "orchardist_helm",
+    "price": 716,
+    "floor": 6
+   },
+   {
+    "item": "orchardist_chest",
+    "price": 932,
+    "floor": 6
+   },
+   {
+    "item": "orchardist_gloves",
+    "price": 644,
+    "floor": 6
+   },
+   {
+    "item": "orchardist_legs",
+    "price": 716,
+    "floor": 6
+   },
+   {
+    "item": "orchardist_boots",
+    "price": 716,
+    "floor": 6
+   },
+   {
+    "item": "leechskin_helm",
+    "price": 792,
+    "floor": 7
+   },
+   {
+    "item": "leechskin_chest",
+    "price": 1008,
+    "floor": 7
+   },
+   {
+    "item": "leechskin_gloves",
+    "price": 720,
+    "floor": 7
+   },
+   {
+    "item": "leechskin_legs",
+    "price": 864,
+    "floor": 7
+   },
+   {
+    "item": "leechskin_boots",
+    "price": 792,
+    "floor": 7
+   },
+   {
+    "item": "sexton_helm",
+    "price": 940,
+    "floor": 8
+   },
+   {
+    "item": "sexton_chest",
+    "price": 1156,
+    "floor": 8
+   },
+   {
+    "item": "sexton_gloves",
+    "price": 796,
+    "floor": 8
+   },
+   {
+    "item": "sexton_legs",
+    "price": 940,
+    "floor": 8
+   },
+   {
+    "item": "sexton_boots",
+    "price": 868,
+    "floor": 8
+   },
+   {
+    "item": "wickerbound_helm",
+    "price": 1016,
+    "floor": 9
+   },
+   {
+    "item": "wickerbound_chest",
+    "price": 1304,
+    "floor": 9
+   },
+   {
+    "item": "wickerbound_gloves",
+    "price": 872,
+    "floor": 9
+   },
+   {
+    "item": "wickerbound_legs",
+    "price": 1016,
+    "floor": 9
+   },
+   {
+    "item": "wickerbound_boots",
+    "price": 944,
+    "floor": 9
+   },
+   {
+    "item": "gantryman_helm",
+    "price": 1092,
+    "floor": 10
+   },
+   {
+    "item": "gantryman_chest",
+    "price": 1380,
+    "floor": 10
+   },
+   {
+    "item": "gantryman_gloves",
+    "price": 948,
+    "floor": 10
+   },
+   {
+    "item": "gantryman_legs",
+    "price": 1092,
+    "floor": 10
+   },
+   {
+    "item": "gantryman_boots",
+    "price": 1092,
+    "floor": 10
+   },
+   {
+    "item": "muster_captain_helm",
+    "price": 1168,
+    "floor": 11
+   },
+   {
+    "item": "muster_captain_chest",
+    "price": 1456,
+    "floor": 11
+   },
+   {
+    "item": "muster_captain_gloves",
+    "price": 1024,
+    "floor": 11
+   },
+   {
+    "item": "muster_captain_legs",
+    "price": 1240,
+    "floor": 11
+   },
+   {
+    "item": "muster_captain_boots",
+    "price": 1168,
+    "floor": 11
+   },
+   {
+    "item": "smelter_helm",
+    "price": 1244,
+    "floor": 12
+   },
+   {
+    "item": "smelter_chest",
+    "price": 1604,
+    "floor": 12
+   },
+   {
+    "item": "smelter_gloves",
+    "price": 1100,
+    "floor": 12
+   },
+   {
+    "item": "smelter_legs",
+    "price": 1316,
+    "floor": 12
+   },
+   {
+    "item": "smelter_boots",
+    "price": 1244,
+    "floor": 12
+   },
+   {
+    "item": "barkplate_helm",
+    "price": 1768,
+    "floor": 17
+   },
+   {
+    "item": "barkplate_chest",
+    "price": 2200,
+    "floor": 17
+   },
+   {
+    "item": "barkplate_gloves",
+    "price": 1552,
+    "floor": 17
+   },
+   {
+    "item": "barkplate_legs",
+    "price": 1768,
+    "floor": 17
+   },
+   {
+    "item": "barkplate_boots",
+    "price": 1696,
+    "floor": 17
+   },
+   {
+    "item": "gatewright_helm",
+    "price": 1844,
+    "floor": 18
+   },
+   {
+    "item": "gatewright_chest",
+    "price": 2276,
+    "floor": 18
+   },
+   {
+    "item": "gatewright_gloves",
+    "price": 1628,
+    "floor": 18
+   },
+   {
+    "item": "gatewright_legs",
+    "price": 1916,
+    "floor": 18
+   },
+   {
+    "item": "gatewright_boots",
+    "price": 1772,
+    "floor": 18
+   },
+   {
+    "item": "fallowfield_helm",
+    "price": 1996,
+    "floor": 20
+   },
+   {
+    "item": "fallowfield_chest",
+    "price": 2500,
+    "floor": 20
+   },
+   {
+    "item": "fallowfield_gloves",
+    "price": 1852,
+    "floor": 20
+   },
+   {
+    "item": "fallowfield_legs",
+    "price": 2068,
+    "floor": 20
+   },
+   {
+    "item": "fallowfield_boots",
+    "price": 1996,
+    "floor": 20
+   },
+   {
+    "item": "rootbound_helm",
+    "price": 2144,
+    "floor": 21
+   },
+   {
+    "item": "rootbound_chest",
+    "price": 2648,
+    "floor": 21
+   },
+   {
+    "item": "rootbound_gloves",
+    "price": 1928,
+    "floor": 21
+   },
+   {
+    "item": "rootbound_legs",
+    "price": 2216,
+    "floor": 21
+   },
+   {
+    "item": "rootbound_boots",
+    "price": 2072,
+    "floor": 21
+   }
+  ],
+  "sell_types": [
+   "armor"
+  ]
+ },
+ "royal_materials": {
+  "title": "Hesk's Rare Materials",
+  "buy": [
+   {
+    "item": "almanac_leaf",
+    "price": 864,
+    "floor": 18
+   },
+   {
+    "item": "bell_bronze",
+    "price": 396,
+    "floor": 7
+   },
+   {
+    "item": "marrow_tusk",
+    "price": 252,
+    "floor": 3
+   },
+   {
+    "item": "vane_medal",
+    "price": 504,
+    "floor": 10
+   },
+   {
+    "item": "still_shard",
+    "price": 684,
+    "floor": 15
+   },
+   {
+    "item": "first_root",
+    "price": 1620,
+    "floor": 20
+   },
+   {
+    "item": "choir_slag",
+    "price": 540,
+    "floor": 11
+   },
+   {
+    "item": "gantry_lamp",
+    "price": 468,
+    "floor": 9
+   },
+   {
+    "item": "keystone",
+    "price": 792,
+    "floor": 17
+   },
+   {
+    "item": "graft_tape",
+    "price": 324,
+    "floor": 5
+   },
+   {
+    "item": "leech_tooth",
+    "price": 360,
+    "floor": 6
+   },
+   {
+    "item": "wyrm_scale",
+    "price": 720,
+    "floor": 16
+   },
+   {
+    "item": "father_spore",
+    "price": 648,
+    "floor": 14
+   },
+   {
+    "item": "switch_whistle",
+    "price": 576,
+    "floor": 12
+   },
+   {
+    "item": "tally_bead",
+    "price": 216,
+    "floor": 2
+   },
+   {
+    "item": "tessel_silk",
+    "price": 612,
+    "floor": 13
+   },
+   {
+    "item": "unsown_seed",
+    "price": 936,
+    "floor": 19
+   },
+   {
+    "item": "storm_cup",
+    "price": 288,
+    "floor": 4
+   },
+   {
+    "item": "ember_heart",
+    "price": 432,
+    "floor": 8
+   },
+   {
+    "item": "rare_metal",
+    "price": 70,
+    "n": 2
+   },
+   {
+    "item": "rootglass",
+    "price": 90,
+    "n": 2
+   },
+   {
+    "item": "chitin",
+    "price": 40,
+    "n": 2
+   },
+   {
+    "item": "sinew",
+    "price": 30,
+    "n": 2
+   }
+  ],
+  "sell_types": [
+   "material"
+  ],
+  "sell_mult": {
+   "material": 1.25
+  }
+ },
+ "royal_emporium": {
+  "title": "The Gilded Emporium",
+  "buy": [
+   {
+    "item": "medkit",
+    "price": 200,
+    "n": 5
+   },
+   {
+    "item": "bandage",
+    "price": 130,
+    "n": 10
+   },
+   {
+    "item": "tonic_vigor",
+    "price": 300,
+    "n": 5
+   },
+   {
+    "item": "resin_salve",
+    "price": 170,
+    "n": 5
+   },
+   {
+    "item": "ammo_shell",
+    "price": 100,
+    "n": 30
+   },
+   {
+    "item": "ammo_rifle",
+    "price": 110,
+    "n": 60
+   },
+   {
+    "item": "seed_tallowbean",
+    "price": 150,
+    "n": 10
+   }
+  ],
+  "sell_types": [
+   "material",
+   "produce",
+   "consumable",
+   "ammo",
+   "seed"
+  ],
+  "sell_mult": {
+   "produce": 1.15
+  }
  }
 }

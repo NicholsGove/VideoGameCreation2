@@ -83,11 +83,11 @@ namespace Farrowgate
             var sd = g.Data.services;
             Rig.Check(sd.services.Count >= 18, "the trades are loaded (" + sd.services.Count + ")");
             var keys = new HashSet<string>();
-            foreach (var bd in Town.Buildings) keys.Add(bd.id);
+            foreach (var m in Settlements.Maps) foreach (var bd in Settlements.BuildingsOf(m)) keys.Add(bd.id);
             foreach (var kv in sd.services)
             {
                 var d = kv.Value;
-                Rig.Check(keys.Contains(kv.Key), kv.Key + " is a building in town");
+                Rig.Check(keys.Contains(kv.Key), kv.Key + " is a building in Farrowgate or the capital");
                 Rig.Check(d.keeper != "" && d.line != "", kv.Key + " has a keeper who says what it does");
                 Rig.Check(d.to > d.from, kv.Key + " has opening hours");
                 Rig.Check(d.shop == "" || g.Data.shop.ContainsKey(d.shop), kv.Key + "'s shop is in shop.json");

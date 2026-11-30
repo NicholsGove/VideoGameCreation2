@@ -75,7 +75,8 @@ namespace Farrowgate
         {
             why = "";
             if (S.Branch(ability) == "") { why = "Nothing to undo."; return false; }
-            if (!g.AtFarm) { why = "A respec can only be done at the farm."; return false; }
+            var counter = g.AtFarm ? null : Services.Def(g, g.Counter);
+            if (!g.AtFarm && (counter == null || !counter.respec)) { why = "A respec can only be done at the farm, or at the High Academy in the capital."; return false; }
             int cost = D.branches[ability].respecCost;
             if (P.Count("tallies") < cost) { why = "A respec costs " + cost + " tallies."; return false; }
             P.RemoveItem("tallies", cost);

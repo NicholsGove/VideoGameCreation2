@@ -58,12 +58,14 @@ namespace Farrowgate
         public static bool Lay(Game g, GearInst inst, string id, out string why)
         {
             if (!Fits(g, inst, id, out why)) return false;
-            bool town = !g.AtFarm && g.Counter == "enchanter";
+            // at home, or at an enchanter's counter (the Gilded Rune, the Archmage's Tower) for its fee
+            var counter = g.AtFarm ? null : Services.Def(g, g.Counter);
+            bool town = counter != null && counter.kind == "enchanter";
             if (!g.AtFarm && !town) { why = "Enchantments are laid at the table at home, or at the Gilded Rune in Farrowgate."; return false; }
-            int fee = town ? Services.Def(g, "enchanter")?.fee ?? 0 : 0;
+            int fee = town ? counter.fee : 0;
             var e = Def(g, id);
             if (!g.P.HasAll(e.cost)) { why = e.name + " needs " + g.CostText(e.cost) + "."; return false; }
-            if (g.P.tallies < fee) { why = "The Gilded Rune charges " + fee + " tallies on top of the makings."; return false; }
+            if (g.P.tallies < fee) { why = Services.TitleOf(counter.id) + " charges " + fee + " tallies on top of the makings."; return false; }
             g.P.Pay(e.cost);
             g.P.tallies -= fee;
             inst.enchant = id;

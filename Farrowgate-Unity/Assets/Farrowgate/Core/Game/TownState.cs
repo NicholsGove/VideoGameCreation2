@@ -12,6 +12,29 @@ namespace Farrowgate
         public int need, start, pay, xp;
     }
 
+    /// Something left with the auction house: sold to the night's best bidder.
+    public sealed class Consignment
+    {
+        public string id = "";
+        public int n, day;
+
+        public static JArr ToJson(List<Consignment> list)
+        {
+            var a = new JArr();
+            foreach (var c in list) a.Add(new JObj { { "id", c.id }, { "n", c.n }, { "day", c.day } });
+            return a;
+        }
+
+        public static List<Consignment> FromJson(JArr a)
+        {
+            var o = new List<Consignment>();
+            if (a == null) return o;
+            foreach (var e in a)
+                if (e is JObj c && c.Str("id") != "" && c.Int("n") > 0) o.Add(new Consignment { id = c.Str("id"), n = c.Int("n"), day = c.Int("day") });
+            return o;
+        }
+    }
+
     public sealed class TownState
     {
         public int bank;                    // tallies kept at the bank
@@ -25,6 +48,15 @@ namespace Farrowgate
         public readonly HashSet<string> read = new HashSet<string>();              // library books read
         public readonly Dictionary<string, int> fish = new Dictionary<string, int>(); // fish id -> how many caught
         public readonly Dictionary<string, int> forage = new Dictionary<string, int>(); // forage spot -> the day it was last picked
+        // the Grand Capital
+        public bool royalAccount;                                                      // the Crown Bank's better rate
+        public bool manor;                                                             // Larkspur Manor is the player's
+        public readonly Dictionary<string, int> lessons = new Dictionary<string, int>(); // academy -> the last day a lesson was taken (Farrowgate's is lessonDay)
+        public int arenaDay, arenaBest;                                                // the day the arena's challenge was met, the best damage dealt
+        public readonly List<Consignment> consigned = new List<Consignment>();         // at the auction house, waiting for tonight's bids
+        public int proceeds;                                                           // sold at auction, waiting to be collected
+        public readonly List<string> auctionLog = new List<string>();                  // what sold last night, and for how much
+        public readonly HashSet<string> lotsBought = new HashSet<string>();            // "day:lot" bought at the auction
 
         public int Done(string board) => done.TryGetValue(board, out var n) ? n : 0;
 
@@ -38,6 +70,8 @@ namespace Farrowgate
                 { "bank", bank }, { "interest_day", interestDay }, { "last_interest", lastInterest }, { "lesson_day", lessonDay },
                 { "contract_week", contractWeek }, { "active", act }, { "taken", Save.Strings(taken) }, { "done", Save.Counts(done) },
                 { "read", Save.Strings(read) }, { "fish", Save.Counts(fish) }, { "forage", Save.Counts(forage) },
+                { "royal_account", royalAccount }, { "manor", manor }, { "lessons", Save.Counts(lessons) }, { "arena_day", arenaDay }, { "arena_best", arenaBest },
+                { "consigned", Consignment.ToJson(consigned) }, { "proceeds", proceeds }, { "auction_log", Save.Strings(auctionLog) }, { "lots_bought", Save.Strings(lotsBought) },
             };
         }
 
@@ -66,6 +100,15 @@ namespace Farrowgate
             foreach (var s in Save.StringList(o.Arr("read"))) t.read.Add(s);
             foreach (var kv in Data.Counts(o.Obj("fish"))) t.fish[kv.Key] = Math.Max(0, kv.Value);
             foreach (var kv in Data.Counts(o.Obj("forage"))) t.forage[kv.Key] = Math.Max(0, kv.Value);
+            t.royalAccount = o.Bool("royal_account");
+            t.manor = o.Bool("manor");
+            foreach (var kv in Data.Counts(o.Obj("lessons"))) t.lessons[kv.Key] = Math.Max(0, kv.Value);
+            t.arenaDay = Math.Max(0, o.Int("arena_day"));
+            t.arenaBest = Math.Max(0, o.Int("arena_best"));
+            t.consigned.AddRange(Consignment.FromJson(o.Arr("consigned")));
+            t.proceeds = Math.Max(0, o.Int("proceeds"));
+            t.auctionLog.AddRange(Save.StringList(o.Arr("auction_log")));
+            foreach (var s in Save.StringList(o.Arr("lots_bought"))) t.lotsBought.Add(s);
             return t;
         }
     }

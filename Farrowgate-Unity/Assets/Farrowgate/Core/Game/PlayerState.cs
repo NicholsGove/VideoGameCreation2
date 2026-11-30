@@ -540,9 +540,13 @@ namespace Farrowgate
         {
             why = "";
             if (inst == null || inst.affixes.Count == 0 && Ranks.Affixes[(int)inst.rank] == 0) { why = "There is nothing on it to reforge."; return false; }
-            if (!g.AtFarm) { why = "Reforging is done at the forge at home."; return false; }
-            if (!g.W.buildings.Exists(b => b.type == "forge")) { why = "Build a forge first."; return false; }
-            var cost = Gear.ReforgeCost(inst);
+            // at home with a forge, or at a counter that reforges (the Archmage's Tower) for its fee on top
+            var counter = g.AtFarm ? null : Services.Def(g, g.Counter);
+            int fee = counter != null ? counter.reforge : 0;
+            if (!g.AtFarm && fee <= 0) { why = "Reforging is done at the forge at home, or at the Archmage's Tower in the capital."; return false; }
+            if (g.AtFarm && !g.W.buildings.Exists(b => b.type == "forge")) { why = "Build a forge first."; return false; }
+            var cost = new Dictionary<string, int>(Gear.ReforgeCost(inst));
+            if (fee > 0) cost["tallies"] = (cost.TryGetValue("tallies", out var tc) ? tc : 0) + fee;
             if (!HasAll(cost)) { why = "Reforging costs " + g.CostText(cost) + "."; return false; }
             Pay(cost);
             Gear.Reforge(g.Data, inst, g.Rnd);

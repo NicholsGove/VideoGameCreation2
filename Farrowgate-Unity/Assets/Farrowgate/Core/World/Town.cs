@@ -13,8 +13,9 @@ using System.Collections.Generic;
 
 namespace Farrowgate
 {
-    public sealed class Town : OpenMap, INpcHost
+    public sealed class Town : SettlementMap
     {
+        public override string Kind => "town";
         public const int W = 72, H = 58;
         public const int MidX = 35;                                  // the N-S avenue is columns 35 and 36
         public const int AvenueY = 27;                               // the E-W avenue is rows 27 and 28
@@ -47,8 +48,7 @@ namespace Farrowgate
             Pedlar();
             Residents();
             // in through the south gate, or out of a door onto its step
-            var spawn = new Vec2((MidX + 1) * T, (H - 4) * T);
-            if (g.ArriveAt.StartsWith("door:") && buildings.TryGetValue(g.ArriveAt.Substring(5), out var from)) spawn = from.DoorAt + new Vec2(0, 10);
+            var spawn = DoorArrival(new Vec2((MidX + 1) * T, (H - 4) * T));
             if (g.ArriveAt == "north_gate") spawn = new Vec2((MidX + 1) * T, 4 * T);
             SpawnPlayer(spawn);
         }
@@ -67,59 +67,8 @@ namespace Farrowgate
             { "lanes", new[] { new Vec2i(57, 10), new Vec2i(57, 22), new Vec2i(50, 40), new Vec2i(62, 40), new Vec2i(50, 16), new Vec2i(65, 16), new Vec2i(57, 34) } },
         };
 
-        public readonly List<Npc> people = new List<Npc>();
-        readonly Dictionary<string, int> personIndex = new Dictionary<string, int>();
-        PathGrid paths;
-        public PathGrid Paths => paths ?? (paths = new PathGrid(this));
-
-        /// Everyone who lives in Farrowgate, wherever their day has them now
-        /// (indoors ones wait behind their door until it lets them out).
-        void Residents()
-        {
-            var ids = new List<string>();
-            foreach (var kv in g.Data.npcs) if (kv.Value.where == "town") ids.Add(kv.Key);
-            ids.Sort(string.CompareOrdinal);
-            for (int i = 0; i < ids.Count; i++) personIndex[ids[i]] = i;
-            foreach (var id in ids) people.Add(AddNow(new Npc(id, this)));
-        }
-
-        /// The step in front of a building's door, where its people go in and come out.
-        public Vec2 DoorStep(string key) => buildings.TryGetValue(key, out var b) ? b.DoorAt + new Vec2(0, 2) : gateAt + new Vec2(0, -40);
-
-        public Vec2 SpotPoint(string spot, int i)
-        {
-            var pts = OutdoorSpots[spot];
-            var t = Paths.Nearest(pts[((i % pts.Length) + pts.Length) % pts.Length]);
-            return TileCenter(t);
-        }
-
-        /// The whole way between two spots is in the streets.
-        public float Lead(string fromSpot, string toSpot) => 0f;
-
-        /// Roughly where a spot is in town (a building's step, or the first point of a
-        /// place out of doors), for working out walks from inside a room.
-        public static Vec2 ApproxPoint(string spot)
-        {
-            foreach (var b in Buildings)
-                if (b.id == spot)
-                {
-                    float w = (b.x1 - b.x0 + 1) * T;
-                    return new Vec2((b.x0 + b.x1 + 1) * T * 0.5f + (b.door - 0.5f) * (w - 4f), (b.y1 + 1) * T + 6f);
-                }
-            if (OutdoorSpots.TryGetValue(spot, out var pts)) return new Vec2(pts[0].x * T + T / 2, pts[0].y * T + T / 2);
-            return new Vec2((MidX + 1) * T, (H - 4) * T);
-        }
-
-        public NpcPlace Place(Npc n, string spot, string activity)
-        {
-            if (OutdoorSpots.ContainsKey(spot))
-            {
-                int i = personIndex.TryGetValue(n.npcId, out var k) ? k : 0;
-                if (activity == "walk") i += n.wander;
-                return new NpcPlace { here = true, at = SpotPoint(spot, i) };
-            }
-            return new NpcPlace { here = false, door = DoorStep(spot) };
-        }
+        /// Roughly where a spot is in town (see Settlements.ApproxPoint).
+        public static Vec2 ApproxPoint(string spot) => Settlements.ApproxPoint("town", spot);
 
         /// The district a tile belongs to ("" for the avenues and the square).
         public static string DistrictAt(int x, int y)
@@ -199,13 +148,7 @@ namespace Farrowgate
         /// The buildings on their plots, and the training grounds' yard.
         void Raise()
         {
-            foreach (var bd in Buildings)
-            {
-                float w = (bd.x1 - bd.x0 + 1) * T, h = (bd.y1 - bd.y0 + 1) * T;
-                var at = new Vec2((bd.x0 + bd.x1 + 1) * T * 0.5f, (bd.y1 + 1) * T - 2);
-                var b = AddNow(new TownBuilding(bd.id, bd.title, bd.about, w, h, bd.chimney, bd.door) { pos = at });
-                buildings[bd.id] = b;
-            }
+            RaiseBuildings();
             // the training grounds: a fenced yard with targets and a weapon rack
             for (int x = 13; x <= 22; x++)
                 if (x < 17 || x > 18) Solid("fence_h", TileCenter(x, 13) + new Vec2(0, 6), 16f, 4f, -2f);
@@ -218,7 +161,6 @@ namespace Farrowgate
             foreach (var d in new[] { new Vec2i(44, 12), new Vec2i(44, 13) }) Solid("barrel", TileCenter(d) + new Vec2(-4, 4), 10f, 6f, -2f);
         }
 
-        public readonly Dictionary<string, TownBuilding> buildings = new Dictionary<string, TownBuilding>();
         public readonly List<TrainingDummy> dummies = new List<TrainingDummy>();
 
         /// The jetty's end, over the pond: the one water tile you can stand on.
@@ -251,7 +193,6 @@ namespace Farrowgate
         {
             base.OnNewDay();
             Pedlar();
-            foreach (var p in people) p.Snap();
         }
 
         /// The town wall: stone all round, towers at the corners and by the gate.

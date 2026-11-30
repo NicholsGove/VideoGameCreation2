@@ -39,7 +39,7 @@ namespace Farrowgate
 
         static IEnumerable<NpcDef> Folk(Game g)
         {
-            foreach (var n in g.Data.npcs.Values) if (n.where == "town") yield return n;
+            foreach (var n in g.Data.npcs.Values) if (n.where == "town" || n.where == "capital") yield return n;
         }
 
         static ScheduleSlot SlotAt(NpcDef n, float h)
@@ -63,7 +63,7 @@ namespace Farrowgate
                 {
                     Rig.Check(Math.Abs(s.from - t) < 0.01f && s.to > s.from, d.id + "'s day runs on without gaps at " + s.from);
                     t = s.to;
-                    Rig.Check(Interior.Exists(g, s.spot) || Town.OutdoorSpots.ContainsKey(s.spot), d.id + " goes somewhere real: " + s.spot);
+                    Rig.Check(Interior.Exists(g, s.spot) || Settlements.SpotsOf(d.where).ContainsKey(s.spot), d.id + " goes somewhere real: " + s.spot);
                     Rig.Check(s.activity == "sleep" ? s.spot == d.home : true, d.id + " sleeps at home");
                 }
                 Rig.Check(Math.Abs(t - 24f) < 0.01f, d.id + "'s day ends at midnight");
@@ -85,8 +85,8 @@ namespace Farrowgate
                 }
             }
             Rig.Check(n >= 20, "the town has its people (" + n + ")");
-            foreach (var kv in g.Data.services.services) Rig.Check(keepers.Contains(kv.Key), kv.Key + " has a keeper who lives in town");
-            foreach (var bd in Town.Buildings)
+            foreach (var kv in g.Data.services.services) Rig.Check(keepers.Contains(kv.Key), kv.Key + " has a keeper who lives there");
+            foreach (var m in Settlements.Maps) foreach (var bd in Settlements.BuildingsOf(m))
             {
                 bool used = false;
                 foreach (var d in Folk(g)) foreach (var s in d.schedule) if (s.spot == bd.id) used = true;

@@ -146,7 +146,23 @@
   "painting": "wall",
   "gun_rack": "wall",
   "pigeonholes": "wall",
-  "net_wall": "wall"
+  "net_wall": "wall",
+  "throne": [
+   40,
+   14
+  ],
+  "pillar": [
+   14,
+   8
+  ],
+  "podium": [
+   24,
+   8
+  ],
+  "grand_bed": [
+   34,
+   30
+  ]
  },
  "light": {
   "hearth": [
@@ -1937,6 +1953,1346 @@
    "seats": [
     [
      11,
+     8
+    ]
+   ]
+  },
+  "chancery": {
+   "w": 14,
+   "h": 10,
+   "floor": "marble",
+   "wall": "panel",
+   "items": [
+    [
+     "notice_board",
+     4,
+     2.7
+    ],
+    [
+     "notice_board",
+     10,
+     2.7
+    ],
+    [
+     "bookshelf",
+     1.9,
+     4
+    ],
+    [
+     "bookshelf",
+     12.1,
+     4
+    ],
+    [
+     "desk",
+     7,
+     5.6
+    ],
+    [
+     "candle_stand",
+     4.6,
+     4.2
+    ],
+    [
+     "candle_stand",
+     9.4,
+     4.2
+    ],
+    [
+     "rug_blue",
+     7,
+     7.6
+    ],
+    [
+     "chair",
+     4.5,
+     7.4
+    ],
+    [
+     "chair",
+     9.5,
+     7.4
+    ]
+   ],
+   "keeper": [
+    7,
+    4.6
+   ],
+   "seats": [
+    [
+     3,
+     7.6
+    ],
+    [
+     11,
+     7.6
+    ]
+   ]
+  },
+  "master_smith": {
+   "w": 16,
+   "h": 10,
+   "floor": "stone",
+   "wall": "stone",
+   "items": [
+    [
+     "forge",
+     3,
+     4.4
+    ],
+    [
+     "forge",
+     6.4,
+     4.4
+    ],
+    [
+     "anvil",
+     4.6,
+     6.2
+    ],
+    [
+     "shelf_tools",
+     10,
+     4
+    ],
+    [
+     "workbench",
+     13.4,
+     4.4
+    ],
+    [
+     "counter",
+     10,
+     6.9
+    ],
+    [
+     "barrel",
+     14.6,
+     7.8
+    ],
+    [
+     "crate",
+     1.5,
+     8.2
+    ]
+   ],
+   "keeper": [
+    10,
+    5.4
+   ],
+   "seats": [
+    [
+     13,
+     7.4
+    ]
+   ]
+  },
+  "legend_gunsmith": {
+   "w": 14,
+   "h": 9,
+   "floor": "wood",
+   "wall": "panel",
+   "items": [
+    [
+     "gun_rack",
+     3,
+     2.8
+    ],
+    [
+     "gun_rack",
+     7,
+     2.8
+    ],
+    [
+     "gun_rack",
+     11,
+     2.8
+    ],
+    [
+     "workbench",
+     2.6,
+     4.4
+    ],
+    [
+     "counter",
+     7,
+     5.6
+    ],
+    [
+     "display_case",
+     2.4,
+     7
+    ],
+    [
+     "display_case",
+     11.6,
+     7
+    ],
+    [
+     "crate",
+     12.4,
+     4.4
+    ]
+   ],
+   "keeper": [
+    7,
+    4.6
+   ],
+   "seats": [
+    [
+     9.5,
+     7
+    ]
+   ]
+  },
+  "grand_enchanter": {
+   "w": 14,
+   "h": 10,
+   "floor": "marble",
+   "wall": "royal",
+   "items": [
+    [
+     "bookshelf",
+     1.9,
+     4
+    ],
+    [
+     "bookshelf",
+     12.1,
+     4
+    ],
+    [
+     "rune_table",
+     7,
+     4.4
+    ],
+    [
+     "candle_stand",
+     4.4,
+     4.2
+    ],
+    [
+     "candle_stand",
+     9.6,
+     4.2
+    ],
+    [
+     "pillar",
+     3,
+     7.4
+    ],
+    [
+     "pillar",
+     11,
+     7.4
+    ],
+    [
+     "rug_blue",
+     7,
+     7.6
+    ]
+   ],
+   "keeper": [
+    7,
+    5.4
+   ],
+   "seats": [
+    [
+     4.5,
+     8.2
+    ],
+    [
+     9.5,
+     8.2
+    ]
+   ]
+  },
+  "master_jeweller": {
+   "w": 12,
+   "h": 9,
+   "floor": "tile",
+   "wall": "royal",
+   "items": [
+    [
+     "painting",
+     3,
+     2.4
+    ],
+    [
+     "painting",
+     9,
+     2.4
+    ],
+    [
+     "counter",
+     6,
+     5.6
+    ],
+    [
+     "display_case",
+     2,
+     7
+    ],
+    [
+     "display_case",
+     10,
+     7
+    ],
+    [
+     "plant_pot",
+     1.4,
+     4.3
+    ],
+    [
+     "chest",
+     10.5,
+     4.3
+    ]
+   ],
+   "keeper": [
+    6,
+    4.6
+   ],
+   "seats": [
+    [
+     9,
+     5.6
+    ]
+   ]
+  },
+  "royal_tailor": {
+   "w": 14,
+   "h": 9,
+   "floor": "wood",
+   "wall": "royal",
+   "items": [
+    [
+     "shelf_cloth",
+     1.9,
+     4
+    ],
+    [
+     "shelf_cloth",
+     12.1,
+     4
+    ],
+    [
+     "iwindow",
+     5,
+     2.5
+    ],
+    [
+     "iwindow",
+     9,
+     2.5
+    ],
+    [
+     "counter",
+     7,
+     5.6
+    ],
+    [
+     "mannequin",
+     1.6,
+     7.2
+    ],
+    [
+     "mannequin",
+     3.2,
+     7.2
+    ],
+    [
+     "mannequin",
+     12.4,
+     7.2
+    ],
+    [
+     "rug_red",
+     7,
+     7.6
+    ]
+   ],
+   "keeper": [
+    7,
+    4.6
+   ],
+   "seats": [
+    [
+     10,
+     6.6
+    ]
+   ]
+  },
+  "rare_materials": {
+   "w": 14,
+   "h": 9,
+   "floor": "stone",
+   "wall": "stone",
+   "items": [
+    [
+     "shelf_tools",
+     2,
+     4
+    ],
+    [
+     "shelf_goods",
+     4.2,
+     4
+    ],
+    [
+     "shelf_bottles",
+     9.8,
+     4
+    ],
+    [
+     "shelf_goods",
+     12,
+     4
+    ],
+    [
+     "counter",
+     7,
+     5.6
+    ],
+    [
+     "crate",
+     1.5,
+     6.6
+    ],
+    [
+     "crate",
+     2.7,
+     7.3
+    ],
+    [
+     "chest",
+     12.4,
+     6.8
+    ],
+    [
+     "barrel",
+     11.2,
+     7.3
+    ]
+   ],
+   "keeper": [
+    7,
+    4.6
+   ],
+   "seats": [
+    [
+     4.5,
+     6.8
+    ]
+   ]
+  },
+  "royal_guild": {
+   "w": 16,
+   "h": 10,
+   "floor": "wood",
+   "wall": "stone",
+   "items": [
+    [
+     "notice_board",
+     5,
+     2.7
+    ],
+    [
+     "notice_board",
+     11,
+     2.7
+    ],
+    [
+     "counter",
+     8,
+     5.6
+    ],
+    [
+     "gun_rack",
+     2.5,
+     2.8
+    ],
+    [
+     "gun_rack",
+     13.5,
+     2.8
+    ],
+    [
+     "candle_stand",
+     10.6,
+     4.2
+    ],
+    [
+     "rug_red",
+     8,
+     7.6
+    ],
+    [
+     "table",
+     3,
+     7.4
+    ],
+    [
+     "chair",
+     1.6,
+     7.2
+    ],
+    [
+     "table",
+     13,
+     7.4
+    ],
+    [
+     "chair",
+     14.4,
+     7.2
+    ]
+   ],
+   "keeper": [
+    8,
+    4.6
+   ],
+   "seats": [
+    [
+     3,
+     8.3
+    ],
+    [
+     13,
+     8.3
+    ],
+    [
+     5.5,
+     6.6
+    ]
+   ]
+  },
+  "elite_bounty": {
+   "w": 12,
+   "h": 9,
+   "floor": "wood",
+   "wall": "stone",
+   "items": [
+    [
+     "notice_board",
+     6,
+     2.7
+    ],
+    [
+     "gun_rack",
+     2.5,
+     2.8
+    ],
+    [
+     "counter",
+     6,
+     5.4
+    ],
+    [
+     "barrel",
+     1.5,
+     4.3
+    ],
+    [
+     "crate",
+     10.5,
+     4.3
+    ],
+    [
+     "table_round",
+     2.5,
+     6.8
+    ],
+    [
+     "stool",
+     1.4,
+     7.3
+    ]
+   ],
+   "keeper": [
+    6,
+    4.4
+   ],
+   "seats": [
+    [
+     2.6,
+     7.6
+    ],
+    [
+     9.5,
+     6.8
+    ]
+   ]
+  },
+  "high_academy": {
+   "w": 16,
+   "h": 10,
+   "floor": "marble",
+   "wall": "royal",
+   "items": [
+    [
+     "bookshelf",
+     1.9,
+     4
+    ],
+    [
+     "bookshelf",
+     4.1,
+     4
+    ],
+    [
+     "bookshelf",
+     11.9,
+     4
+    ],
+    [
+     "bookshelf",
+     14.1,
+     4
+    ],
+    [
+     "lectern",
+     8,
+     4.4
+    ],
+    [
+     "candle_stand",
+     6,
+     4.2
+    ],
+    [
+     "candle_stand",
+     10,
+     4.2
+    ],
+    [
+     "table",
+     4,
+     7.4
+    ],
+    [
+     "stool",
+     4,
+     8.4
+    ],
+    [
+     "table",
+     12,
+     7.4
+    ],
+    [
+     "stool",
+     12,
+     8.4
+    ],
+    [
+     "pillar",
+     8,
+     8.4
+    ]
+   ],
+   "keeper": [
+    8,
+    5.3
+   ],
+   "seats": [
+    [
+     3,
+     8.4
+    ],
+    [
+     13,
+     8.4
+    ]
+   ]
+  },
+  "emporium": {
+   "w": 16,
+   "h": 9,
+   "floor": "wood",
+   "wall": "plaster",
+   "items": [
+    [
+     "shelf_goods",
+     2,
+     4
+    ],
+    [
+     "shelf_bottles",
+     4.2,
+     4
+    ],
+    [
+     "shelf_goods",
+     6.4,
+     4
+    ],
+    [
+     "shelf_tools",
+     9.6,
+     4
+    ],
+    [
+     "shelf_goods",
+     11.8,
+     4
+    ],
+    [
+     "shelf_bottles",
+     14,
+     4
+    ],
+    [
+     "counter",
+     8,
+     5.6
+    ],
+    [
+     "barrel",
+     1.5,
+     6.8
+    ],
+    [
+     "crate",
+     2.7,
+     7.3
+    ],
+    [
+     "crate",
+     14.4,
+     6.8
+    ],
+    [
+     "sack",
+     13.2,
+     7.3
+    ]
+   ],
+   "keeper": [
+    8,
+    4.6
+   ],
+   "seats": [
+    [
+     4.5,
+     6.8
+    ]
+   ]
+  },
+  "crown_bank": {
+   "w": 16,
+   "h": 10,
+   "floor": "marble",
+   "wall": "royal",
+   "items": [
+    [
+     "vault_door",
+     8,
+     3.9
+    ],
+    [
+     "counter",
+     8,
+     6
+    ],
+    [
+     "desk",
+     2.6,
+     4.4
+    ],
+    [
+     "desk",
+     13.4,
+     4.4
+    ],
+    [
+     "pillar",
+     4,
+     7.6
+    ],
+    [
+     "pillar",
+     12,
+     7.6
+    ],
+    [
+     "plant_pot",
+     1.4,
+     8.3
+    ],
+    [
+     "plant_pot",
+     14.6,
+     8.3
+    ],
+    [
+     "rug_blue",
+     8,
+     8
+    ]
+   ],
+   "keeper": [
+    8,
+    5
+   ],
+   "seats": [
+    [
+     13,
+     6.4
+    ]
+   ]
+  },
+  "auction": {
+   "w": 16,
+   "h": 11,
+   "floor": "wood",
+   "wall": "royal",
+   "items": [
+    [
+     "podium",
+     8,
+     4.6
+    ],
+    [
+     "painting",
+     4,
+     2.4
+    ],
+    [
+     "painting",
+     12,
+     2.4
+    ],
+    [
+     "candle_stand",
+     5.6,
+     4.2
+    ],
+    [
+     "candle_stand",
+     10.4,
+     4.2
+    ],
+    [
+     "chair",
+     4,
+     7.4
+    ],
+    [
+     "chair",
+     6,
+     7.4
+    ],
+    [
+     "chair",
+     10,
+     7.4
+    ],
+    [
+     "chair",
+     12,
+     7.4
+    ],
+    [
+     "chair",
+     4,
+     8.8
+    ],
+    [
+     "chair",
+     6,
+     8.8
+    ],
+    [
+     "chair",
+     10,
+     8.8
+    ],
+    [
+     "chair",
+     12,
+     8.8
+    ],
+    [
+     "display_case",
+     14,
+     6.4
+    ]
+   ],
+   "keeper": [
+    8,
+    5.6
+   ],
+   "seats": [
+    [
+     3,
+     8.2
+    ],
+    [
+     13,
+     8.2
+    ],
+    [
+     5,
+     9.6
+    ],
+    [
+     11,
+     9.6
+    ]
+   ]
+  },
+  "curios": {
+   "w": 12,
+   "h": 9,
+   "floor": "wood",
+   "wall": "panel",
+   "items": [
+    [
+     "shelf_bottles",
+     1.9,
+     4
+    ],
+    [
+     "bookshelf",
+     10.1,
+     4
+    ],
+    [
+     "counter",
+     6,
+     5.6
+    ],
+    [
+     "display_case",
+     2,
+     7
+    ],
+    [
+     "chest",
+     10.4,
+     6.8
+    ],
+    [
+     "plant_pot",
+     4.3,
+     4.3
+    ],
+    [
+     "candle_stand",
+     8,
+     4.2
+    ]
+   ],
+   "keeper": [
+    6,
+    4.6
+   ],
+   "seats": [
+    [
+     9,
+     5.8
+    ]
+   ]
+  },
+  "armoury": {
+   "w": 16,
+   "h": 9,
+   "floor": "stone",
+   "wall": "stone",
+   "items": [
+    [
+     "mannequin",
+     2,
+     4.5
+    ],
+    [
+     "mannequin",
+     3.6,
+     4.5
+    ],
+    [
+     "mannequin",
+     12.4,
+     4.5
+    ],
+    [
+     "mannequin",
+     14,
+     4.5
+    ],
+    [
+     "gun_rack",
+     8,
+     2.8
+    ],
+    [
+     "counter",
+     8,
+     5.6
+    ],
+    [
+     "shelf_tools",
+     5.6,
+     4
+    ],
+    [
+     "chest",
+     10.6,
+     4.3
+    ],
+    [
+     "barrel",
+     1.5,
+     7.3
+    ],
+    [
+     "crate",
+     14.4,
+     7.3
+    ]
+   ],
+   "keeper": [
+    8,
+    4.6
+   ],
+   "seats": [
+    [
+     11.5,
+     7
+    ]
+   ]
+  },
+  "manor_larkspur": {
+   "w": 16,
+   "h": 10,
+   "floor": "wood",
+   "wall": "royal",
+   "items": [
+    [
+     "grand_bed",
+     3,
+     5.4
+    ],
+    [
+     "wardrobe",
+     6,
+     4
+    ],
+    [
+     "hearth",
+     10,
+     4.5
+    ],
+    [
+     "chest",
+     13.6,
+     4.4
+    ],
+    [
+     "iwindow",
+     8,
+     2.5
+    ],
+    [
+     "table",
+     11,
+     7.4
+    ],
+    [
+     "chair",
+     9.6,
+     7.2
+    ],
+    [
+     "chair",
+     12.4,
+     7.2
+    ],
+    [
+     "rug_red",
+     5,
+     7.8
+    ],
+    [
+     "plant_pot",
+     1.4,
+     8.4
+    ],
+    [
+     "desk",
+     14,
+     6.2
+    ]
+   ],
+   "keeper": [
+    8,
+    6.2
+   ],
+   "seats": [
+    [
+     11,
+     8.3
+    ]
+   ]
+  },
+  "mansion_valcourt": {
+   "w": 18,
+   "h": 11,
+   "floor": "marble",
+   "wall": "royal",
+   "items": [
+    [
+     "grand_bed",
+     2.6,
+     5.4
+    ],
+    [
+     "grand_bed",
+     15.4,
+     5.4
+    ],
+    [
+     "hearth",
+     9,
+     4.5
+    ],
+    [
+     "painting",
+     6,
+     2.4
+    ],
+    [
+     "painting",
+     12,
+     2.4
+    ],
+    [
+     "table",
+     9,
+     7.4
+    ],
+    [
+     "chair",
+     7.6,
+     7.2
+    ],
+    [
+     "chair",
+     10.4,
+     7.2
+    ],
+    [
+     "pillar",
+     5,
+     8.6
+    ],
+    [
+     "pillar",
+     13,
+     8.6
+    ],
+    [
+     "rug_red",
+     9,
+     8.8
+    ],
+    [
+     "plant_pot",
+     1.4,
+     9.4
+    ],
+    [
+     "plant_pot",
+     16.6,
+     9.4
+    ]
+   ],
+   "seats": [
+    [
+     9,
+     8.3
+    ],
+    [
+     6.5,
+     6.4
+    ],
+    [
+     11.5,
+     6.4
+    ]
+   ]
+  },
+  "mansion_ashgrove": {
+   "w": 18,
+   "h": 11,
+   "floor": "marble",
+   "wall": "royal",
+   "items": [
+    [
+     "grand_bed",
+     3,
+     5.4
+    ],
+    [
+     "hearth",
+     9,
+     4.5
+    ],
+    [
+     "bookshelf",
+     13,
+     4
+    ],
+    [
+     "bookshelf",
+     15.2,
+     4
+    ],
+    [
+     "painting",
+     6,
+     2.4
+    ],
+    [
+     "table_round",
+     9,
+     7.4
+    ],
+    [
+     "chair",
+     7.8,
+     7.4
+    ],
+    [
+     "seed_bench",
+     14,
+     7.4
+    ],
+    [
+     "plant_pot",
+     12,
+     8.6
+    ],
+    [
+     "plant_pot",
+     16.6,
+     8.6
+    ],
+    [
+     "pillar",
+     5,
+     8.6
+    ],
+    [
+     "rug_blue",
+     9,
+     8.8
+    ]
+   ],
+   "seats": [
+    [
+     9,
+     8.3
+    ],
+    [
+     11.5,
+     6.4
+    ]
+   ]
+  },
+  "palace": {
+   "w": 22,
+   "h": 14,
+   "floor": "marble",
+   "wall": "royal",
+   "items": [
+    [
+     "throne",
+     11,
+     4.6
+    ],
+    [
+     "pillar",
+     3,
+     6
+    ],
+    [
+     "pillar",
+     3,
+     9.4
+    ],
+    [
+     "pillar",
+     19,
+     6
+    ],
+    [
+     "pillar",
+     19,
+     9.4
+    ],
+    [
+     "painting",
+     6,
+     2.4
+    ],
+    [
+     "painting",
+     16,
+     2.4
+    ],
+    [
+     "candle_stand",
+     8,
+     4.4
+    ],
+    [
+     "candle_stand",
+     14,
+     4.4
+    ],
+    [
+     "rug_red",
+     11,
+     7
+    ],
+    [
+     "rug_red",
+     11,
+     9
+    ],
+    [
+     "rug_red",
+     11,
+     11
+    ],
+    [
+     "plant_pot",
+     1.4,
+     12.4
+    ],
+    [
+     "plant_pot",
+     20.6,
+     12.4
+    ]
+   ],
+   "seats": [
+    [
+     11,
+     5.6
+    ],
+    [
+     13.6,
+     5.8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     15,
      8
     ]
    ]
